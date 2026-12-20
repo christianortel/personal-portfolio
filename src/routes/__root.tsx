@@ -24,12 +24,12 @@ function NotFoundComponent() {
           4<span className="italic text-signal">0</span>4
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          This page doesn't exist, was moved, or never shipped. The data says: go home.
+          The page you’re looking for may have moved.
         </p>
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-ink transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:scale-[1.02]"
           >
             Back to the portfolio
           </Link>
@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: SITE_NAME },
       { name: "copyright", content: `Copyright 2026 ${SITE_NAME}. All rights reserved.` },
       { name: "robots", content: "index, follow, noai, noimageai" },
-      { name: "theme-color", content: "#f4efe6" },
+      { name: "theme-color", content: "#070910" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { name: "twitter:card", content: "summary_large_image" },
@@ -92,18 +92,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "96x96" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        rel: "preload",
+        as: "font",
+        href: "/fonts/geist-latin.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
     ],
     scripts: [
       {
-        // Apply the stored theme before first paint so dark-mode users don't flash light.
-        children:
-          "(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}})()",
+        src: "/theme.js",
       },
       {
         type: "application/ld+json",

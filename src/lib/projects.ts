@@ -1,27 +1,3 @@
-export interface ProjectMetric {
-  k: string;
-  v: string;
-}
-
-import tallownaiseImg from "@/assets/projects/tallownaise-site.png";
-import motionlessImg from "@/assets/projects/motionless-site.png";
-import peptipediaImg from "@/assets/projects/peptipedia-site.png";
-
-export interface Project {
-  n: string;
-  year: string;
-  client: string;
-  title: string;
-  blurb: string;
-  metrics: ProjectMetric[];
-  tag: string;
-  href: string;
-  /** Optional card artwork (product shot / site imagery). */
-  image?: string;
-  /** One personality line, rendered in italic serif on the card. */
-  fun?: string;
-}
-
 export interface ProfessionalCase {
   title: string;
   context: string;
@@ -82,126 +58,37 @@ export const PROFESSIONAL_CASES: ProfessionalCase[] = [
   },
 ] as const;
 
-export const FEATURED_PROJECTS: Project[] = [
-  {
-    n: "01",
-    year: "2026 · Pre-launch",
-    client: "tallownaise.com · Founder",
-    title: "Tallownaise — real mayo, made with grass-fed beef tallow",
-    blurb:
-      "A consumer food brand I built end-to-end: classic mayonnaise remade with grass-fed beef tallow and pasture-raised eggs — no seed oils, no gums, no stabilizers. Brand, site, and direct-to-consumer stack are production-ready and heading to market.",
-    metrics: [
-      { k: "Founder", v: "brand + product + site" },
-      { k: "0", v: "seed oils · gums · stabilizers" },
-      { k: "DTC", v: "e-commerce build" },
-    ],
-    tag: "Venture · CPG",
-    href: "https://tallownaise.com",
-    image: tallownaiseImg,
-    fun: "A food brand built from product thesis to launch stack.",
-  },
-  {
-    n: "02",
-    year: "2026 · Pre-launch",
-    client: "motionlesslabs.com · Founder",
-    title: "Motionless Labs — research-peptide catalog with verified COAs",
-    blurb:
-      "A members-only, research-use-only catalog where every batch links to a third-party certificate of analysis — gated catalog access, lot documentation, order tooling, and secure member accounts in one private workspace. Built and production-ready.",
-    metrics: [
-      { k: "COA", v: "verified per batch" },
-      { k: "Members", v: "gated catalog + accounts" },
-      { k: "Full-stack", v: "storefront + docs + orders" },
-    ],
-    tag: "Venture · E-commerce",
-    href: "https://motionlesslabs.com",
-    image: motionlessImg,
-    fun: "A private catalog built around documentation, access, and trust.",
-  },
-  {
-    n: "03",
-    year: "2026 · Pre-launch",
-    client: "peptipedia.xyz · Founder",
-    title: "Peptipedia — a plain-language peptide encyclopedia",
-    blurb:
-      "The education arm of Motionless Labs, kept deliberately separate from anything for sale: reference pages and research summaries on peptides, written so a non-scientist can follow the evidence.",
-    metrics: [
-      { k: "Reference", v: "plain-language entries" },
-      { k: "Separate", v: "education ≠ store" },
-      { k: "Founder", v: "with Motionless Labs" },
-    ],
-    tag: "Venture · Education",
-    href: "https://peptipedia.xyz",
-    image: peptipediaImg,
-    fun: "Research education separated from the commercial catalog.",
-  },
-  {
-    n: "04",
-    year: "2026 · Pre-launch",
-    client: "toxinmap · Founder",
-    title: "3D globe for U.S. toxic releases & PFAS exposure context",
-    blurb:
-      "A U.S.-first interactive globe exploring toxic releases, PFAS contamination, wastewater pathways, modeled air-toxics screening, and literature-backed emerging chemicals of concern. Launching at toxinmap.com.",
-    metrics: [
-      { k: "3D", v: "interactive globe" },
-      { k: "Public", v: "data joins" },
-      { k: "Open source", v: "on GitHub" },
-    ],
-    tag: "Environment · Data viz",
-    href: "https://github.com/christianortel/toxinmap",
-    fun: "Environmental data made explorable instead of buried in tables.",
-  },
-  {
-    n: "05",
-    year: "2026",
-    client: "rockstar-games-sales",
-    title: "Interactive atlas of Rockstar Games releases & sales",
-    blurb:
-      "Next.js atlas of Rockstar releases — sales estimates, platform breakdowns, head-to-head comparisons, and a built-in SQL data lab for ad-hoc questions over the canon.",
-    metrics: [
-      { k: "Next.js", v: "TypeScript" },
-      { k: "SQL lab", v: "in-browser" },
-      { k: "Catalog", v: "full Rockstar" },
-    ],
-    tag: "Side project · Analytics",
-    href: "https://github.com/christianortel/rockstar-games-sales",
-    fun: "A consumer-friendly analytics surface over a familiar catalog.",
-  },
-  {
-    n: "06",
-    year: "2026",
-    client: "marketing-analytics-suite",
-    title: "Multi-channel marketing intelligence (ROAS / CPA)",
-    blurb:
-      "Full-stack Python + SQL suite for optimizing multi-channel ad spend — channel-level ROAS, CPA, and incrementality views designed to be wired straight into a planning loop.",
-    metrics: [
-      { k: "Python", v: "+ SQL" },
-      { k: "ROAS / CPA", v: "modeled" },
-      { k: "Multi-ch", v: "attribution" },
-    ],
-    tag: "Growth · Marketing",
-    href: "https://github.com/christianortel/marketing-analytics-suite",
-    fun: "A planning loop for finding which channels actually perform.",
-  },
-  {
-    n: "07",
-    year: "2026",
-    client: "chromehearts-price-tracker",
-    title: "Resale price tracker across Grailed, StockX, Poshmark, eBay, Rinkan",
-    blurb:
-      "Tracks Chrome Hearts retail pricing and pulls live resale comps across the major secondary markets — a working playground for scrape pipelines, cleaning, and longitudinal price analysis.",
-    metrics: [
-      { k: "6+", v: "marketplaces" },
-      { k: "Python", v: "scrape + ETL" },
-      { k: "Longitudinal", v: "price series" },
-    ],
-    tag: "E-commerce · Pricing",
-    href: "https://github.com/christianortel/chromehearts-price-tracker",
-    fun: "A structured pricing view over a fragmented resale market.",
-  },
-];
-
-/** Full public-repo catalog from github.com/christianortel (original work, no forks). */
 export const MORE_PROJECTS: RepoProject[] = [
+  {
+    name: "toxinmap",
+    blurb: "EPA facility reports, geographic search and a Three.js globe of reported releases.",
+    lang: "TypeScript",
+    category: "Data & prediction",
+    href: "https://github.com/christianortel/toxinmap",
+  },
+  {
+    name: "rockstar-games-sales",
+    blurb: "Cross-platform sales comparisons, interactive charts and a browser SQL lab.",
+    lang: "TypeScript",
+    category: "Data & prediction",
+    href: "https://github.com/christianortel/rockstar-games-sales",
+  },
+  {
+    name: "marketing-analytics-suite",
+    blurb:
+      "A Streamlit simulator for reallocating a campaign budget across three channels using synthetic returns.",
+    lang: "Python",
+    category: "Data & prediction",
+    href: "https://github.com/christianortel/marketing-analytics-suite",
+  },
+  {
+    name: "chromehearts-price-tracker",
+    blurb:
+      "A FastAPI and Next.js resale tracker with tested marketplace parsers and a review step for uncertain matches.",
+    lang: "Python",
+    category: "Data & prediction",
+    href: "https://github.com/christianortel/chromehearts-price-tracker",
+  },
   // AI & LLM
   {
     name: "livestream-agent-dazzle",
@@ -234,14 +121,15 @@ export const MORE_PROJECTS: RepoProject[] = [
   // Data & prediction
   {
     name: "UFC-FightPredictor",
-    blurb: "End-to-end data science app predicting UFC fight outcomes.",
+    blurb: "A Streamlit matchup explorer that scores fighters using weighted statistics.",
     lang: "Python",
     href: "https://github.com/christianortel/UFC-FightPredictor",
     category: "Data & prediction",
   },
   {
     name: "premier-league-predictor",
-    blurb: "Web scraping + statistical modeling for football match analysis.",
+    blurb:
+      "A random forest uses rolling form and goals to predict results, tested on the most recent 20% of matches.",
     lang: "Python",
     href: "https://github.com/christianortel/premier-league-predictor",
     category: "Data & prediction",
@@ -255,7 +143,7 @@ export const MORE_PROJECTS: RepoProject[] = [
   },
   {
     name: "coldplunge-sauna-redlight-tracker",
-    blurb: "Recovery-protocol tracker for cold plunge, sauna, and red-light sessions.",
+    blurb: "Thermal Index compares demand trends for cold plunges, saunas and red light therapy.",
     lang: "TypeScript",
     href: "https://github.com/christianortel/coldplunge-sauna-redlight-tracker",
     category: "Data & prediction",
@@ -320,8 +208,7 @@ export const MORE_PROJECTS: RepoProject[] = [
   },
   {
     name: "personal-portfolio",
-    blurb:
-      "This site — a responsive TanStack Start and React 19 portfolio with an interactive React Three Fiber lanyard, accessible navigation, and recruiter-ready case studies.",
+    blurb: "The source for this website, including the scroll-controlled 3D badge and Orbit Run.",
     lang: "TypeScript",
     href: "https://github.com/christianortel/personal-portfolio",
     category: "Games & extensions",

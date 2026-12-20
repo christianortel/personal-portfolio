@@ -1,11 +1,11 @@
 {
   "name": "Christian Ortel - Portfolio",
   "short_name": "C. Ortel",
-  "description": "Senior Data Analyst and AI / Analytics Engineer portfolio.",
+  "description": "Christian Ortel — Data Analyst / Entrepreneur",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4efe6",
-  "theme_color": "#081426",
+  "background_color": "#070910",
+  "theme_color": "#070910",
   "icons": [
     {
       "src": "/favicon.png",

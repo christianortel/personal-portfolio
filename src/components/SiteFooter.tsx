@@ -1,47 +1,80 @@
-import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import { EMAIL, LINKEDIN_URL, GITHUB_URL, LINK_HUB_URL } from "@/lib/site";
+import { Mark } from "./SiteNav";
 
-const FOOTER_ROUTES = [
-  { to: "/projects", label: "Work" },
-  { to: "/about", label: "About" },
-  { to: "/resume", label: "Resume" },
-  { to: "/contact", label: "Contact" },
-] as const;
-
-export function SiteFooter() {
+export function Contact({ full = false }: { full?: boolean }) {
+  const [result, setResult] = useState("");
+  const Heading = full ? "h1" : "h2";
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setResult("Email copied");
+    } catch {
+      const sel = window.getSelection();
+      const node = document.getElementById("email");
+      if (node && sel) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      setResult("Select and copy the email address");
+    }
+    window.setTimeout(() => setResult(""), 2600);
+  }
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-5 py-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:px-8">
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          {FOOTER_ROUTES.map((l) => (
-            <Link key={l.to} to={l.to} className="transition-colors hover:text-signal">
-              {l.label}
-            </Link>
-          ))}
-          <a
-            href="https://github.com/christianortel"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-signal"
-          >
-            GitHub
+    <section id="contact" className={"section contact" + (full ? " full-contact" : "")}>
+      <div className="star-sky" />
+      <div className="rail">
+        <div className="micro eyebrow">
+          {full ? "Tampa, FL" : "04"} <i>/</i> Contact
+        </div>
+        <Heading className="display">
+          Get in touch<span className="period">.</span>
+        </Heading>
+        <p>Have a role in mind or a project you’d like to talk through?</p>
+        <div className="email-row">
+          <a href={"mailto:" + EMAIL}>
+            <span id="email">{EMAIL}</span>
+            <ArrowUpRight />
           </a>
-          <a
-            href="https://linkedin.com/in/christianortel"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-signal"
-          >
-            LinkedIn
+          <button className="icon-btn" onClick={copy} aria-label="Copy email address">
+            {result === "Email copied" ? <Check /> : <Copy />}
+          </button>
+          <div className="copy-status" role="status">
+            {result}
+          </div>
+        </div>
+        <div className="elsewhere">
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+            LinkedIn <ArrowUpRight />
           </a>
-        </nav>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6">
-          <span className="min-w-0 truncate">
-            © 2026 Christian Ortel · Built in Tampa, deployed at the edge
-          </span>
-          <a href="#top" className="shrink-0 transition-colors hover:text-signal">
-            ↑ Top
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight />
+          </a>
+          <a href={LINK_HUB_URL} target="_blank" rel="noreferrer">
+            Hoo.be <ArrowUpRight />
           </a>
         </div>
+      </div>
+    </section>
+  );
+}
+export function SiteFooter() {
+  return (
+    <footer>
+      <div className="rail end-row">
+        <a href="/" aria-label="Christian Ortel home">
+          <Mark />
+        </a>
+        <span>© 2026 Christian Ortel</span>
+        <button onClick={() => window.dispatchEvent(new Event("open-cmdk"))}>
+          Quick links <kbd>⌘ K</kbd>
+        </button>
+        <a href="#top" className="back-top">
+          Back to top <ArrowUp />
+        </a>
       </div>
     </footer>
   );

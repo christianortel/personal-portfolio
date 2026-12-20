@@ -1,337 +1,202 @@
+"""Run python scripts/generate-resume.py with ReportLab 4 installed."""
+
+from io import BytesIO
 from pathlib import Path
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_RIGHT
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import inch
-from reportlab.platypus import (
-    KeepTogether,
-    Paragraph,
-    SimpleDocTemplate,
-    Spacer,
-    Table,
-    TableStyle,
-)
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
 
+OUTPUT = Path(__file__).resolve().parents[1] / "public" / "christian-ortel-resume.pdf"
+WIDTH, HEIGHT = letter
+LEFT, RIGHT = 44, WIDTH - 44
+INK = HexColor("#181818")
+MUTED = HexColor("#494846")
+RUST = HexColor("#A8430E")
+RULE = HexColor("#D7D3CC")
+NORMAL, BOLD = "Helvetica", "Helvetica-Bold"
+BODY = ParagraphStyle("Body", fontName=NORMAL, fontSize=10.2, leading=14.0, textColor=INK)
+GITHUB = "https://github.com/christianortel"
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "public" / "christian-ortel-resume.pdf"
+# Keep the text and link annotations in reading order for résumé parsers.
+CONTACTS = [
+    ("christian_ortel@yahoo.com", "mailto:christian_ortel@yahoo.com"),
+    ("christianortel.com", "https://christianortel.com"),
+    ("linkedin.com/in/christianortel", "https://linkedin.com/in/christianortel"),
+    ("github.com/christianortel", GITHUB),
+]
 
-INK = colors.HexColor("#18202B")
-MUTED = colors.HexColor("#58616D")
-SIGNAL = colors.HexColor("#B66A16")
-LINE = colors.HexColor("#D8D4CC")
-
-styles = getSampleStyleSheet()
-styles.add(
-    ParagraphStyle(
-        name="ResumeName",
-        parent=styles["Normal"],
-        fontName="Helvetica-Bold",
-        fontSize=23,
-        leading=24,
-        textColor=INK,
-        spaceAfter=2,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="ResumeTitle",
-        parent=styles["Normal"],
-        fontName="Helvetica",
-        fontSize=10,
-        leading=12,
-        textColor=SIGNAL,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="Contact",
-        parent=styles["Normal"],
-        fontName="Helvetica",
-        fontSize=8.1,
-        leading=10.2,
-        alignment=TA_RIGHT,
-        textColor=MUTED,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="Section",
-        parent=styles["Normal"],
-        fontName="Helvetica-Bold",
-        fontSize=9.3,
-        leading=11.4,
-        textColor=INK,
-        spaceBefore=8,
-        spaceAfter=4,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="Role",
-        parent=styles["Normal"],
-        fontName="Helvetica-Bold",
-        fontSize=9.4,
-        leading=11.5,
-        textColor=INK,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="Date",
-        parent=styles["Normal"],
-        fontName="Helvetica",
-        fontSize=8.4,
-        leading=10.6,
-        alignment=TA_RIGHT,
-        textColor=MUTED,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="ResumeBullet",
-        parent=styles["Normal"],
-        fontName="Helvetica",
-        fontSize=8.75,
-        leading=11.25,
-        leftIndent=8,
-        firstLineIndent=-6,
-        textColor=INK,
-        spaceAfter=2.1,
-    )
-)
-styles.add(
-    ParagraphStyle(
-        name="Compact",
-        parent=styles["Normal"],
-        fontName="Helvetica",
-        fontSize=8.75,
-        leading=11.25,
-        textColor=INK,
-    )
-)
-
-
-def section(title: str):
-    return [
-        Spacer(1, 2),
-        Table(
-            [[Paragraph(title.upper(), styles["Section"])]],
-            colWidths=[7.15 * inch],
-            style=TableStyle(
-                [
-                    ("LINEBELOW", (0, 0), (-1, -1), 0.6, LINE),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                    ("TOPPADDING", (0, 0), (-1, -1), 0),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
-                ]
-            ),
-        ),
-    ]
-
-
-def role(company: str, title: str, location: str, dates: str, bullets: list[str]):
-    heading = Table(
-        [[Paragraph(f"{company} | {title}", styles["Role"]), Paragraph(f"{location}<br/>{dates}", styles["Date"])]],
-        colWidths=[5.62 * inch, 1.53 * inch],
-        style=TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
-            ]
-        ),
-    )
-    return KeepTogether(
-        [heading, *[Paragraph(f"- {item}", styles["ResumeBullet"]) for item in bullets]]
-    )
-
-
-story = []
-header = Table(
-    [
+EXPERIENCE = [
+    (
+        "PwC via TEKsystems",
+        "Data & Analytics Analyst, Learning Insights",
+        "Aug 2026 - Present",
         [
-            [Paragraph("CHRISTIAN R. ORTEL", styles["ResumeName"]), Paragraph("SENIOR DATA ANALYST | AI / ANALYTICS ENGINEER", styles["ResumeTitle"])],
-            Paragraph(
-                "Tampa, FL | (518) 925-7498<br/>"
-                '<link href="mailto:christian_ortel@yahoo.com">christian_ortel@yahoo.com</link><br/>'
-                '<link href="https://linkedin.com/in/christianortel">linkedin.com/in/christianortel</link> | '
-                '<link href="https://github.com/christianortel">github.com/christianortel</link>',
-                styles["Contact"],
-            ),
-        ]
-    ],
-    colWidths=[4.25 * inch, 2.9 * inch],
-    style=TableStyle(
-        [
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-        ]
+            "Write SQL Server queries in Toad to investigate duplicate learner records, mismatched IDs and conflicting course completion data across systems.",
+            "Run SQL extracts through Alteryx and check mandatory curriculum reports against learner transcripts and enrollment criteria.",
+        ],
     ),
-)
-story.append(header)
-story.append(Spacer(1, 5))
-story.append(
-    Paragraph(
-        "Senior data analyst with experience across financial-services risk, reporting automation, applied AI, and stakeholder-facing analytics. Builds practical systems with SQL, Python, Snowflake, RAG workflows, Tableau, and Power BI.",
-        styles["Compact"],
-    )
-)
-
-story.extend(section("Professional Experience"))
-story.append(
-    role(
-        "Citi Bank N.A.",
-        "AVP - Data Science Senior Analyst",
-        "Tampa, FL",
+    (
+        "Citi",
+        "Assistant Vice President, Data Science Senior Analyst",
         "Jan 2023 - Mar 2026",
         [
-            "Automated monthly ICRM stakeholder reporting with a Python and pandas ETL over Jira sprint data and KPIs, reducing a four-week manual workflow to about ten minutes.",
-            "Supported a Gemini RAG workflow that generated SQL from plain-English questions over a 1.5M-row Snowflake dataset, improving access for risk and compliance teams.",
-            "Designed A/B prompt tests and stakeholder feedback loops to improve SQL reliability for non-technical users.",
-            "Validated monthly UAT and Production Tableau dashboards and translated reporting requirements across business, risk, governance, and technical teams.",
+            "Cut monthly compliance report preparation from <b>4 weeks to about 10 minutes</b> by using Python and pandas to turn Jira sprint data and performance metrics into PowerPoint slides.",
+            "Helped build a Gemini workflow using retrieval-augmented generation (RAG) to turn plain-English questions into SQL for <b>1.5 million rows</b> in Snowflake. Ran A/B tests to improve query accuracy.",
+            "Compared Tableau dashboards in test and production and flagged discrepancies for risk and engineering teams.",
         ],
-    )
-)
-story.append(
-    role(
-        "JPMorgan Chase & Co. (via mThree)",
+    ),
+    (
+        "JPMorgan Chase via mThree",
         "Production Support Analyst",
-        "Tampa, FL",
         "Oct 2021 - Dec 2022",
         [
-            "Built Tableau and SQL reporting for real-time visibility into payment processing and automated a pre-deployment checklist with SQL and Excel VBA.",
+            "Built real-time Tableau dashboards with SQL to monitor payment processing. Used SQL and Excel VBA to automate pre-deployment checks for new clients.",
         ],
-    )
-)
-story.append(
-    role(
-        "Nusr-Et",
-        "Accounting Analyst",
-        "Boston, MA",
-        "Aug 2020 - Sep 2021",
+    ),
+    (
+        "iDecentralize Finance",
+        "Co-Founder & Blockchain Developer",
+        "2021 - 2025",
         [
-            "Built Excel pivot-table financial statements covering profit, expenses, and tax deductions; resolved billing and payment-processor issues.",
+            "Built OniGiri, a Python agent that used Llama 3.1 and CoinMarketCap data to publish market analysis. Developed Solidity contracts and a Node.js backend for an NFT collection on Polygon.",
         ],
-    )
-)
-story.append(
-    role(
-        "TD Bank",
-        "Bank Teller I",
-        "Boston, MA",
-        "Aug 2019 - Mar 2020",
-        [
-            "Supported account setup and closure, loan applications, customer relationships, and compromised-card resolution.",
-        ],
-    )
-)
+    ),
+]
 
-story.extend(section("Selected Engineering Work"))
-story.append(
-    role(
-        "Onigiri",
-        "AI Engineer - Side Venture",
-        "Remote",
-        "Oct 2024 - Jan 2025",
-        [
-            "Deployed a Llama 3.1 Twitter agent on a custom Python RAG framework and integrated CoinMarketCap data for market-sentiment publishing through the Twitter API.",
-        ],
-    )
-)
-story.append(
-    role(
-        "iDecentralize Finance / WorldStar HipHop",
-        "Blockchain Developer / Software Engineer",
-        "Remote",
-        "Oct 2021 - Jul 2022",
-        [
-            "Built Solidity ERC-721 contracts, Polygon token-gated trading access, Node.js backends, weighted-rarity NFT generation, and automated IPFS metadata publishing.",
-        ],
-    )
-)
-
-story.extend(section("Founder Ventures"))
-story.append(
-    Paragraph(
-        "<b>Tallownaise:</b> Built a consumer food brand, product thesis, visual identity, and direct-to-consumer storefront around grass-fed beef-tallow mayonnaise. <b>Motionless Labs / Peptipedia:</b> Built a gated research catalog with lot documentation and a separate plain-language education site. <b>toxinmap:</b> Developing an interactive environmental-data globe for toxic releases and PFAS exposure context.",
-        styles["Compact"],
-    )
-)
-
-story.extend(section("Education and Credentials"))
-story.append(
-    Table(
-        [
-            [
-                Paragraph(
-                    "<b>Suffolk University</b> - BS, Big Data &amp; Business Analytics; Cybersecurity concentration<br/>"
-                    "GPA 3.425/4.0 | Dean's List 2019-2021 | Trustee Scholarship | Transfer Excellence Award",
-                    styles["Compact"],
-                ),
-                Paragraph("Boston, MA<br/>May 2021", styles["Date"]),
-            ]
-        ],
-        colWidths=[5.62 * inch, 1.53 * inch],
-        style=TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 1),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ]
-        ),
-    )
-)
-story.append(
-    Paragraph(
-        "<b>Credentials:</b> Google Data Analytics Professional Certificate (2026) | PCAP - Certified Associate in Python Programming (2025) | Florida 2-15 Life, Health &amp; Annuity License (expires Aug 2026) | mThree Production Support (2021)",
-        styles["Compact"],
-    )
-)
-
-story.extend(section("Skills"))
-story.append(
-    Paragraph(
-        "<b>Data:</b> SQL, Snowflake, Oracle, Teradata, Python, pandas, NumPy, data modeling | "
-        "<b>Analytics:</b> Tableau, Power BI, Excel VBA, SAS, R, KPI reporting | "
-        "<b>AI / Engineering:</b> RAG, Gemini, prompt evaluation, Git, Kubernetes, TypeScript, APIs",
-        styles["Compact"],
-    )
-)
+PROJECTS = [
+    ("ToxinMap", f"{GITHUB}/toxinmap", "Used Python to normalize EPA records and map U.S. toxic releases on a 3D globe."),
+    ("Rockstar Games Sales", f"{GITHUB}/rockstar-games-sales", "Built a sales atlas with platform comparisons and an in-browser SQL lab."),
+    ("Peptipedia", "https://peptipedia.xyz", "Created a searchable reference that explains peptide research in plain language."),
+    ("Motionless Labs", "https://motionlesslabs.com", "Built a research catalog where buyers can look up lab reports by lot number."),
+    ("Tallownaise", "https://tallownaise.com", "Developed a beef tallow mayonnaise brand and built its online storefront."),
+]
 
 
-def add_metadata(canvas, document):
-    canvas.saveState()
-    canvas.setTitle("Christian Ortel - Resume")
-    canvas.setAuthor("Christian Ortel")
-    canvas.setSubject("Senior Data Analyst and AI / Analytics Engineer resume")
-    canvas.setFillColor(MUTED)
-    canvas.setFont("Helvetica", 6.8)
-    footer = "christianortel.com | Updated July 2026"
-    canvas.drawString(document.leftMargin, 0.31 * inch, footer)
-    canvas.drawRightString(letter[0] - document.rightMargin, 0.31 * inch, "1")
-    canvas.restoreState()
+def header(pdf):
+    pdf.setFillColor(INK)
+    pdf.setFont(BOLD, 29)
+    pdf.drawString(LEFT, HEIGHT - 62, "Christian R. Ortel")
+    pdf.setFont(NORMAL, 11.5)
+    pdf.drawString(LEFT, HEIGHT - 81, "Data Analyst / Entrepreneur")
+    pdf.setFillColor(MUTED)
+    pdf.setFont(NORMAL, 10.5)
+    pdf.drawRightString(RIGHT, HEIGHT - 81, "Tampa, FL")
+
+    baseline, size = HEIGHT - 102, 9.4
+    widths = [stringWidth(label, NORMAL, size) for label, _ in CONTACTS]
+    gap = (RIGHT - LEFT - sum(widths)) / (len(CONTACTS) - 1)
+    if gap < 10:
+        raise ValueError("Contact links exceed the header width.")
+    x = LEFT
+    pdf.setFont(NORMAL, size)
+    for (label, href), width in zip(CONTACTS, widths):
+        if x > LEFT:
+            pdf.setFillColor(RUST)
+            pdf.circle(x - gap / 2, baseline + 3, 1.1, fill=1, stroke=0)
+        pdf.setFillColor(MUTED)
+        pdf.drawString(x, baseline, label)
+        pdf.linkURL(href, (x, baseline - 3, x + width, baseline + size))
+        x += width + gap
+    return baseline
 
 
-doc = SimpleDocTemplate(
-    str(OUTPUT),
-    pagesize=letter,
-    leftMargin=0.68 * inch,
-    rightMargin=0.68 * inch,
-    topMargin=0.48 * inch,
-    bottomMargin=0.46 * inch,
-    title="Christian Ortel - Resume",
-    author="Christian Ortel",
-)
-doc.build(story, onFirstPage=add_metadata, onLaterPages=add_metadata)
-print(f"Generated {OUTPUT}")
+def section(pdf, y, title):
+    y -= 26
+    text = pdf.beginText(LEFT, y)
+    text.setFillColor(RUST)
+    text.setFont(BOLD, 9.5)
+    text.setCharSpace(1.3)
+    text.textOut(title.upper())
+    text.setCharSpace(0)
+    pdf.drawText(text)
+    pdf.setStrokeColor(RULE)
+    pdf.setLineWidth(0.65)
+    pdf.line(text.getX() + 1.3 * len(title) + 12, y + 3.5, RIGHT, y + 3.5)
+    return y - 10
+
+
+def heading(pdf, y, name, detail, dates):
+    y -= 10
+    start = LEFT + stringWidth(name, BOLD, 11.3) + 15
+    if start + stringWidth(detail, NORMAL, 10.1) > RIGHT - stringWidth(dates, NORMAL, 9.5) - 8:
+        raise ValueError(f"Heading too wide for {name}.")
+    pdf.setFillColor(INK)
+    pdf.setFont(BOLD, 11.3)
+    pdf.drawString(LEFT, y, name)
+    pdf.setFont(NORMAL, 10.1)
+    pdf.drawString(start, y, detail)
+    pdf.setFillColor(MUTED)
+    pdf.setFont(NORMAL, 9.5)
+    pdf.drawRightString(RIGHT, y, dates)
+    pdf.setStrokeColor(RULE)
+    pdf.line(start - 7.5, y - 1, start - 7.5, y + 8)
+    return y - 5
+
+
+def paragraph(pdf, y, content, indent=0):
+    block = Paragraph(content, BODY)
+    _, height = block.wrap(RIGHT - LEFT - indent, HEIGHT)
+    block.drawOn(pdf, LEFT + indent, y - height)
+    return y - height
+
+
+def detail_row(pdf, y, label, detail):
+    pdf.setFont(BOLD, BODY.fontSize)
+    pdf.setFillColor(INK)
+    pdf.drawString(LEFT, y - BODY.fontSize, label)
+    return paragraph(pdf, y, detail, indent=101)
+
+
+def build():
+    # Write only after layout checks pass, and keep repeated builds byte-identical.
+    output = BytesIO()
+    pdf = Canvas(output, pagesize=letter, invariant=1)
+    pdf.setTitle("Christian R. Ortel | Resume")
+    pdf.setAuthor("Christian R. Ortel")
+    pdf.setSubject("Data Analyst / Entrepreneur")
+    y = header(pdf)
+    y = section(pdf, y, "Experience")
+    for index, (company, role, dates, bullets) in enumerate(EXPERIENCE):
+        y = heading(pdf, y - (8 if index else 0), company, role, dates)
+        for item in bullets:
+            pdf.setFillColor(MUTED)
+            pdf.circle(LEFT + 3, y - 7.3, 1.25, fill=1, stroke=0)
+            y = paragraph(pdf, y, item, indent=12) - 2
+
+    y = paragraph(pdf, y - 5, "<b>Earlier roles</b> &nbsp; Nusr-Et, Accounting Analyst (2020 - 2021) &nbsp; · &nbsp; TD Bank, Bank Teller I (2019 - 2020)")
+    y = section(pdf, y, "Selected projects & ventures")
+    for name, url, description in PROJECTS:
+        pdf.setFillColor(INK)
+        pdf.setFont(BOLD, 10.2)
+        pdf.drawString(LEFT, y - BODY.fontSize, name)
+        edge = LEFT + stringWidth(name, BOLD, 10.2)
+        pdf.linkURL(url, (LEFT, y - 13, edge, y))
+        pdf.setStrokeColor(RUST)
+        pdf.setLineWidth(0.6)
+        pdf.line(LEFT, y - 12.5, edge, y - 12.5)
+        y = paragraph(pdf, y, description, indent=124) - 4
+
+    y = section(pdf, y, "Education & credentials")
+    y = heading(pdf, y, "Suffolk University", "BS, Big Data & Business Analytics, Cybersecurity concentration", "May 2021")
+    y = paragraph(pdf, y, "Dean’s List (2019 - 2021) &nbsp; · &nbsp; Trustee Scholarship &nbsp; · &nbsp; Transfer Excellence Award")
+    y = detail_row(pdf, y - 6, "Python Institute", "PCAP - Certified Associate in Python Programming")
+    y = detail_row(pdf, y - 2, "Google", "Data Analytics Professional Certificate")
+    y = detail_row(pdf, y - 2, "mThree", "Production Support (SQL, Git, Kubernetes, R)")
+
+    y = section(pdf, y, "Technical skills")
+    y = detail_row(pdf, y, "Data & reporting", "SQL Server, Snowflake, Oracle SQL, Teradata, Alteryx, Tableau, Power BI, Excel VBA")
+    y = detail_row(pdf, y - 3, "Programming & AI", "Python, pandas, NumPy, R, TypeScript, Git, Gemini, RAG, prompt evaluation")
+    if y < 32:
+        raise ValueError(f"Content extends past the bottom margin ({y:.1f} pt remaining).")
+    pdf.showPage()
+    pdf.save()
+    OUTPUT.write_bytes(output.getvalue())
+    print(f"Generated {OUTPUT} ({y:.1f} pt remaining).")
+
+
+if __name__ == "__main__":
+    build()

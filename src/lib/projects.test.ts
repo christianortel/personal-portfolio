@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FEATURED_PROJECTS, MORE_PROJECTS, PROFESSIONAL_CASES, REPO_CATEGORIES } from "./projects";
+import { FEATURED_PROJECTS } from "./featured";
+import { existsSync } from "node:fs";
+import { MORE_PROJECTS, PROFESSIONAL_CASES, REPO_CATEGORIES } from "./projects";
 
 describe("PROFESSIONAL_CASES", () => {
   it("has complete case-study fields with stack tags", () => {
@@ -16,33 +18,28 @@ describe("PROFESSIONAL_CASES", () => {
 });
 
 describe("FEATURED_PROJECTS", () => {
-  it("numbers cards sequentially from 01 with no duplicates", () => {
-    const ns = FEATURED_PROJECTS.map((p) => p.n);
-    expect(new Set(ns).size).toBe(ns.length);
-    expect(ns).toEqual(ns.map((_, i) => String(i + 1).padStart(2, "0")));
-  });
-
-  it("uses https or mailto links only", () => {
+  it("pairs every project with a unique identifier, local image, story and working link format", () => {
+    const ids = FEATURED_PROJECTS.map((p) => p.id);
+    expect(new Set(ids).size).toEqual(ids.length);
+    expect(ids.slice(0, 2)).toEqual(["motionless", "tallownaise"]);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "toxinmap",
+        "peptipedia",
+        "tallownaise",
+        "motionless",
+        "rockstar",
+        "anchorread",
+      ]),
+    );
     for (const p of FEATURED_PROJECTS) {
-      expect(p.href).toMatch(/^(https:\/\/|mailto:)/);
-    }
-  });
-
-  it("gives every card exactly three metrics", () => {
-    for (const p of FEATURED_PROJECTS) {
-      expect(p.metrics).toHaveLength(3);
-    }
-  });
-
-  it("marks every pre-launch venture as Founder", () => {
-    const prelaunch = FEATURED_PROJECTS.filter((p) => p.year.includes("Pre-launch"));
-    expect(prelaunch.length).toBeGreaterThanOrEqual(4);
-    for (const p of prelaunch) {
-      expect(`${p.client} ${p.metrics.map((m) => m.k + m.v).join(" ")}`).toMatch(/Founder/);
+      expect(existsSync("public" + p.image)).toBe(true);
+      expect(p.story.length).toBeGreaterThan(80);
+      expect(p.live || p.repo).toMatch(/^https:\/\//);
+      if (p.repo) expect(MORE_PROJECTS.some((r) => r.href === p.repo)).toBe(true);
     }
   });
 });
-
 describe("MORE_PROJECTS", () => {
   it("only uses declared categories", () => {
     for (const r of MORE_PROJECTS) {

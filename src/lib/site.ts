@@ -1,6 +1,8 @@
 /** Single source of truth for site-wide constants. */
 export const SITE_URL = "https://christianortel.com";
 export const SITE_NAME = "Christian Ortel";
+export const PROFILE_ROLES = ["Data Analyst", "Entrepreneur"] as const;
+export const PROFILE_TITLE = PROFILE_ROLES.join(" / ");
 export const EMAIL = "christian_ortel@yahoo.com";
 export const PHONE = "(518) 925-7498";
 export const PHONE_INTL = "+1-518-925-7498";
