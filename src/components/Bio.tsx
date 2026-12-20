@@ -1,4 +1,13 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  MapPin,
+  GraduationCap,
+  Palette,
+  CodeXml,
+  Bot,
+  ScanLine,
+  HeartHandshake,
+} from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
 export function Bio({ full = false }: { full?: boolean }) {
   const Heading = full ? "h1" : "h2";
@@ -16,7 +25,7 @@ export function Bio({ full = false }: { full?: boolean }) {
             {full ? "Profile" : "03"} <i>/</i> About me
           </div>
           <Heading className="display">
-            Hi, I’m Christian<span className="period">.</span>
+            Hi, I’m <em>Christian.</em>
           </Heading>
           <p>
             I’m from New York, studied analytics in Boston and now live in Tampa. My first job in
@@ -50,6 +59,45 @@ export function Bio({ full = false }: { full?: boolean }) {
     </section>
   );
 }
+const community = [
+  {
+    icon: GraduationCap,
+    title: "Suffolk Blockchain Club",
+    role: "Consultant",
+    text: "I helped students choose projects and find their first roles in blockchain, including two developers who joined Koi Network and one who joined Mythical Games.",
+  },
+  {
+    icon: Palette,
+    title: "buildspace",
+    role: "Nights & Weekends · 2022",
+    text: "My dad and I turned his airbrushed horror artwork into digital collectibles. We designed membership tiers around signed prints, shirts and video calls with him.",
+  },
+  {
+    icon: CodeXml,
+    title: "MegaVolt Corp",
+    role: "Project intern · 2022",
+    text: "I worked with Franky Nines and the team behind SupDucks, contributed code to MegaToads and learned how the team ran a creative brand.",
+  },
+  {
+    icon: Bot,
+    title: "ETHGlobal",
+    role: "Hackathon · 2022",
+    text: "We built Greedy Bots on Polygon. Each robot had a unique mix of traits and was designed to give its owner access to a trading bot they could run locally.",
+  },
+  {
+    icon: ScanLine,
+    title: "Chainlink",
+    role: "Hackathon · 2021",
+    text: "We explored how a neural network might flag signs of cancer in CT scans and how patients could control who had access to their images and results.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "YWAM Kona",
+    role: "Mission Builder · 2021",
+    text: "I spent the summer volunteering with Youth With A Mission at the University of the Nations in Hawaii. I worked in the cafeteria and drove our group around the island.",
+  },
+];
+
 export function Community() {
   return (
     <section className="section community">
@@ -59,27 +107,15 @@ export function Community() {
           Community<span className="period">.</span>
         </h2>
         <div className="columns">
-          <div>
-            <h3>Hawaii</h3>
-            <p>
-              In 2021, I volunteered with Youth With A Mission in Kona. I helped in the cafeteria
-              and drove groups around the island.
-            </p>
-          </div>
-          <div>
-            <h3>Suffolk Blockchain Club</h3>
-            <p>
-              After graduating, I came back as a consultant to help students choose projects, learn
-              development tools and find their first roles.
-            </p>
-          </div>
-          <div>
-            <h3>Hackathons</h3>
-            <p>
-              At Chainlink and ETHGlobal events I worked on projects ranging from access controls
-              for medical records to a membership system built on Polygon.
-            </p>
-          </div>
+          {community.map(({ title, role, text, icon: Icon }) => (
+            <div key={title}>
+              <div className="micro">
+                <Icon aria-hidden="true" /> {role}
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

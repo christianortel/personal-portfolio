@@ -4,8 +4,8 @@
   "description": "Christian Ortel — Data Analyst / Entrepreneur",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070910",
-  "theme_color": "#070910",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
   "icons": [
     {
       "src": "/favicon.png",

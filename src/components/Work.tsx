@@ -1,11 +1,28 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowUpRight, ArrowRight, X, Github, Search } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, X, Github, Search } from "lucide-react";
 import { FEATURED_PROJECTS, type Project } from "@/lib/featured";
 import { MORE_PROJECTS, REPO_CATEGORIES } from "@/lib/projects";
 import { GITHUB_URL } from "@/lib/site";
 
-function ProjectDialog({ item, close }: { item: Project; close: () => void }) {
+import { tiltMove, tiltReset } from "@/lib/tilt";
+import { spotlightMove } from "@/lib/spotlight";
+
+function ProjectDialog({
+  initial,
+  items,
+  close,
+}: {
+  initial: Project;
+  items: Project[];
+  close: () => void;
+}) {
+  const [index, setIndex] = useState(() => items.indexOf(initial));
   const dialog = useRef<HTMLDialogElement>(null);
+  const item = items[index];
+  const turn = (step: number) => {
+    setIndex((current) => (current + step + items.length) % items.length);
+    dialog.current?.scrollTo({ top: 0, behavior: "instant" });
+  };
   useEffect(() => {
     const el = dialog.current!;
     const old = document.body.style.overflow;
@@ -22,18 +39,57 @@ function ProjectDialog({ item, close }: { item: Project; close: () => void }) {
       className="case-dialog"
       aria-labelledby="case-title"
       onCancel={close}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowRight") turn(1);
+        if (event.key === "ArrowLeft") turn(-1);
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
     >
       <div className="case-wrap">
-        <button className="icon-btn dismiss" aria-label="Close project" onClick={close}>
+        <button
+          className="icon-btn dismiss"
+          aria-label="Close project"
+          title="Close project"
+          onClick={close}
+        >
           <X />
         </button>
         <img width="1440" height="900" src={item.image} alt={item.title + " website preview"} />
         <div className="case-content">
-          <p className="micro">{item.specialty}</p>
-          <h2 id="case-title">{item.title}</h2>
+          <div className="story-nav">
+            <p className="micro">{item.specialty}</p>
+            {items.length > 1 && (
+              <div>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Previous project"
+                  title="Previous project"
+                  onClick={() => turn(-1)}
+                >
+                  <ArrowLeft />
+                </button>
+                <span>
+                  {index + 1} / {items.length}
+                </span>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Next project"
+                  title="Next project"
+                  onClick={() => turn(1)}
+                >
+                  <ArrowRight />
+                </button>
+              </div>
+            )}
+          </div>
+          <h2 id="case-title" aria-live="polite">
+            {item.title}
+          </h2>
           <h3>{item.question}</h3>
           <p>{item.story}</p>
           <p>{item.detail}</p>
@@ -65,6 +121,36 @@ function ProjectDialog({ item, close }: { item: Project; close: () => void }) {
     </dialog>
   );
 }
+export function ProjectStrip() {
+  const [open, setOpen] = useState<Project | null>(null);
+  return (
+    <div className="project-strip">
+      <div className="rail">
+        <a className="micro" href="#work">
+          Featured <ArrowRight />
+        </a>
+        <div className="previews">
+          {FEATURED_PROJECTS.slice(0, 4).map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setOpen(item)}
+              aria-haspopup="dialog"
+              aria-label={"Preview " + item.title}
+            >
+              <img src={item.image} alt="" width="64" height="40" fetchPriority="low" />
+              {item.title}
+              <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      </div>
+      {open && (
+        <ProjectDialog initial={open} items={FEATURED_PROJECTS} close={() => setOpen(null)} />
+      )}
+    </div>
+  );
+}
+
 export function Work({ standalone = false }: { standalone?: boolean }) {
   const [type, setType] = useState("All");
   const [open, setOpen] = useState<Project | null>(null);
@@ -79,7 +165,7 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
         </div>
         <div className="section-head">
           <Heading className="display">
-            Selected work<span className="period">.</span>
+            Selected <em>work.</em>
           </Heading>
           <div className="filters" role="group" aria-label="Filter featured work">
             {options.map((name) => (
@@ -98,9 +184,17 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
                 aria-label={"Explore " + item.title}
                 aria-haspopup="dialog"
               >
-                <span className="shot">
+                <span
+                  className="shot"
+                  onMouseMove={(event) => {
+                    tiltMove(event);
+                    spotlightMove(event);
+                  }}
+                  onMouseLeave={tiltReset}
+                >
                   <img src={item.image} alt="" loading="lazy" width="1440" height="900" />
                 </span>
+                <span className="micro project-type">{item.specialty}</span>
                 <span className="project-name">
                   {item.title}
                   <span className="icon-btn">
@@ -118,7 +212,7 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
           </a>
         )}
       </div>
-      {open && <ProjectDialog item={open} close={() => setOpen(null)} />}
+      {open && <ProjectDialog initial={open} items={group} close={() => setOpen(null)} />}
     </section>
   );
 }
@@ -126,6 +220,13 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
 export function Repositories() {
   const [cat, setCat] = useState("");
   const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const category = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    // Keep input entered before the server-rendered controls became interactive.
+    setQuery(search.current?.value ?? "");
+    setCat(category.current?.value ?? "");
+  }, []);
   const results = MORE_PROJECTS.filter(
     (r) =>
       (!cat || cat === r.category) &&
@@ -142,7 +243,7 @@ export function Repositories() {
         </div>
         <div className="section-head">
           <h2 className="display">
-            Project archive<span className="period">.</span>
+            Project <em>archive.</em>
           </h2>
           <a href={GITHUB_URL} className="pill line" target="_blank" rel="noreferrer">
             GitHub profile
@@ -153,6 +254,7 @@ export function Repositories() {
           <label>
             <Search />
             <input
+              ref={search}
               type="search"
               placeholder="Search projects or tools"
               aria-label="Search public projects"
@@ -161,6 +263,7 @@ export function Repositories() {
             />
           </label>
           <select
+            ref={category}
             value={cat}
             onChange={(e) => setCat(e.target.value)}
             aria-label="Filter by category"

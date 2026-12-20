@@ -31,7 +31,7 @@ export function Contact({ full = false }: { full?: boolean }) {
           {full ? "Tampa, FL" : "04"} <i>/</i> Contact
         </div>
         <Heading className="display">
-          Get in touch<span className="period">.</span>
+          Get in <em>touch.</em>
         </Heading>
         <p>Have a role in mind or a project you’d like to talk through?</p>
         <div className="email-row">
@@ -39,7 +39,12 @@ export function Contact({ full = false }: { full?: boolean }) {
             <span id="email">{EMAIL}</span>
             <ArrowUpRight />
           </a>
-          <button className="icon-btn" onClick={copy} aria-label="Copy email address">
+          <button
+            className="icon-btn"
+            onClick={copy}
+            aria-label="Copy email address"
+            title="Copy email address"
+          >
             {result === "Email copied" ? <Check /> : <Copy />}
           </button>
           <div className="copy-status" role="status">

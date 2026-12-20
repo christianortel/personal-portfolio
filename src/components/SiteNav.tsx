@@ -82,6 +82,7 @@ export function SiteNav({ page = "top" }: { page?: string }) {
           onClick={() => setOpen(false)}
         >
           <Mark />
+          <span>Christian Ortel</span>
         </a>
         <nav aria-label="Primary" className={open ? "links open" : "links"} id="site-links">
           {links.map(([id, label]) => (

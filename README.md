@@ -25,6 +25,8 @@ Orbit Run is an optional timing game. Start the orbit and use Space, the capture
 
 The routes are `/`, `/projects`, `/resume`, `/about` and `/contact`. All five have individual titles, descriptions and social previews. The PDF remains available at `/christian-ortel-resume.pdf`.
 
+The featured strip opens the project viewer from the homepage. In the gallery, choose a category to limit the viewer to matching projects. The previous and next buttons and left and right arrow keys cycle through that selection.
+
 ## Maintaining the site
 
 - Edit the six project stories in `src/lib/featured.ts` and their 16:10 images in `public/work`. The game has a matching sequence of targets in `src/lib/orbit.ts`.
@@ -33,5 +35,6 @@ The routes are `/`, `/projects`, `/resume`, `/about` and `/contact`. All five ha
 - Contact and canonical URL constants live in `src/lib/site.ts`.
 - The badge geometry, printing and scroll behavior live in `src/components/badge`. The front and back images in `public/badge` are static renders of the two faces. If the profile changes, also regenerate `hoo.svg` and the rear image, then verify the code in a mobile screenshot.
 - The optional game’s Earth rendering and cleanup are in `src/components/globe`. The texture maps are local conversions of the night and relief maps used in [ToxinMap](https://github.com/christianortel/toxinmap/tree/main/public/textures). City arcs are illustrative.
-- Geist and Geist Mono are self-hosted. See `public/fonts/OFL.txt` for the font license.
+- Geist, Geist Mono and Newsreader are self-hosted. Font licenses are in `public/fonts/OFL.txt` and `public/fonts/newsreader-LICENSE.txt`.
+- The canvas in `src/components/fx/SignalField.tsx` draws the responsive data waves behind the lanyard. Motion pauses offscreen, during Orbit Run and when the visitor pauses the scene.
 - Do not edit the generated `src/routeTree.gen.ts` by hand.

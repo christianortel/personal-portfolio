@@ -128,7 +128,7 @@ export function CaseStudies() {
       <div className="rail">
         <div className="micro eyebrow">Enterprise analytics</div>
         <h2 className="display">
-          Case studies<span className="period">.</span>
+          Case <em>studies.</em>
         </h2>
         <div className="jobs">
           {PROFESSIONAL_CASES.map((item) => (

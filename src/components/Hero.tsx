@@ -5,14 +5,17 @@ import {
   Gamepad2,
   Pause,
   Play,
-  Mouse,
+  MapPin,
   Github,
   Linkedin,
   Mail,
 } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL, EMAIL, PROFILE_ROLES } from "@/lib/site";
+import { SignalField } from "./fx/SignalField";
+import { Magnetic } from "./fx/Magnetic";
 import { Lanyard } from "./badge/Lanyard";
 import { OrbitGame } from "./globe/OrbitGame";
+import { ProjectStrip } from "./Work";
 
 export function Socials() {
   return (
@@ -30,6 +33,27 @@ export function Socials() {
   );
 }
 
+function LocalTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+    const update = () => setTime(clock.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 10000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <span className="location">
+      <MapPin size={15} /> Tampa, FL <span>{time}</span>
+    </span>
+  );
+}
+
 export function Hero() {
   const [game, setGame] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -44,55 +68,59 @@ export function Hero() {
   return (
     <div className={"hero-stage" + (paused ? " resting" : "")} aria-label="Introduction">
       <div className={"hero" + (paused ? " paused" : "")}>
-        <div className="light-field" aria-hidden="true" />
-        <div className="star-sky" />
-        <div className="rail intro-layout">
-          <div className="hero-copy">
-            <div className="micro role">
-              <span />
-              {PROFILE_ROLES[0]} <i>/</i> {PROFILE_ROLES[1]}
+        <div className="hero-main">
+          <div className="light-field" aria-hidden="true" />
+          <SignalField paused={paused || game} />
+          <div className="rail intro-layout">
+            <div className="hero-copy">
+              <div className="micro role">
+                <span />
+                {PROFILE_ROLES[0]} <i>/</i> {PROFILE_ROLES[1]}
+              </div>
+              <h1>
+                Christian <br />
+                <em>Ortel.</em>
+              </h1>
+              <p>
+                I work on learning analytics at <strong>PwC</strong>. I also founded{" "}
+                <strong>Motionless Labs</strong> and <strong>Tallownaise</strong>.
+              </p>
+              <div className="actions">
+                <Magnetic strength={paused ? 0 : 0.09}>
+                  <a className="pill solid" href="#work">
+                    View my work <ArrowDown />
+                  </a>
+                </Magnetic>
+                <a className="pill line" href="#contact">
+                  Get in touch <ArrowUpRight />
+                </a>
+              </div>
             </div>
-            <h1>
-              Christian <br />
-              Ortel<span>.</span>
-            </h1>
-            <p>
-              I work on learning analytics at <strong>PwC</strong>. I also founded{" "}
-              <strong>Motionless Labs</strong> and <strong>Tallownaise</strong>.
-            </p>
-            <div className="actions">
-              <a className="pill solid" href="#work">
-                View my work <ArrowDown />
-              </a>
-              <a className="pill line" href="#contact">
-                Get in touch <ArrowUpRight />
-              </a>
-            </div>
+            <Lanyard paused={paused} suspended={game} />
           </div>
-          <Lanyard paused={paused} suspended={game} />
-        </div>
-        <div className="rail hero-foot">
-          <Socials />
-          <a href="#work" className="explore">
-            <Mouse />
-            Scroll to explore
-          </a>
-          <div className="hero-tools">
-            <button type="button" className="game-link" onClick={() => setGame(true)}>
-              <Gamepad2 /> Play Orbit Run
-            </button>
+          <div className="rail hero-foot">
+            <div className="hero-social">
+              <Socials />
+              <LocalTime />
+            </div>
+            <div className="hero-tools">
+              <button type="button" className="game-link" onClick={() => setGame(true)}>
+                <Gamepad2 /> Play Orbit Run
+              </button>
 
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => setPaused(!paused)}
-              title={paused ? "Resume motion" : "Pause motion"}
-              aria-label={paused ? "Resume motion" : "Pause motion"}
-            >
-              {paused ? <Play /> : <Pause />}
-            </button>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setPaused(!paused)}
+                title={paused ? "Resume motion" : "Pause motion"}
+                aria-label={paused ? "Resume motion" : "Pause motion"}
+              >
+                {paused ? <Play /> : <Pause />}
+              </button>
+            </div>
           </div>
         </div>
+        <ProjectStrip />
       </div>
       {game && <OrbitGame close={() => setGame(false)} />}
     </div>
