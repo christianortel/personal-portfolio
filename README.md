@@ -33,6 +33,7 @@ The featured strip opens the project viewer from the homepage. In the gallery, c
 - Update the searchable repository list and business case studies in `src/lib/projects.ts`. Keep private repositories out of the index.
 - Career and education live in `src/components/Career.tsx`. Update `scripts/generate-resume.py` alongside it. Run `python scripts/generate-resume.py` with ReportLab 4 to regenerate the one-page PDF.
 - Contact and canonical URL constants live in `src/lib/site.ts`.
+- The 1200×630 share cards use the homepage’s rendered badge and typography. With the local homepage open in Playwright CLI, run `playwright-cli run-code --filename=scripts/share-cards.js` from the project root. Keep the image suffix in that script and `src/lib/site.ts` in sync when refreshing the artwork.
 - The badge geometry, printing and scroll behavior live in `src/components/badge`. The front and back images in `public/badge` are static renders of the two faces. If the profile changes, also regenerate `hoo.svg` and the rear image, then verify the code in a mobile screenshot.
 - The optional game’s Earth rendering and cleanup are in `src/components/globe`. The texture maps are local conversions of the night and relief maps used in [ToxinMap](https://github.com/christianortel/toxinmap/tree/main/public/textures). City arcs are illustrative.
 - Geist, Geist Mono and Newsreader are self-hosted. Font licenses are in `public/fonts/OFL.txt` and `public/fonts/newsreader-LICENSE.txt`.
