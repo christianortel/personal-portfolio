@@ -1,9 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import { metadata } from "./metadata";
+import { cityMeta, metadata } from "./metadata";
 import { SITE_URL, RESUME_URL, ogImage, canonical, EMAIL, PHONE_INTL } from "./site";
 
 describe("site constants", () => {
+  it("shares a versioned, publicly served city card with equivalent social metadata", () => {
+    const image = ogImage("city");
+    expect(image).toBe(SITE_URL + "/og/city-v3.jpg");
+    expect(existsSync("public" + new URL(image).pathname)).toBe(true);
+    expect(cityMeta).toContainEqual({ property: "og:url", content: SITE_URL + "/" });
+    expect(cityMeta).toContainEqual({ property: "og:image", content: image });
+    expect(cityMeta).toContainEqual({ property: "og:image:width", content: "1200" });
+    expect(cityMeta).toContainEqual({ property: "og:image:height", content: "630" });
+    for (const field of ["title", "description", "image", "image:alt"]) {
+      const values = cityMeta.filter((tag) => tag.property === "og:" + field);
+      expect(values).toHaveLength(1);
+      expect(values[0].content).toBeTruthy();
+      expect(cityMeta).toContainEqual({ name: "twitter:" + field, content: values[0].content });
+    }
+  });
   it("uses the .com domain everywhere", () => {
     expect(SITE_URL).toBe("https://christianortel.com");
     expect(ogImage("home")).toBe("https://christianortel.com/og/home-v2.jpg");

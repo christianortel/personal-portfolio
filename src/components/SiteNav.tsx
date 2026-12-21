@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Download, Moon, Sun } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 import { RESUME_URL, RESUME_FILENAME } from "@/lib/site";
 
 const links = [
@@ -22,11 +23,9 @@ export function Mark() {
 export function SiteNav({ page = "top" }: { page?: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(page);
-  const [light, setLight] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    setLight(document.documentElement.classList.contains("light"));
     function update() {
       setScrolled(scrollY > 35);
       if (page !== "top") return;
@@ -62,16 +61,6 @@ export function SiteNav({ page = "top" }: { page?: string }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [open]);
-  function switchTheme() {
-    document.documentElement.classList.toggle("light", !light);
-    document.documentElement.classList.toggle("dark", light);
-    setLight(!light);
-    try {
-      localStorage.setItem("theme", light ? "dark" : "light");
-    } catch {
-      /* Storage can be disabled. */
-    }
-  }
   return (
     <header className={"site-header" + (scrolled || open ? " scrolled" : "")}>
       <div className="rail nav-wrap">
@@ -100,14 +89,7 @@ export function SiteNav({ page = "top" }: { page?: string }) {
           </a>
         </nav>
         <div className="header-actions">
-          <button
-            className="theme-btn"
-            title={light ? "Dark mode" : "Light mode"}
-            aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
-            onClick={switchTheme}
-          >
-            {light ? <Moon /> : <Sun />}
-          </button>
+          <ThemeToggle />
           <a className="pill resume" href={RESUME_URL} download={RESUME_FILENAME}>
             Résumé <Download />
           </a>

@@ -32,8 +32,8 @@ export function SignalField({ paused = false }: { paused?: boolean }) {
 
     function trace() {
       const dark = !document.documentElement.classList.contains("light");
-      const ink = dark ? "239,189,111" : "152,92,24";
-      const light = dark ? "255,223,165" : "161,100,36";
+      const ink = dark ? "252,195,103" : "0,121,111";
+      const light = dark ? "255,221,160" : "0,99,92";
       const box = canvas.getBoundingClientRect();
       ratio = Math.min(window.devicePixelRatio, 1.75);
       width = box.width;
@@ -64,11 +64,11 @@ export function SignalField({ paused = false }: { paused?: boolean }) {
               0.15 * Math.cos(9 * t + 2 * v) +
               0.06 * Math.sin(14 * t + 5 * v));
           pen.lineTo(t * width, py);
-          pen.fillStyle = dark ? "#93c7ff6a" : "#215b8e58";
+          pen.fillStyle = dark ? "#77efd96e" : "#ad561459";
           pen.fillRect(t * width, py, 1.25, 1.25);
         }
         pen.lineWidth = 0.65;
-        pen.strokeStyle = dark ? "#78b7ff29" : "#3366aa32";
+        pen.strokeStyle = dark ? "#63dace38" : "#b6641838";
         pen.stroke();
       }
       for (let row = 0; row < 66; row++) {
@@ -116,7 +116,7 @@ export function SignalField({ paused = false }: { paused?: boolean }) {
       }
       c.drawImage(sheet, 0, 0, width, height);
       if (!paused) {
-        c.fillStyle = document.documentElement.classList.contains("light") ? "#ad6e31" : "#ffe4aa";
+        c.fillStyle = document.documentElement.classList.contains("light") ? "#036e60" : "#ffe4aa";
         for (const [px, py, phase] of stars) {
           c.globalAlpha = 0.5 + 0.48 * Math.sin(ms / 930 + phase);
           c.fillRect(px, py, 1.8, 1.8);

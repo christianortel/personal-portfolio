@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "./welcome.css";
 
 type Props = { onExplore: () => void; onTour: () => void; onResume: () => void };
@@ -38,14 +39,17 @@ export function CityWelcome({ onExplore, onTour, onResume }: Props) {
             <span>
               Christian Ortel<small>Data &amp; Analytics</small>
             </span>
+            <ThemeToggle />
             <Dialog.Close aria-label="Skip introduction" title="Skip introduction">
               <X size={21} />
             </Dialog.Close>
           </div>
-          <Dialog.Title>Welcome to Ortel City</Dialog.Title>
+          <Dialog.Title>
+            <span>Welcome to</span> Ortel <em>City</em>
+          </Dialog.Title>
           <Dialog.Description>
-            I turned my portfolio into a city. Visit the bank for my analytics work or try my
-            projects at Code Studio.
+            Explore my work in 3D. Visit the bank for analytics, try a project at Code Studio or
+            head to the arcade.
           </Dialog.Description>
           <ul>
             <li>

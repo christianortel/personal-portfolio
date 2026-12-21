@@ -5,22 +5,44 @@
   src: url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");
   font-display: swap;
 }
+:root {
+  --city-paper: #fcfefb;
+  --city-tile: #eff4f1;
+  --city-line: #d6e2dd;
+  --city-text: #152c32;
+  --city-muted: #475e65;
+  --city-accent: #066b61;
+  --city-alert: #923911;
+  --city-tint: #dff4ec;
+  --city-hover: #cbecdf;
+}
+:root.dark {
+  --city-paper: #142124;
+  --city-tile: #213337;
+  --city-line: #395053;
+  --city-text: #f6faf5;
+  --city-muted: #bcd0d2;
+  --city-accent: #71e6c7;
+  --city-alert: #ffb88b;
+  --city-tint: #1c403e;
+  --city-hover: #305652;
+}
 .city,
 .directory {
   font:
     500 15px/1.4 "City DM",
     system-ui,
     sans-serif;
-  color: #19283b;
+  color: var(--city-text);
   --shade: 0 4px 0 #13284523, 0 8px 22px #1328451f;
-  --paper: #fffdf6;
+  --paper: var(--city-paper);
   --navy: #18283c;
 }
 .city {
   position: fixed;
   inset: 0;
   isolation: isolate;
-  background: #93dffe;
+  background: var(--city-paper);
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -57,7 +79,7 @@
   gap: 9px;
   background: var(--paper);
   box-shadow: var(--shade);
-  border: 1px solid #ffffff96;
+  border: 1px solid var(--city-line);
   border-radius: 40px;
   font-weight: 750;
   transition:
@@ -66,7 +88,15 @@
 }
 .city :is(.surface, .city-pin, .action):hover {
   scale: 1.03;
-  background: #fff4cc;
+  background: var(--city-hover);
+}
+.city .action:hover,
+.directory .answers button:hover {
+  background: #ffdb76;
+}
+.city .theme-btn,
+.directory .theme-btn {
+  color: var(--city-accent);
 }
 .city :is(.surface, .city-pin, .action):active {
   scale: 0.96;
@@ -103,7 +133,7 @@
 }
 .passport small {
   display: block;
-  color: #596778;
+  color: var(--city-muted);
   font-size: 12px;
   margin-top: 4px;
   font-weight: 650;
@@ -349,7 +379,7 @@
   height: 21px;
 }
 .modes button:hover {
-  background: #efece5;
+  background: var(--city-tile);
 }
 .modes button[aria-pressed="true"],
 .action {
@@ -404,10 +434,10 @@
 .directory .pages .race-card {
   padding: 16px;
   border-left: 4px solid #efa833;
-  background: #e1f1ef;
+  background: var(--city-tint);
   border-radius: 6px;
   margin-bottom: 16px;
-  color: #123942;
+  color: var(--city-text);
 }
 .directory .pages .race-card h3 {
   margin: 4px 0 8px;
@@ -451,7 +481,7 @@
   width: 56px;
   height: 56px;
   margin: auto;
-  color: #174963;
+  color: var(--city-accent);
 }
 .arrival h2 {
   font-size: 48px;
@@ -496,8 +526,8 @@
 }
 .directory header {
   padding: 14px 20px;
-  background: #f5f2e8;
-  border-bottom: 1px solid #dfdbd2;
+  background: var(--city-tile);
+  border-bottom: 1px solid var(--city-line);
 }
 .directory header h2 {
   font-size: 23px;
@@ -510,7 +540,7 @@
   width: 38px;
   height: 38px;
   border-radius: 30px;
-  background: #fff;
+  background: var(--city-paper);
 }
 .directory header svg {
   width: 19px;
@@ -522,6 +552,14 @@
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
+/* Keep the bespoke exhibit artwork and its controls on their own light surfaces. */
+.pages :is(.business-lab, .field-lab, .case-terminal, .exhibit, .os-sheet) {
+  color-scheme: light;
+  color: var(--navy);
+  --city-muted: #475e65;
+  --city-accent: #066b61;
+  --city-hover: #cbecdf;
+}
 .pages h3 {
   font-size: 21px;
   font-weight: 850;
@@ -531,12 +569,12 @@
 .pages p {
   font-size: 15px;
   line-height: 1.57;
-  color: #445467;
+  color: var(--city-muted);
   margin: 9px 0;
 }
 .pages small {
   display: block;
-  color: #57677a;
+  color: var(--city-muted);
   margin: 4px 0;
   font-weight: 650;
 }
@@ -569,7 +607,7 @@
   font-size: 14px;
   padding: 10px 8px;
   border-radius: 8px;
-  background: #f1efe7;
+  background: var(--city-tile);
 }
 .place-list button > svg:last-child {
   margin-left: auto;
@@ -577,7 +615,10 @@
 }
 .directory button:hover,
 .directory summary:hover {
-  background: #ffe39a;
+  background: var(--city-hover);
+}
+.directory .place-head button:hover {
+  background: #ffdb76;
 }
 .paper-btn {
   display: inline-flex;
@@ -602,7 +643,7 @@
 .pages article,
 .pages details,
 .pages dl div {
-  border-top: 1px solid #dfdbd2;
+  border-top: 1px solid var(--city-line);
   padding: 14px 0;
 }
 .pages article > img {
@@ -617,7 +658,7 @@
 }
 .pages article a {
   font-weight: 800;
-  color: #176790;
+  color: var(--city-accent);
   min-height: 38px;
   overflow-wrap: anywhere;
 }
@@ -663,6 +704,7 @@
   margin-top: 12px;
 }
 .answers button {
+  color: var(--navy);
   border-radius: 8px;
   background: #ffcf4e;
   font-weight: 800;
@@ -868,6 +910,14 @@
     display: none;
   }
 }
+@media (max-width: 440px) {
+  .city .skybar .passport span {
+    display: none;
+  }
+  .city .skybar .passport img {
+    display: block;
+  }
+}
 @media (max-width: 375px) {
   .city-layer {
     --hud-left: max(8px, env(safe-area-inset-left));
@@ -1007,9 +1057,10 @@
   border-radius: 24px;
 }
 .cut-controls button:hover {
-  background: #ffe6a1;
+  background: var(--city-hover);
 }
 .cut-controls .stop-details {
+  color: var(--navy);
   flex: 1;
   padding: 5px;
   height: 54px;

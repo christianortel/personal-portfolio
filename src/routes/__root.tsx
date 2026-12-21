@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: SITE_NAME },
       { name: "copyright", content: `Copyright 2026 ${SITE_NAME}. All rights reserved.` },
       { name: "robots", content: "index, follow, noai, noimageai" },
-      { name: "theme-color", content: "#090a0c" },
+      { name: "theme-color", content: "#13786e" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { name: "twitter:card", content: "summary_large_image" },

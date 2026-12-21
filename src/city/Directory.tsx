@@ -5,6 +5,7 @@ const BusinessLab = lazy(() => import("./BusinessLab").then((m) => ({ default: m
 const FieldLab = lazy(() => import("./FieldLab").then((m) => ({ default: m.FieldLab })));
 import { Docks } from "./Phone";
 import { CityWelcome } from "./CityWelcome";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { checkpoints } from "./control";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
@@ -503,6 +504,7 @@ export function Directory({
                 <SlidersHorizontal /> Settings
               </button>
             )}
+            {(panel === "guide" || panel === "world" || panel === "collection") && <ThemeToggle />}
             <Dialog.Close aria-label="Close panel" title="Close panel">
               <X />
             </Dialog.Close>
@@ -735,7 +737,10 @@ export function Directory({
             )}
             {place && (
               <>
-                <div className="place-head" style={{ color: place.color }}>
+                <div
+                  className="place-head"
+                  style={{ color: `color-mix(in srgb, ${place.color}, var(--city-text) 55%)` }}
+                >
                   <place.icon />
                   {place.address}
                   {available && room !== place.id && (

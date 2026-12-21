@@ -14,5 +14,6 @@ export const LINK_HUB_URL = "https://hoo.be/christianortel";
 export const RESUME_URL = "/christian-ortel-resume.pdf";
 export const RESUME_FILENAME = "Christian-Ortel-Resume.pdf";
 
-export const ogImage = (name: string) => `${SITE_URL}/og/${name}-v2.jpg`;
+export const ogImage = (name: string) =>
+  `${SITE_URL}/og/${name}-${name === "city" ? "v3" : "v2"}.jpg`;
 export const canonical = (path: string) => `${SITE_URL}${path}`;

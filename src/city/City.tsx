@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, useRef, useCallback, type PointerEvent } from "react";
 import { useRouter } from "@tanstack/react-router";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   addressUrl,
   historyMethod,
@@ -948,6 +949,7 @@ export function City() {
             <button className="surface quick-work city-resume" onClick={() => select("resume")}>
               Résumé <ArrowUpRight size={16} />
             </button>
+            <ThemeToggle className="surface round" />
             <button
               className="surface round"
               title={sound ? "Mute sound" : "Enable sound"}

@@ -28,42 +28,44 @@
 :root {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: #090a0c;
-  --foreground: #f8f6f0;
-  --signal: #eac186;
+  --background: #0d1114;
+  --foreground: #f6f8f5;
+  --signal: #ffd078;
+  --tide: #78e3ce;
   --ink: var(--background);
-  --card: #111215;
+  --card: #151b1f;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--signal);
   --primary-foreground: var(--ink);
-  --secondary: #1c1d20;
+  --secondary: #202a30;
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: #a5a7ac;
+  --muted-foreground: #a6b6be;
   --accent: var(--secondary);
   --accent-foreground: var(--foreground);
   --border: #ffffff22;
   --line: var(--border);
   --input: var(--border);
   --ring: var(--signal);
-  --copy: #bcbec4;
+  --copy: #c1cdd1;
   --strong-line: #ffffff38;
   --gutter: clamp(28px, 6.3vw, 130px);
   --nav: 80px;
 }
 :root.light {
   color-scheme: light;
-  --background: #f9f9f6;
-  --foreground: #151618;
-  --signal: #90591d;
+  --background: #f6faf8;
+  --foreground: #142528;
+  --signal: #006d63;
+  --tide: #a45115;
   --card: #fff;
-  --secondary: #e6ebf7;
-  --muted-foreground: #4b5671;
-  --copy: #343e54;
-  --border: #17110c24;
-  --strong-line: #14100a4a;
+  --secondary: #deede8;
+  --muted-foreground: #496262;
+  --copy: #344e51;
+  --border: #0e343229;
+  --strong-line: #0b484257;
 }
 * {
   box-sizing: border-box;
@@ -226,6 +228,35 @@ summary:focus-visible,
 .socials a {
   display: grid;
 }
+.theme-btn > span {
+  display: grid;
+  place-items: center;
+}
+.light .theme-btn .to-light,
+:root:not(.light) .theme-btn .to-dark {
+  display: none;
+}
+.header-actions .theme-btn {
+  width: 44px;
+  height: 44px;
+  color: var(--signal);
+  border: 1px solid color-mix(in srgb, var(--signal) 32%, transparent);
+  background: color-mix(in srgb, var(--signal) 9%, var(--card));
+}
+.header-actions .theme-btn:hover {
+  color: var(--ink);
+  background: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-btn > span {
+    animation: theme-arrive 0.25s ease-out;
+  }
+  @keyframes theme-arrive {
+    from {
+      transform: rotate(-35deg) scale(0.75);
+    }
+  }
+}
 .theme-btn svg,
 .socials svg,
 .game-link svg {
@@ -264,13 +295,18 @@ summary:focus-visible,
   font-weight: 600;
 }
 .hero-main .play-world svg {
-  color: var(--signal);
+  color: var(--tide);
   width: 22px;
   height: 22px;
 }
 .hero-main .pill.play-world {
   gap: 9px;
-  border-color: color-mix(in srgb, var(--signal) 55%, var(--strong-line));
+  border-color: color-mix(in srgb, var(--tide) 55%, var(--strong-line));
+  background: color-mix(in srgb, var(--tide) 6%, var(--background));
+}
+.hero-main .pill.play-world:hover {
+  background: color-mix(in srgb, var(--tide) 14%, var(--background));
+  border-color: var(--tide);
 }
 .pill.solid:hover {
   background: var(--foreground);
@@ -357,7 +393,7 @@ summary:focus-visible,
 }
 .role i {
   font-style: normal;
-  color: var(--signal);
+  color: var(--tide);
 }
 .hero h1 {
   font: 380 128px/0.96 var(--font-display);

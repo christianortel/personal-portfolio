@@ -119,9 +119,9 @@
   gap: 7px;
   justify-content: center;
   align-items: center;
-  background: #e5eee9;
+  background: var(--city-tint);
   border-radius: 7px;
-  color: #125656;
+  color: var(--city-accent);
   font-size: 13px;
 }
 .wardrobe {
@@ -130,7 +130,7 @@
 }
 .wardrobe button {
   padding: 10px 2px;
-  background: #eeeae0;
+  background: var(--city-tile);
   border: 2px solid transparent;
 }
 .wardrobe svg {
@@ -138,14 +138,14 @@
   width: 32px;
 }
 .wardrobe button[aria-pressed="true"] {
-  background: #e1f3e8;
+  background: var(--city-tint);
   border-color: #127965;
 }
 .wardrobe button:disabled {
   opacity: 0.55;
 }
 .harbor-event {
-  background: #fffdf6;
+  background: var(--city-paper);
   padding: 8px 14px;
   border-radius: 22px;
   box-shadow: var(--shade);
@@ -177,13 +177,14 @@
 }
 .photo-controls button {
   box-shadow: none;
-  color: #142944;
+  color: var(--city-text);
   border-radius: 50%;
 }
 .photo-controls button:hover {
-  background: #edece4;
+  background: var(--city-hover);
 }
 .photo-controls button.shutter {
+  color: var(--navy);
   background: #ffc73f;
 }
 .street-map .next-gate {
@@ -274,5 +275,5 @@
   }
 }
 .demo-load .surface {
-  color: #19283b;
+  color: var(--city-text);
 }

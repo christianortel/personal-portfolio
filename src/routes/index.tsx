@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { City } from "@/city/City";
-import { SITE_URL, EMAIL, GITHUB_URL, LINK_HUB_URL, ogImage } from "@/lib/site";
+import { SITE_URL, EMAIL, GITHUB_URL, LINK_HUB_URL } from "@/lib/site";
+import { cityMeta } from "@/lib/metadata";
 
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
@@ -41,23 +42,7 @@ const PERSON_JSON_LD = {
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Ortel City | Christian Ortel, Data & Analytics" },
-      {
-        name: "description",
-        content:
-          "Explore Christian Ortel’s interactive 3D portfolio, with data analytics, AI, open source projects and startup work in a playable city.",
-      },
-      { property: "og:title", content: "Ortel City | Christian Ortel" },
-      {
-        property: "og:description",
-        content:
-          "Explore a playable city of projects, businesses and data analytics. Visit the arcade, drive along the harbor or run the city simulation.",
-      },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:image", content: ogImage("city") },
-      { name: "twitter:image", content: ogImage("city") },
-    ],
+    meta: cityMeta,
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
       {

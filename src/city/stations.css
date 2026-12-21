@@ -67,7 +67,7 @@
   gap: 24px;
 }
 .ops-label {
-  color: #12705d;
+  color: var(--city-accent);
   font-weight: 850;
 }
 .ops-label b,
@@ -182,16 +182,16 @@
 }
 .ops-layout select,
 .project-search {
-  border: 1px solid #cccfc9;
+  border: 1px solid var(--city-line);
   padding: 10px;
   border-radius: 8px;
   width: 100%;
-  background: white;
+  background: var(--city-paper);
 }
 .project-search input {
   min-width: 0;
   flex: 1;
-  color: #19283b;
+  color: var(--city-text);
   background: none;
   font-size: 16px;
 }
@@ -223,7 +223,7 @@
   padding: 4px 6px;
   font-size: 14px;
   font-weight: 800;
-  color: #105962;
+  color: var(--city-accent);
 }
 .recruiter-links a:first-child {
   color: white;
@@ -255,7 +255,7 @@
 }
 .case-studies summary small {
   font-size: 13px;
-  color: #146458;
+  color: var(--city-accent);
 }
 .case-studies summary:after {
   padding-inline: 5px;
@@ -264,19 +264,19 @@
 .case-example {
   margin: 12px 0;
   padding: 12px;
-  background: #eaf3ef;
+  background: var(--city-tile);
   border-left: 3px solid #147569;
   font-size: 14px;
 }
 .case-example code {
   display: block;
-  color: #153947;
+  color: var(--city-text);
   padding: 8px 0;
   font-size: 13px;
   white-space: pre-wrap;
 }
 .directory .case-example .switches {
-  background: #d6e5df;
+  background: var(--city-tint);
   flex-wrap: wrap;
 }
 .directory .case-example .switches button {
@@ -306,7 +306,7 @@
 .switches {
   gap: 3px;
   border-radius: 8px;
-  background: #ecebe3;
+  background: var(--city-tile);
   padding: 4px;
   margin: 12px 0;
 }
@@ -323,9 +323,9 @@
   border-radius: 6px;
 }
 .directory .switches button[aria-pressed="true"] {
-  background: white;
+  background: var(--city-paper);
   box-shadow: 0 2px 5px #12284122;
-  color: #116d63;
+  color: var(--city-accent);
 }
 .station-links {
   gap: 6px;
@@ -335,8 +335,8 @@
 .station-links button {
   padding: 10px 5px;
   flex-direction: column;
-  background: #e3f2ec;
-  color: #135b58;
+  background: var(--city-tint);
+  color: var(--city-accent);
   min-width: 65px;
 }
 .station-links svg {
@@ -355,7 +355,7 @@
   line-height: 1.25;
 }
 .demo-list :is(a, button):hover {
-  background: #f4f1e6;
+  background: var(--city-tile);
 }
 .demo-list :is(img, .demo-art) {
   width: 92px;
@@ -420,10 +420,10 @@
 .garage-icon {
   display: grid;
   place-items: center;
-  background: #e3f2ec;
+  background: var(--city-tint);
   border-radius: 8px;
   padding: 14px;
-  color: #135b58;
+  color: var(--city-accent);
 }
 .garage-icon svg {
   height: 76px;

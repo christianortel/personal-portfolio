@@ -33,7 +33,7 @@
   opacity: 0.28;
 }
 .light .light-field {
-  opacity: 0.24;
+  opacity: 0.14;
   mix-blend-mode: multiply;
 }
 .signal-field {

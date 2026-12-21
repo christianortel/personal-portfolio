@@ -13,8 +13,8 @@
   left: 0;
   z-index: 3;
   max-width: min(190px, 42vw);
-  background: #fffdf2;
-  color: #142338;
+  background: var(--city-paper);
+  color: var(--city-text);
   box-shadow: 0 2px 7px #0002;
   border-radius: 12px;
   padding: 8px 12px;
@@ -45,7 +45,7 @@
     0 0 0 2px #83919a,
     0 25px 65px #0b192888;
   border-radius: 38px;
-  background: #fffdf6;
+  background: var(--city-paper);
 }
 @keyframes phone-rise {
   from {
@@ -135,10 +135,10 @@
   display: none;
 }
 .directory.handset:not(.panel-phone) .os-home {
-  background: #ebece6;
+  background: var(--city-tile);
 }
 .directory.handset:not(.panel-phone) .os-home:hover {
-  background: #d5eae3;
+  background: var(--city-hover);
 }
 .directory.panel-talk .pages > .station-row {
   padding-inline: 20px;
@@ -480,7 +480,7 @@
 .resale {
   font-size: 13px;
   font-weight: 700;
-  color: #165085;
+  color: var(--city-accent);
   padding: 10px 2px;
 }
 .directory button:disabled {

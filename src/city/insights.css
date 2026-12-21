@@ -47,7 +47,7 @@
   padding: 6px 9px;
   justify-content: center;
   border-radius: 6px;
-  background: #e2ece7;
+  background: var(--city-tile);
   color: #125450;
 }
 .directory .city-insights .switches {
@@ -87,7 +87,7 @@
 }
 .city-insights .lab-matrix b {
   padding: 8px 0;
-  color: #486074;
+  color: var(--city-muted);
 }
 .city-insights .lab-factor {
   display: grid;
@@ -139,11 +139,12 @@
 }
 .city-insights summary {
   font-weight: 700;
-  color: #185957;
+  color: var(--city-accent);
   padding-block: 13px;
 }
 .city-insights .lab-plot,
 .city-insights .insight-map {
+  color: var(--navy);
   display: block;
   width: 100%;
   background: #eef5f2;
@@ -195,12 +196,12 @@
   font-size: 19px;
 }
 .city-insights .signal-values span:nth-child(2) {
-  color: #a73b13;
+  color: var(--city-alert);
 }
 .city-insights p.signal-alert {
   border-left: 3px solid #ad431d;
   padding-left: 10px;
-  color: #873411;
+  color: var(--city-alert);
 }
 .city-insights textarea {
   width: 100%;
@@ -223,7 +224,7 @@
 }
 .city-insights :is(th, td) {
   padding: 7px 3px;
-  border-bottom: 1px solid #c6d6d4;
+  border-bottom: 1px solid var(--city-line);
 }
 .city-insights .query-scroll :is(th, td) {
   text-align: left;
@@ -233,7 +234,7 @@
 .city-insights .query-scroll th {
   position: sticky;
   top: 0;
-  background: #e2ece7;
+  background: var(--city-tile);
 }
 @container analytics (max-width: 315px) {
   .city-insights .lab-matrix {
