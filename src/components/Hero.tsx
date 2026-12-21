@@ -1,15 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Gamepad2,
-  Pause,
-  Play,
-  MapPin,
-  Github,
-  Linkedin,
-  Mail,
-} from "lucide-react";
+import { ArrowDown, Gamepad2, Pause, Play, MapPin, Github, Linkedin, Mail } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL, EMAIL, PROFILE_ROLES } from "@/lib/site";
 import { SignalField } from "./fx/SignalField";
 import { Magnetic } from "./fx/Magnetic";
@@ -91,8 +81,8 @@ export function Hero() {
                     View my work <ArrowDown />
                   </a>
                 </Magnetic>
-                <a className="pill line" href="#contact">
-                  Get in touch <ArrowUpRight />
+                <a className="pill line play-world" href="/" title="Explore Ortel City in 3D">
+                  <Gamepad2 aria-hidden="true" /> Play Ortel World
                 </a>
               </div>
             </div>

@@ -14,7 +14,7 @@ import {
 import { contacts } from "./conversation";
 import { collectRequest, residentRequest, settleStory } from "./socialJourney";
 import { relationship } from "./social";
-import type { Demo, Settings } from "./control";
+import { isDemo, type Demo, type Settings } from "./control";
 import { islands, type Island, landmarks } from "./navigation";
 import { rooms, type Panel } from "./district";
 import { PhoneLauncher } from "./PhoneLauncher";
@@ -131,19 +131,7 @@ export function Phone(props: Props) {
     const place = rooms.find((r) => r.id === a);
     if (place) select(place.id);
     else if (a === "photo") photo();
-    else if (
-      a === "regatta" ||
-      a === "buddy" ||
-      a === "skate" ||
-      a === "warhol" ||
-      a === "aquarium" ||
-      a === "rush" ||
-      a === "prison" ||
-      a === "kraken" ||
-      a === "restaurant" ||
-      a === "stacker"
-    )
-      launch(a);
+    else if (isDemo(a)) launch(a);
     else if (
       [
         "resume",

@@ -263,6 +263,15 @@ summary:focus-visible,
   background: var(--signal);
   font-weight: 600;
 }
+.hero-main .play-world svg {
+  color: var(--signal);
+  width: 22px;
+  height: 22px;
+}
+.hero-main .pill.play-world {
+  gap: 9px;
+  border-color: color-mix(in srgb, var(--signal) 55%, var(--strong-line));
+}
 .pill.solid:hover {
   background: var(--foreground);
   transform: translateY(-2px);

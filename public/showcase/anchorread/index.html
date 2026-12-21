@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnchorRead | Reader preview</title>
+    <link rel="stylesheet" href="reader.css" />
+    <script src="core.js" defer></script>
+    <script src="transformer.js" defer></script>
+    <script src="reader.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>AnchorRead</strong>
+      <div role="group" aria-label="Reading preferences">
+        <label><input type="checkbox" id="anchors" checked /> Anchors</label>
+        <label><input type="checkbox" id="ruler" /> Ruler</label>
+        <label>Size <input type="range" id="size" min="16" max="30" value="20" /></label>
+        <select id="font" aria-label="Typeface">
+          <option value="system-ui">Sans serif</option>
+          <option value="Georgia, serif">Serif</option>
+        </select>
+        <select id="theme" aria-label="Theme">
+          <option value="paper">Paper</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <small>Ortel City &nbsp; / &nbsp; Field notes</small>
+      <h1>When the harbor goes quiet</h1>
+      <article>
+        <div id="guide" hidden></div>
+        <p>
+          Stand at the end of the pier just after sunrise and watch the water between the pilings.
+          Before a single boat leaves the harbor, the first sign of movement is often a small circle
+          spreading out across the bay.
+        </p>
+        <p>
+          There are two kinds of waiting here. Sometimes the float dips once and settles again. A
+          moment later it might disappear beneath the surface. Other times the only thing moving is
+          the reflection of the buildings behind you.
+        </p>
+        <p>
+          I wanted fishing in Ortel City to capture that difference. A nibble is a small invitation
+          to pay attention. A bite is the moment to act.
+        </p>
+        <p>
+          Once the line draws tight, the rhythm changes. A sudden run calls for a little patience.
+          When the fish turns back toward the pier, the reel has to catch up. The most satisfying
+          catch is the one you nearly lost.
+        </p>
+      </article>
+      <a
+        href="https://github.com/christianortel/bionicreader-google-extension"
+        target="_blank"
+        rel="noreferrer"
+        >AnchorRead on GitHub</a
+      >
+    </main>
+  </body>
+</html>

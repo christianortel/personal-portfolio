@@ -15,6 +15,9 @@ import {
   lift,
   museum,
   newCast,
+  nibbling,
+  returning,
+  surging,
   nextTide,
   perfect,
   press,
@@ -48,6 +51,84 @@ function cast() {
 }
 
 describe("Ortel Bay", () => {
+  it("protects the first catch, rewards precision and guarantees a bite after a blank", () => {
+    const c = newCast();
+    const book = recordCatch(blank, cast());
+    function attempt(log: Logbook, power: number, roll: number) {
+      press(c, pier, log);
+      c.power = power;
+      press(c, pier, log, () => roll);
+      advance(c, flightTime, log);
+      advance(c, c.wait, log);
+      const phase = c.phase;
+      if (phase === "bite") advance(c, biteTime(c), log);
+      return phase;
+    }
+    expect(attempt(blank, 0, 0)).toBe("bite");
+    expect(attempt(book, 0, 0.1)).toBe("lost");
+    expect(c.reason).toContain("No bite");
+    expect(attempt(book, 0, 0)).toBe("bite");
+    expect(attempt(book, 0.87, 0.1)).toBe("bite");
+    expect(attempt(book, 0, 0.85)).toBe("bite");
+  });
+  it("distinguishes a nibble from the timed hook bonus and varies the fight", () => {
+    const c = newCast();
+    press(c, pier, blank);
+    press(c, pier, blank, fixed);
+    advance(c, flightTime, blank);
+    advance(c, c.wait - 0.8, blank);
+    expect(nibbling(c)).toBe(true);
+    const early = { ...c };
+    press(early, pier, blank);
+    expect(early.reason).toContain("nibble");
+    advance(c, 0.81, blank);
+    advance(c, biteTime(c) * 0.35, blank);
+    press(c, pier, blank);
+    expect(c.progress).toBe(0.15);
+    const shark = { ...cast(), age: 1.6 };
+    expect(surging(shark)).toBe(true);
+    expect(returning({ ...shark, rhythm: 0.95 })).toBe(true);
+  });
+  it.each([0, 1])("can save a line at the limit %i", (limit) => {
+    const c = cast();
+    advance(c, c.wait, blank);
+    press(c, boat, blank);
+    c.tension = limit;
+    c.held = !!limit;
+    advance(c, 0.2, blank);
+    expect(c.danger).toBeGreaterThan(0);
+    expect(c.progress).toBe(0);
+    c.held = !c.held;
+    advance(c, 0.1, blank);
+    expect(c.phase).toBe("fight");
+    expect(c.danger).toBe(0);
+  });
+  it("gives familiar fish less weight without excluding them", () => {
+    const log = { ...blank, records: { bream: { count: 12, best: 32 } } };
+    function hits(book: Logbook) {
+      return Array.from({ length: 100 }, (_, i) =>
+        selectFish(pier, 0, false, () => i / 100, book),
+      ).filter((id) => id === "bream").length;
+    }
+    expect(hits(log)).toBeGreaterThan(0);
+    expect(hits(log)).toBeLessThan(hits(blank));
+  });
+  it("keeps clean hook rewards in the saved log", () => {
+    const landed = { ...cast(), phase: "landed" as const, cleanHook: true };
+    const saved = readLog(JSON.stringify(recordCatch(blank, landed)));
+    expect(saved.shells).toBe(species[landed.fish].reward + 2);
+  });
+  it("allows a short second press after a tap hook, then needs active reeling", () => {
+    const c = cast();
+    advance(c, c.wait, blank);
+    press(c, boat, blank);
+    lift(c, boat, blank);
+    advance(c, 0.35, blank);
+    expect(c.tension).toBe(0.35);
+    expect(c.progress).toBe(0);
+    advance(c, 0.1, blank);
+    expect(c.tension).toBeLessThan(0.35);
+  });
   it("filters the catch pool by light, rain and fishing spot", () => {
     // The original seven keep their old availability after the expansion.
     const legacy = ["bream", "snapper", "tang", "lantern", "lion", "sail", "shark"];

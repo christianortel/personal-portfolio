@@ -1,3 +1,4 @@
+import { showcaseIds } from "../lib/showcase";
 import type { SimulationOptions, CitySnapshot } from "./simulation";
 import type { Mode } from "./district";
 export type Quality = "auto" | "battery" | "high" | "ultra";
@@ -78,18 +79,20 @@ export const titles = {
   collection: "Project library",
   jobs: "Harbor dispatch",
 };
-export type Demo =
-  | "kraken"
-  | "restaurant"
-  | "stacker"
-  | "rush"
-  | "prison"
-  | "fishing"
-  | "aquarium"
-  | "regatta"
-  | "buddy"
-  | "skate"
-  | "warhol";
+export const demoIds = [
+  ...showcaseIds,
+  "stacker",
+  "rush",
+  "prison",
+  "fishing",
+  "aquarium",
+  "regatta",
+  "buddy",
+  "skate",
+  "warhol",
+] as const;
+export type Demo = (typeof demoIds)[number];
+export const isDemo = (key: string): key is Demo => demoIds.some((id) => id === key);
 export const events: Record<string, string> = {
   race: "Harbor Race Day",
   market: "Market · South Quay",

@@ -333,9 +333,20 @@
 .case-dialog .dismiss:hover {
   color: #eac186;
 }
-.case-wrap > img {
+.case-preview {
+  position: relative;
+}
+.case-preview img {
+  display: block;
   width: 100%;
   height: auto;
+}
+.case-preview .pill {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  box-shadow: 0 2px 14px #0005;
+  border: 1px solid #1116;
 }
 .case-content {
   padding: clamp(24px, 3vw, 40px);

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FEATURED_PROJECTS } from "./featured";
+import { FEATURED_PROJECTS, PORTFOLIO_PROJECTS } from "./featured";
+import { showcaseIds, showcase } from "./showcase";
+import { isDemo } from "../city/control";
 import { existsSync } from "node:fs";
 import { PUBLIC_REPOS as MORE_PROJECTS, PROFESSIONAL_CASES, REPO_CATEGORIES } from "./projects";
 
@@ -18,6 +20,19 @@ describe("PROFESSIONAL_CASES", () => {
 });
 
 describe("FEATURED_PROJECTS", () => {
+  it("shares the same demos and previews across the gallery and city", () => {
+    const projects = PORTFOLIO_PROJECTS.filter((p) => p.demo);
+    expect(projects.map((p) => p.demo).sort()).toEqual([...showcaseIds].sort());
+    for (const id of showcaseIds) {
+      expect(isDemo(id)).toBe(true);
+      expect(projects.find((p) => p.demo === id)).toMatchObject({
+        title: showcase[id].name,
+        image: showcase[id].image,
+      });
+      expect(existsSync("public" + showcase[id].image)).toBe(true);
+      expect(existsSync("public/showcase/" + id + "/index.html")).toBe(true);
+    }
+  });
   it("pairs every project with a unique identifier, local image, story and working link format", () => {
     const ids = FEATURED_PROJECTS.map((p) => p.id);
     expect(new Set(ids).size).toEqual(ids.length);

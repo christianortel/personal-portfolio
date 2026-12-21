@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { groups } from "./cityAddress";
+import { showcase, showcaseIds } from "@/lib/showcase";
 import { downloadReport, profiling } from "./performanceReport";
 import { Download } from "lucide-react";
 const Backup = lazy(() => import("./Backup"));
@@ -126,20 +127,7 @@ const demos = [
     icon: Gamepad2,
     note: "Arcade · Catch and stack",
   },
-  {
-    id: "kraken",
-    name: "Kraken",
-    image: "/previews/kraken.jpg",
-    icon: Library,
-    note: "Cold plunge & sauna · 3D studio",
-  },
-  {
-    id: "restaurant",
-    name: "Digital Restaurant",
-    image: "/previews/restaurant.jpg",
-    icon: Library,
-    note: "Griddlewild · Storefront concept",
-  },
+  ...showcaseIds.map((id) => ({ id, ...showcase[id], icon: Library })),
 ] as const;
 export function DemoList({
   ids,
@@ -157,7 +145,7 @@ export function DemoList({
         .map((d) => (
           <button key={d.id} onClick={() => launch(d.id)}>
             {d.image ? (
-              <img alt="" src={d.image} />
+              <img alt="" src={d.image} loading="lazy" />
             ) : (
               <span className={"demo-art " + d.id}>
                 <d.icon />
@@ -245,7 +233,18 @@ function LibraryView({
     "interactive portfolio Three.js React Rapier simulation graphics analytics game WebGL",
   );
   const items = projects.filter((p) => match(p.group, p.name, p.note, p.keywords, p.href));
-  const games = demos.filter((d) => match("Demos", d.name, d.note, d.id)).map((d) => d.id);
+  const games = demos
+    .filter((d) => {
+      const venture = ["pawprint", "footwear", "kraken", "restaurant"].includes(d.id);
+      return match(
+        group === "Ventures" && venture ? "Ventures" : "Demos",
+        d.name,
+        d.note,
+        d.id,
+        "keywords" in d ? d.keywords : "",
+      );
+    })
+    .map((d) => d.id);
   const count = items.length + games.length + cases.length + Number(city);
   return (
     <>

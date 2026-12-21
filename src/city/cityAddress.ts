@@ -1,5 +1,5 @@
 import { rooms, type Panel, type RoomId } from "./district";
-import { titles, type Demo } from "./control";
+import { demoIds, titles, type Demo } from "./control";
 import type { Floor } from "./progress";
 import type { Island } from "./navigation";
 
@@ -19,19 +19,6 @@ export type Address = Place & {
   demo: Demo | null;
   library: Library;
 };
-const demos: Demo[] = [
-  "kraken",
-  "restaurant",
-  "stacker",
-  "rush",
-  "prison",
-  "fishing",
-  "aquarium",
-  "regatta",
-  "buddy",
-  "skate",
-  "warhol",
-];
 const views = { phone: "phone", ops: "ops", race: "events", festival: "festival" } as const;
 const roomId = (raw: string | null) => rooms.find((p) => p.id === raw)?.id ?? null;
 
@@ -54,7 +41,7 @@ export function readAddress(params: URLSearchParams): Address {
     reader,
     panel,
     phone: panel === "phone" || (!reader && !!panel && params.get("handset") === "1"),
-    demo: demos.find((id) => id === params.get("demo")) ?? null,
+    demo: demoIds.find((id) => id === params.get("demo")) ?? null,
     library: {
       q: (params.get("q") ?? "").slice(0, 160),
       group: groups.find((g) => g === params.get("group")) ?? "All",

@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import type { Demo } from "./control";
+import { isShowcase, showcase, showcaseUrl } from "@/lib/showcase";
 const Regatta = lazy(() => import("./Regatta"));
 const Fishing = lazy(() => import("./Fishing.tsx"));
 const Relay = lazy(() => import("./Relay"));
@@ -55,20 +56,20 @@ export function Experience({
   onScore: (score: number) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const src = "/showcase/" + id + (import.meta.env.DEV ? "/index.html" : "/");
-  const title = {
-    rush: "Harbor Rush",
-    regatta: "Harbor regatta",
-    fishing: "Fishing",
-    aquarium: "Aquarium",
-    prison: "Agent World",
-    stacker: "Wagyu’s Sandwich Stacker",
-    restaurant: "Digital Restaurant",
-    kraken: "Kraken",
-    buddy: "Buddy Lab 2026",
-    skate: "Skate 2 Recomp",
-    warhol: "Warhol.ai",
-  }[id];
+  const src = showcaseUrl(id);
+  const title = isShowcase(id)
+    ? showcase[id].name
+    : {
+        rush: "Harbor Rush",
+        regatta: "Harbor regatta",
+        fishing: "Fishing",
+        aquarium: "Aquarium",
+        prison: "Agent World",
+        stacker: "Wagyu’s Sandwich Stacker",
+        buddy: "Buddy Lab 2026",
+        skate: "Skate 2 Recomp",
+        warhol: "Warhol.ai",
+      }[id];
   useEffect(() => {
     host.current?.focus();
     if (
@@ -152,7 +153,12 @@ export function Experience({
                   if (id === "buddy" && !sound)
                     doc?.querySelector<HTMLButtonElement>('#audio[title^="Mute"]')?.click();
                   doc?.addEventListener("keydown", (event) => {
-                    if (event.key === "Escape" && !doc.querySelector("dialog[open]")) onExit();
+                    if (
+                      event.key === "Escape" &&
+                      !event.defaultPrevented &&
+                      !doc.querySelector("dialog[open]")
+                    )
+                      onExit();
                   });
                 }}
               />

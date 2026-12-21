@@ -432,6 +432,11 @@ export const destinations: Record<Link, string> = {
   ops: "City operations",
   rush: "Harbor Rush",
   prison: "Agent World",
+  lockstep: "Lockstep",
+  pocketkin: "Pocketkin",
+  anchorread: "AnchorRead",
+  footwear: "ORTEL Footwear",
+  pawprint: "Pawprint Peptides",
   stacker: "Sandwich Stacker",
   buddy: "My Interactive Buddy",
   skate: "Skate 2 Recomp",
@@ -504,6 +509,26 @@ const guide: Record<Destination, [string, string]> = {
   arcade: [
     "The Arcade on Founders Row has three data puzzles. Buddy Lab and Skate 2 Recomp are right by the entrance.",
     "Try the median puzzle. Sort the numbers first, then look for the one in the middle.",
+  ],
+  pocketkin: [
+    "Look for the little face on the mint Pocketkin cabinet along the left arcade wall.",
+    "Take Wagyu for a walk and see what you can find along the shore.",
+  ],
+  lockstep: [
+    "In Code Studio you can watch Blackridge Prison run in Lockstep.",
+    "Pick one agent and follow the same stretch of time at two different speeds.",
+  ],
+  anchorread: [
+    "AnchorRead is in the Suffolk reading room. It's a sample of Christian's browser extension.",
+    "Try switching the word emphasis off and on as you read.",
+  ],
+  footwear: [
+    "Look for the ORTEL Shoes screen on the right wall in Code Studio.",
+    "Pick a shape and rotate it to see how the lattice changes around the heel.",
+  ],
+  pawprint: [
+    "Pawprint Peptides is a research catalog concept. Look for it in the lab.",
+    "Try comparing two listings side by side.",
   ],
   buddy: [
     "The mint cabinet on the left runs Buddy Lab, Christian’s interactive physics sandbox.",
@@ -1066,6 +1091,11 @@ function clean(input: string) {
 
 // Specific requests win over generic ones ("AI projects", "bank job", "fish tank").
 const requests: [Topic, RegExp][] = [
+  ["pocketkin", /\b(pocketkin|tam[ao]gotchi|virtual pet)\b/],
+  ["lockstep", /\b(lockstep|blackridge|prison ai|ai prison)\b/],
+  ["anchorread", /\b(anchor ?read|reading ruler)\b/],
+  ["footwear", /\b(footwear|shoes?|sneakers?)\b/],
+  ["pawprint", /\b(pawprint|peptides for pets)\b/],
   ["festival", /\b(festival|festival shipment|pennant)\b/],
   ["invitation", /\b(invite|invites|invitations?|hang out|meet up)\b/],
   ["requests", /\b(requests?|rewards?|skipper|claim|quest board)\b/],

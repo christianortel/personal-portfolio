@@ -405,7 +405,8 @@ export function selectFish(
   }
   const favorites: readonly Species[] = local?.school ?? [];
   const weight = (id: Species) =>
-    (species[id].difficulty === 1 ? 4 : gold ? 2 : 1) * (favorites.includes(id) ? 5 : 1);
+    ((species[id].difficulty === 1 ? 4 : gold ? 2 : 1) * (favorites.includes(id) ? 5 : 1)) /
+    (1 + 0.25 * Math.min(4, book?.records[id]?.count ?? 0));
   let roll = random() * pool.reduce((n, id) => n + weight(id), 0);
   for (const id of pool) if ((roll -= weight(id)) < 0) return id;
   return pool[0];
@@ -429,6 +430,13 @@ export type Cast = {
   legend?: Ground;
   runs: number;
   steady: number;
+  quiet: boolean;
+  retry: boolean;
+  tease: boolean;
+  rhythm: number;
+  danger: number;
+  cleanHook: boolean;
+  reeled: boolean;
 };
 export function newCast(): Cast {
   return {
@@ -448,6 +456,13 @@ export function newCast(): Cast {
     legend: undefined,
     runs: 0,
     steady: 0,
+    quiet: false,
+    retry: false,
+    tease: false,
+    rhythm: 0,
+    danger: 0,
+    cleanHook: false,
+    reeled: false,
   };
 }
 
@@ -459,13 +474,19 @@ function phase(c: Cast, next: Phase, reason = "") {
 }
 export const flightTime = 0.68;
 export const biteTime = (c: Cast) => (giant(c.fish) ? 1.35 : 2.1) + c.extraBite;
+export const nibbling = (c: Cast) =>
+  c.phase === "waiting" && c.tease && c.wait - c.age < 1.1 && c.wait - c.age > 0.4;
+export const hookWindow = { start: 0.18, end: 0.62 };
+export const onTarget = (c: Cast) =>
+  c.age >= biteTime(c) * hookWindow.start && c.age <= biteTime(c) * hookWindow.end;
+const noBite = "No bite · Cast again";
 
 export function press(c: Cast, w: Waters, book: Logbook, random = Math.random) {
   switch (c.phase) {
     case "ready":
     case "lost":
     case "landed":
-      Object.assign(c, newCast());
+      Object.assign(c, newCast(), { retry: c.reason === noBite });
       c.assist =
         (Number.isFinite(w.skill) ? Math.min(100, Math.max(0, w.skill!)) / 100 : 0) +
         (w.pro ? 0.6 : 0);
@@ -480,12 +501,21 @@ export function press(c: Cast, w: Waters, book: Logbook, random = Math.random) {
       c.length = Math.round(species[c.fish].cm * (0.78 + 0.35 * random() + 0.12 * c.power));
       c.wait =
         (1.7 + random() * 2.1 - (perfect(c.power, book) ? 0.65 : 0)) * (book.gear.scent ? 0.75 : 1);
+      // Teach the hook on the first catch. Never waste a tracked legend or roll two blanks in a row.
+      if (!c.retry && !c.legend && Object.keys(book.records).length) {
+        const odds = inSchool(w, c.power) || perfect(c.power, book) ? 0.04 : 0.19;
+        c.quiet = random() < odds * (book.gear.scent ? 0.5 : 1);
+      }
+      c.tease = !c.quiet && c.wait > 1.6 && random() < 0.58;
+      c.rhythm = random();
       phase(c, "flight");
       break;
     case "waiting":
-      phase(c, "lost", "Too early");
+      phase(c, "lost", nibbling(c) ? "Just a nibble · Wait for Bite!" : "Too early");
       break;
     case "bite":
+      c.cleanHook = onTarget(c);
+      if (c.cleanHook) c.progress = 0.15;
       phase(c, "fight");
       c.held = true;
       break;
@@ -507,7 +537,13 @@ export function surging(c: Cast) {
     return c.age % period > period * 0.59;
   }
   const tier = species[c.fish].difficulty;
-  return c.age % (3.45 - tier * 0.35) > 2.78 - tier * 0.48;
+  const cycle = c.age / (1 + c.rhythm * 0.45);
+  return cycle % (3.45 - tier * 0.35) > 2.78 - tier * 0.48;
+}
+
+// Some fish dart back towards the player between runs, taking the load off the line.
+export function returning(c: Cast) {
+  return !c.legend && c.rhythm > 0.5 && !surging(c) && c.age % (3.1 + c.rhythm) > 1.1;
 }
 
 // Two runs interrupt retrieval. Earn time in the marked tension band;
@@ -529,22 +565,35 @@ export function advance(c: Cast, dt: number, book: Logbook) {
       if (c.age >= flightTime) phase(c, "waiting");
       break;
     case "waiting":
-      if (c.age >= c.wait) phase(c, "bite");
+      if (c.age >= c.wait) {
+        if (c.quiet) phase(c, "lost", noBite);
+        else phase(c, "bite");
+      }
       break;
     case "bite":
       if (c.age >= biteTime(c)) phase(c, "lost", "Missed the bite");
       break;
     case "fight": {
+      // Give a tap-to-hook player a moment to press again before slack starts.
+      if (c.held) c.reeled = true;
+      if (!c.reeled && c.age <= 0.42 && !c.danger && c.tension > 0 && c.tension < 1) break;
       const tier = species[c.fish].difficulty;
-      const pull = surging(c) ? 0.09 * tier * (book.gear.brake ? 0.5 : 1) : 0;
+      const pull = surging(c)
+        ? 0.09 * tier * (book.gear.brake ? 0.5 : 1)
+        : returning(c)
+          ? -0.16
+          : 0;
       c.tension +=
         dt *
         (c.held
           ? (0.28 + 0.07 * tier + pull) * (book.gear.braid ? 0.73 : 1) * (1 - 0.1 * c.assist)
           : (book.gear.drag ? -0.42 : -0.53) + pull);
-      if (c.tension >= 1) phase(c, "lost", "Line snapped");
-      else if (c.tension <= 0) phase(c, "lost", "Line went slack");
-      else {
+      if (c.tension >= 1 || c.tension <= 0) {
+        c.tension = c.tension >= 1 ? 1 : 0;
+        c.danger += dt;
+        if (c.danger >= 0.32) phase(c, "lost", c.tension ? "Line snapped" : "Line went slack");
+      } else {
+        c.danger = 0;
         const run = legendaryRun(c);
         if (run) {
           if (c.tension >= run.low && c.tension <= run.high) c.steady += dt;
@@ -555,7 +604,10 @@ export function advance(c: Cast, dt: number, book: Logbook) {
           break;
         }
         const speed =
-          (book.gear.reel ? 1.3 : 1) * (perfect(c.power, book) ? 1.12 : 1) * (1 + 0.13 * c.assist);
+          (book.gear.reel ? 1.3 : 1) *
+          (perfect(c.power, book) ? 1.12 : 1) *
+          (1 + 0.13 * c.assist) *
+          (c.tension >= 0.29 && c.tension <= 0.71 ? 1.2 : 0.8);
         c.progress = Math.max(
           0,
           Math.min(
@@ -570,7 +622,7 @@ export function advance(c: Cast, dt: number, book: Logbook) {
   }
 }
 
-export function catchReward(book: Logbook, id: Species, legend?: Ground) {
+export function catchReward(book: Logbook, id: Species, legend?: Ground, cleanHook = false) {
   const { caught, next } = progress(book);
   const discovery = !book.records[id];
   const promoted = discovery && caught + 1 === next;
@@ -581,6 +633,7 @@ export function catchReward(book: Logbook, id: Species, legend?: Ground) {
     : undefined;
   const shells =
     species[id].reward +
+    (cleanHook ? 2 : 0) +
     (promoted ? 10 : 0) +
     (exhibit ? exhibitBonus : 0) +
     (legend && !book.legends?.[legend] ? 20 : 0);
@@ -591,7 +644,7 @@ export function recordCatch(book: Logbook, c: Cast): Logbook {
   const old = book.records[c.fish];
   const next: Logbook = {
     ...book,
-    shells: book.shells + catchReward(book, c.fish, c.legend).shells,
+    shells: book.shells + catchReward(book, c.fish, c.legend, c.cleanHook).shells,
     records: {
       ...book.records,
       [c.fish]: { ...old, count: (old?.count ?? 0) + 1, best: Math.max(old?.best ?? 0, c.length) },

@@ -6,6 +6,9 @@ import {
   flightTime,
   isNight,
   legendaryRun,
+  nibbling,
+  returning,
+  surging,
   species,
   giant as isGiant,
   type Cast,
@@ -695,10 +698,17 @@ export function createFishingScene(canvas: HTMLCanvasElement) {
   });
   // Fishing owns its simulation loop. Throttle only presentation, not input or bite timing.
   let presented = 0;
+  let swimPhase = 0;
+  let ripplePhase = 0;
   function render(dt: number, state: SceneState) {
     if (!shown || document.hidden) return;
     presented += dt;
     time += dt;
+    // Integrate speed changes so a run never jumps the fin or ripple animation.
+    const c = state.cast;
+    const fighting = c.phase === "fight";
+    swimPhase += dt * (fighting ? (surging(c) ? 20 : returning(c) ? 9 : 14) : 4.8);
+    ripplePhase += dt * (fighting || c.phase === "bite" ? 1.74 : nibbling(c) ? 1.2 : 0.65);
     if (state.cast.phase === "fight" && state.cast.held) crank.rotation.x += dt * 17;
     remaining -= dt;
     if (dt && remaining > 0.0005) return;
@@ -771,7 +781,7 @@ export function createFishingScene(canvas: HTMLCanvasElement) {
       cutter.rotation.z = Math.sin(t * 1.41) * 0.031;
       cutter.rotation.y = Math.PI * (0.5 - 0.5 * Math.tanh(9 * Math.cos(t * 0.09)));
       const pull = fighting ? c.tension : 0,
-        jerk = bite ? Math.sin(t * 24) : 0;
+        jerk = bite ? Math.sin(t * 24) : nibbling(c) ? -0.48 * Math.abs(Math.sin(t * 13)) : 0;
       stick.visible = float.visible = string.visible = !landed && !helm;
       stick.position.set(1.02 * width, 0.17, 3.08);
       const castMotion = c.phase === "flight" ? Math.sin(flight * Math.PI) : 0;
@@ -810,7 +820,7 @@ export function createFishingScene(canvas: HTMLCanvasElement) {
       }
       dots.needsUpdate = true;
       ripples.forEach((r, i) => {
-        const fraction = (t * (fighting || bite ? 1.74 : 0.65) + i * 0.5) % 1;
+        const fraction = (ripplePhase + i * 0.5) % 1;
         r.visible = !landed && !helm && (flight >= 1 || idle);
         r.position.copy(float.position);
         r.position.y = 0.074;
@@ -832,14 +842,14 @@ export function createFishingScene(canvas: HTMLCanvasElement) {
         s.scale.setScalar(0.77 + (i % 3) * 0.25);
       });
     }
-    exhibit(tank ? focus : !idle && flight >= 1 ? c.fish : null, tank, book);
+    exhibit(tank ? focus : !idle && !c.quiet && flight >= 1 ? c.fish : null, tank, book);
     let slot = 0;
     for (const id of visible) {
       const f = fish.get(id)!;
       const hero = tank ? id === focus : landed && c.fish === id;
       const group = f.group,
         giant = isGiant(id);
-      f.swim(t * (fighting ? 14 : 4.8) + slot);
+      f.swim(swimPhase + slot);
       if (hero) {
         const scale = Math.min(giant ? 2.12 : 1.8, a * (giant ? 1.84 : 1.89));
         group.position

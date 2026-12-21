@@ -48,8 +48,10 @@ const exhibits: Record<Room, Spot[]> = {
     point(2, 2.5, "Jules", "talk"),
     point(0, -3, "Code Studio", "panel"),
     point(-4, -1.5, "Data explorer", "case"),
+    point(4, -2, "ORTEL Footwear", "footwear"),
+    point(4, 0.5, "Griddlewild", "restaurant"),
     point(4, 3.5, "Kraken prototype", "kraken"),
-    point(-4, 3.5, "Agent World", "prison"),
+    point(-4, 3.5, "Lockstep", "lockstep"),
   ],
   ventures: [
     point(-2, 1, "Sam", "talk"),
@@ -68,12 +70,13 @@ const exhibits: Record<Room, Spot[]> = {
     point(5.5, -4, "Agent World", "prison"),
     point(-3.5, 2, "My Interactive Buddy", "buddy"),
     point(3.5, 2, "Skate 2 Recomp", "skate"),
+    point(-5, 2.5, "Pocketkin", "pocketkin"),
     point(5, 4, "City arcade", "panel"),
   ],
   school: [
     point(-1.5, 0, "Mina", "talk"),
     point(1.5, -3, "Lecture hall", "panel"),
-    point(-5.5, -4, "Reading room", "library"),
+    point(-5.5, -4, "AnchorRead", "anchorread"),
     point(5.5, -4, "Certifications", "credentials"),
   ],
   community: [
@@ -105,7 +108,8 @@ const exhibits: Record<Room, Spot[]> = {
     point(-4, 3.5, "Lot archive", "case"),
     point(5, -3.5, "BPC-157 exhibit", "inspect"),
     point(4, 3.5, "Label gallery", "inspect"),
-    point(-4, -1, "Microscope", "research"),
+    point(-4, 0.5, "Microscope", "research"),
+    point(-4, -2, "Pawprint Peptides", "pawprint"),
   ],
   wiki: [
     point(-2, 2, "Bea", "talk"),
@@ -246,7 +250,7 @@ function studio(b: Builder) {
   for (const s of sides) {
     const x = s * 5.68;
     table(b, x, 3.61, 2.1, 1.89, ink, trim);
-    plaque(b, s > 0 ? "KRAKEN" : "AGENT WORLD", x, 0.84, 4.56, 2, 0.42, trim, accent);
+    plaque(b, s > 0 ? "KRAKEN" : "LOCKSTEP", x, 0.84, 4.56, 2, 0.42, trim, accent);
     if (s > 0) {
       b.post(0x9f6748, x, 1.54, 3.61, 0.82, 0.88);
       for (let j = 0; j < 18; j++) {
@@ -319,6 +323,29 @@ function studio(b: Builder) {
     for (const t of sides) {
       const pos = -0.7 * s + t * 1.28;
       monitor(b, pos, 1.12, t === 1 ? accent : coral, t === 1);
+      if (s > 0) {
+        plaque(
+          b,
+          t === 1 ? "GRIDDLEWILD" : "ORTEL SHOES",
+          pos,
+          2.94,
+          1.13,
+          1.96,
+          0.4,
+          ink,
+          t === 1 ? accent : coral,
+        );
+        if (t === 1) {
+          b.shape("ball", brass, pos, 2.12, 1.33, 1.17, 0.54, 0.17);
+          b.box(0x68d894, pos, 1.99, 1.36, 1.32, 0.09, 0.19);
+          b.box(walnut, pos, 1.86, 1.36, 1.2, 0.16, 0.19);
+          b.shape("round", brass, pos, 1.72, 1.36, 1.17, 0.14, 0.17);
+        } else {
+          b.shape("round", cream, pos, 1.84, 1.35, 1.47, 0.24, 0.12);
+          b.shape("round", cream, pos - 0.39, 2.07, 1.35, 0.64, 0.45, 0.12);
+          b.beam(cream, v(pos - 0.16, 2.15, 1.35), v(pos + 0.51, 1.92, 1.35), 0.115);
+        }
+      }
       b.block(pos, 2.99, 0.9, 0.9, 0.84);
       b.post(ink, pos, 0.18, 2.99, 0.42, 0.13);
       b.post(ink, pos, 0.45, 2.99, 0.08, 0.6);
@@ -363,9 +390,10 @@ const sprites = [
   ["   #   ", "  ###  ", "#######", " ##### ", " ## ## ", " #   # "],
   ["  ###  ", " ##### ", " # # # ", " ##### ", " #   # ", "  ###  "],
   ["#       #", " ####### ", "  #   #  ", "  #   #  "],
+  ["##     ##", "###   ###", " ####### ", " # ### # ", " ### ### ", "  ## ##  "],
 ];
 function cabinet(b: Builder, x: number, z: number, index: number) {
-  const color = [0xff508a, 0x42ebf9, 0xffc436, 0x64f4b8, 0xff8840][index];
+  const color = [0xff508a, 0x42ebf9, 0xffc436, 0x64f4b8, 0xff8840, 0x94ffdf][index];
   b.block(x, z, 1.94, 1.78, 3.72);
   b.shade(x, z, 3.24, 2.93);
   b.box(ink, x, 0.77, z, 1.82, 1.34, 1.57);
@@ -377,7 +405,17 @@ function cabinet(b: Builder, x: number, z: number, index: number) {
   pixels(b, x, 2.44, z + 0.41, sprites[index], 0.15, color);
   b.shape("round", color, x, 3.42, z, 1.93, 0.5, 1.49);
   if (index >= 3)
-    plaque(b, index === 3 ? "BUDDY LAB" : "SKATE 2 PC", x, 3.42, z + 0.79, 1.95, 0.47, ink, color);
+    plaque(
+      b,
+      ["BUDDY LAB", "SKATE 2 PC", "POCKETKIN"][index - 3],
+      x,
+      3.42,
+      z + 0.79,
+      1.95,
+      0.47,
+      ink,
+      color,
+    );
   for (const s of sides) {
     b.box(color, x + s * 0.87, 2.35, z + 0.11, 0.11, 1.81, 0.8);
     if (index >= 3) continue;
@@ -426,7 +464,7 @@ function arcade(b: Builder) {
     cabinet(b, 5.57 * s, -5.87, 1 + s);
     cabinet(b, 3.5 * s, 0, s < 0 ? 3 : 4);
     b.at(8 * s, 0, (-s * Math.PI) / 2);
-    for (let j = -1; j <= 1; j++) cabinet(b, j * 2.41, 1.42, 1 + s * j);
+    for (let j = -1; j <= 1; j++) cabinet(b, j * 2.41, 1.42, s === -1 && j === -1 ? 5 : 1 + s * j);
     for (const x of [-4.21, 4.21]) {
       b.box(ink, x, 2.27, 0.68, 0.52, 4.34, 0.88);
       b.box(cyan, x, 2.29, 1.14, 0.13, 4.02, 0.06);
@@ -803,6 +841,7 @@ function labs(b: Builder) {
     b.at(s * 8, 0, (-s * Math.PI) / 2);
     table(b, -s * 0.57, 1.41, 5.74, 1.96, white, trim);
     monitor(b, -s * 1.87, 1.04, accent, true);
+    if (s < 0) plaque(b, "PAWPRINT", 1.87, 2.94, 1.05, 1.96, 0.4, blue, white, accent);
     const pos = s * 0.68;
     // Tabletop microscope: stage, angled ocular and objective turret.
     b.shape("round", trim, pos, 1.18, 1.42, 1.34, 0.16, 1.12);

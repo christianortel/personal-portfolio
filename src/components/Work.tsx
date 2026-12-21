@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, ArrowRight, ArrowLeft, X, Github, Search } from "lucide-react";
-import { FEATURED_PROJECTS, type Project } from "@/lib/featured";
+import { FEATURED_PROJECTS, PORTFOLIO_PROJECTS, type Project } from "@/lib/featured";
+import { showcaseUrl } from "@/lib/showcase";
 import { PUBLIC_REPOS, REPO_CATEGORIES } from "@/lib/projects";
 import { GITHUB_URL } from "@/lib/site";
 
@@ -57,7 +58,24 @@ function ProjectDialog({
         >
           <X />
         </button>
-        <img width="1440" height="900" src={item.image} alt={item.title + " website preview"} />
+        <div className="case-preview">
+          <img width="1440" height="900" src={item.image} alt={item.title + " preview"} />
+          {item.demo && (
+            <a
+              className="pill solid"
+              href={showcaseUrl(item.demo)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {item.demo === "pocketkin"
+                ? "Play Pocketkin"
+                : item.demo === "anchorread"
+                  ? "Try reading tools"
+                  : "Open demo"}{" "}
+              <ArrowUpRight />
+            </a>
+          )}
+        </div>
         <div className="case-content">
           <div className="story-nav">
             <p className="micro">{item.specialty}</p>
@@ -98,24 +116,26 @@ function ProjectDialog({
               <li key={skill}>{skill}</li>
             ))}
           </ul>
-          <div className="actions">
-            {item.live && (
-              <a className="pill solid" href={item.live} target="_blank" rel="noreferrer">
-                Visit website <ArrowUpRight />
-              </a>
-            )}
-            {item.repo && (
-              <a
-                className={"pill " + (item.live ? "line" : "solid")}
-                href={item.repo}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github />
-                View source
-              </a>
-            )}
-          </div>
+          {(item.live || item.repo) && (
+            <div className="actions">
+              {item.live && (
+                <a className="pill solid" href={item.live} target="_blank" rel="noreferrer">
+                  Visit website <ArrowUpRight />
+                </a>
+              )}
+              {item.repo && (
+                <a
+                  className={"pill " + (item.live || item.demo ? "line" : "solid")}
+                  href={item.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Github />
+                  View source
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </dialog>
@@ -155,8 +175,10 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
   const [type, setType] = useState("All");
   const [open, setOpen] = useState<Project | null>(null);
   const Heading = standalone ? "h1" : "h2";
-  const options = ["All", "Data", "Ventures", "Software"];
-  const group = FEATURED_PROJECTS.filter((p) => type === "All" || p.type === type);
+  const options = ["All", "Demos", "Data", "Ventures", "Software"];
+  const group = PORTFOLIO_PROJECTS.filter(
+    (p) => type === "All" || p.type === type || (type === "Demos" && p.demo),
+  );
   return (
     <section id="work" className="section work">
       <div className="rail">

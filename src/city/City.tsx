@@ -91,7 +91,15 @@ import { Experience, LoadBoundary } from "./Experience";
 import { addOrders, duringFestival, festivalSettings, forecasts } from "./festival";
 import { preferences, rememberSettings, recoverImport, cityStorage } from "./saveStorage";
 import { setGraphicsQuality } from "./activityGraphics";
-import { events, checkpoints, defaults, type Sample, type Demo, type Settings } from "./control";
+import {
+  events,
+  checkpoints,
+  defaults,
+  isDemo,
+  type Sample,
+  type Demo,
+  type Settings,
+} from "./control";
 
 const Workout = lazy(() => import("./Workout"));
 const Competition = lazy(() => import("./Competition"));
@@ -526,20 +534,7 @@ export function City() {
       }
       return launch("fishing");
     }
-    if (
-      key === "fishing" ||
-      key === "aquarium" ||
-      key === "regatta" ||
-      key === "rush" ||
-      key === "stacker" ||
-      key === "buddy" ||
-      key === "skate" ||
-      key === "warhol" ||
-      key === "prison" ||
-      key === "kraken" ||
-      key === "restaurant"
-    )
-      return launch(key);
+    if (isDemo(key)) return launch(key);
     if (key === "inspect" || Object.hasOwn(stations, key) || key.startsWith("meet:")) {
       if (key !== "inspect" && data.journey.energy < 15) {
         setSubject("Training requires 15 energy");

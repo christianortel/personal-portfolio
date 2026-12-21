@@ -132,6 +132,13 @@ it.each(["ventures", "labs"] as const)("maps actual product locations to inspect
 it.each([
   ["arcade", -3.5, 0, "buddy"],
   ["arcade", 3.5, 0, "skate"],
+  ["arcade", -6.58, 2.41, "pocketkin"],
+  ["projects", -5.68, 3.61, "lockstep"],
+  ["projects", 5.68, 3.61, "kraken"],
+  ["projects", 6.88, -1.98, "footwear"],
+  ["projects", 6.88, 0.58, "restaurant"],
+  ["labs", -6.96, -1.87, "pawprint"],
+  ["school", -5.55, -5.28, "anchorread"],
   ["community", 3.62, 3.44, "warhol"],
 ] as const)("opens the exhibit at %s (%s, %s)", (id, x, z, action) => {
   const room = openRoom(id);

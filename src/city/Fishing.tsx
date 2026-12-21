@@ -33,6 +33,10 @@ import {
   advance,
   available,
   biteTime,
+  hookWindow,
+  nibbling,
+  onTarget,
+  returning,
   buy,
   catchReward,
   cupLimit,
@@ -257,7 +261,8 @@ function launch(canvas: HTMLCanvasElement, props: () => Props, show: (view: View
           cue(988, 1318, 988);
           break;
         case "fight":
-          cue(494, 659);
+          if (c.cleanHook) cue(494, 659, 988);
+          else cue(494, 659);
           break;
         case "lost":
           cue(330, 247, 165);
@@ -265,7 +270,7 @@ function launch(canvas: HTMLCanvasElement, props: () => Props, show: (view: View
         case "landed": {
           const id = c.fish;
           view.record = c.length > (view.book.records[id]?.best ?? 0);
-          view.reward = catchReward(view.book, id, c.legend);
+          view.reward = catchReward(view.book, id, c.legend, c.cleanHook);
           view.scored = !!view.book.cup && view.book.cup.landed < cupLimit;
           view.book = recordCatch(view.book, c);
           view.focus = id;
@@ -293,7 +298,11 @@ function launch(canvas: HTMLCanvasElement, props: () => Props, show: (view: View
       if (moving !== vessel.moving || (vessel.moving && now - lastHud >= 66)) refresh();
     } else if (!view.tank && !view.helm) {
       const runs = c.runs;
+      const tease = nibbling(c);
+      const danger = c.danger;
       advance(c, dt, view.book);
+      if (!tease && nibbling(c)) cue(330, 392);
+      if (!danger && c.danger) cue(196, 165);
       if (c.runs !== runs) cue(784, 1047);
       if (previous !== c.phase) transition(previous);
       else if (isBusy(c.phase) && now - lastHud > 32) refresh();
@@ -556,6 +565,17 @@ function launch(canvas: HTMLCanvasElement, props: () => Props, show: (view: View
   };
 }
 
+function tensionCue(c: View["cast"], run: ReturnType<typeof legendaryRun>) {
+  if (c.danger) return c.tension ? "Release!" : "Reel now!";
+  if (c.tension > (run?.high ?? 0.78)) return "Ease off";
+  if (c.tension < (run?.low ?? 0.2)) return "Reel in";
+  if (run) return "Steady";
+  if (surging(c)) return "Surge!";
+  if (returning(c)) return "Turning in";
+  if (c.cleanHook && c.age < 1.1) return "Clean hook!";
+  return "Tension";
+}
+
 function Gauge({ view, rain }: { view: View; rain: boolean }) {
   const c = view.cast;
   const waters = { hour: view.hour, boat: view.boat, rain };
@@ -593,8 +613,6 @@ function Gauge({ view, rain }: { view: View; rain: boolean }) {
   }
   if (c.phase === "fight") {
     const run = legendaryRun(c);
-    const high = c.tension > (run?.high ?? 0.78);
-    const low = c.tension < (run?.low ?? 0.2);
     return (
       <div className="fc-gauge">
         <div>
@@ -614,17 +632,7 @@ function Gauge({ view, rain }: { view: View; rain: boolean }) {
         )}
         <div className="fc-small">
           <span>Slack</span>
-          <b aria-live="polite">
-            {high
-              ? "Ease off"
-              : low
-                ? "Reel in"
-                : run
-                  ? "Steady"
-                  : surging(c)
-                    ? "Surge!"
-                    : "Tension"}
-          </b>
+          <b aria-live="polite">{tensionCue(c, run)}</b>
           <span>Snap</span>
         </div>
         <div className={"fc-meter fc-pull" + (run ? " fc-run" : "")}>
@@ -637,13 +645,20 @@ function Gauge({ view, rain }: { view: View; rain: boolean }) {
   if (c.phase === "bite")
     return (
       <div className="fc-gauge fc-bite">
-        Bite!
+        {onTarget(c) ? "Bite! ★" : "Bite!"}
         <div className="fc-meter">
-          <span style={{ width: percent(1 - c.age / biteTime(c)) }} />
+          <i
+            style={{
+              left: percent(1 - hookWindow.end),
+              width: percent(hookWindow.end - hookWindow.start),
+            }}
+          />
+          <em style={{ left: percent(1 - c.age / biteTime(c)) }} />
         </div>
       </div>
     );
   if (c.phase === "lost") return <div className="fc-note">{c.reason}</div>;
+  if (nibbling(c)) return <div className="fc-note fc-highlight">Nibble · Wait for Bite!</div>;
   if (c.phase === "waiting" || c.phase === "flight")
     return (
       <div className="fc-note">
@@ -689,6 +704,7 @@ function Gauge({ view, rain }: { view: View; rain: boolean }) {
         </span>
         <strong>{c.legend ? grounds[c.legend].legend : info.name}</strong>
         {c.legend && <span>Legendary · {info.name}</span>}
+        {c.cleanHook && <span>Clean hook · 2 bonus shells</span>}
         <div>
           {sizeText(c.length)}{" "}
           <b>
@@ -1223,10 +1239,14 @@ export default function Fishing(props: Props) {
   const target = school({ hour, rain: props.rain, boat });
   const status =
     c.phase === "fight" && c.held
-      ? "Reeling"
+      ? c.tension > (legendaryRun(c)?.high ?? 0.78)
+        ? "Release!"
+        : "Reeling"
       : c.phase === "power" && !c.held
         ? "Cast now"
-        : labels[c.phase];
+        : nibbling(c)
+          ? "Nibble · Wait"
+          : labels[c.phase];
   const Action = c.phase === "fight" ? Hand : FishingRod;
   const sections = [
     ["journal", "Journal", BookOpen],

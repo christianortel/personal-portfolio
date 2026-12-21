@@ -1,3 +1,5 @@
+import { showcase, type ShowcaseId } from "./showcase";
+
 const github = "https://github.com/christianortel/";
 
 export interface Project {
@@ -13,6 +15,7 @@ export interface Project {
   stack: string[];
   live?: string;
   repo?: string;
+  demo?: ShowcaseId;
 }
 export const FEATURED_PROJECTS: Project[] = [
   {
@@ -93,10 +96,11 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: "anchorread",
+    demo: "anchorread",
     title: "AnchorRead",
     type: "Software",
     specialty: "Browser extension",
-    image: "/work/anchorread.webp",
+    image: showcase.anchorread.image,
     blurb: "A Chrome extension for reading articles and documents with fewer distractions.",
     question: "What makes it easier to keep your place?",
     story:
@@ -106,4 +110,82 @@ export const FEATURED_PROJECTS: Project[] = [
     stack: ["JavaScript", "Chrome Manifest V3", "Local storage"],
     repo: github + "bionicreader-google-extension",
   },
+];
+
+function demoProject(
+  id: ShowcaseId,
+  story: Omit<Project, "id" | "title" | "image" | "demo">,
+): Project {
+  return { id, demo: id, title: showcase[id].name, image: showcase[id].image, ...story };
+}
+
+// Orbit Run uses the six featured stops. The full gallery can grow independently.
+export const PORTFOLIO_PROJECTS: Project[] = [
+  ...FEATURED_PROJECTS,
+  demoProject("pocketkin", {
+    type: "Software",
+    specialty: "3D pet game",
+    blurb: "A pocket-sized game starring Wagyu, my French bulldog.",
+    question: "What if my dog lived inside a keychain?",
+    story:
+      "I modeled a handheld pet game in Three.js, right down to the buttons and the chain. Behind the glass is Wagyu, waiting for a snack or a game of fetch.",
+    detail:
+      "Take him for a walk along Fuji Shore, collect stamps, then check the journal to see what you found.",
+    stack: ["Three.js", "WebGL", "Game design"],
+  }),
+  demoProject("footwear", {
+    type: "Ventures",
+    specialty: "3D-printed footwear",
+    blurb: "Eight shoe concepts with a wide toe box and a zero-drop sole.",
+    question: "How does a shoe change when you can print the whole shape?",
+    story:
+      "I explored how a single printed form could wrap around the foot, from the open weave of Loom to the solid curves of Shell.",
+    detail:
+      "Choose a design, rotate it and try different colors. These are digital prototypes. Fit and durability still need physical testing.",
+    stack: ["Product design", "3D modeling", "WebGL"],
+  }),
+  demoProject("lockstep", {
+    type: "Software",
+    specialty: "AI simulation",
+    blurb: "Follow 24 agents through a day at Blackridge Prison.",
+    question: "How does a single decision play out across a prison?",
+    story:
+      "I built a simulation where agents have individual goals and memories. You can watch the whole facility, follow one person, or speed up time and trace an incident in the live feed.",
+    detail:
+      "The browser edition runs locally with its own decision model. It doesn't require a separate AI server.",
+    stack: ["Agent simulation", "AI", "Browser game"],
+  }),
+  demoProject("kraken", {
+    type: "Ventures",
+    specialty: "3D product studio",
+    blurb: "A storefront concept for cold plunges, saunas and red light equipment.",
+    question: "What does a home spa look like before you build it?",
+    story:
+      "I paired a product catalog with a 3D studio. You can turn a plunge tub around to see its footprint, then switch to a sauna to inspect the interior.",
+    detail:
+      "The models are illustrative. Water, steam and reflections give each design a sense of scale and atmosphere.",
+    stack: ["Three.js", "Product design", "WebGL"],
+  }),
+  demoProject("pawprint", {
+    type: "Ventures",
+    specialty: "Peptides for Pets",
+    blurb: "A research catalog concept with side-by-side comparisons and batch documents.",
+    question: "Can the catalog and the paperwork stay connected?",
+    story:
+      "I designed Pawprint Peptides around two tasks: comparing listings and finding the certificate for a specific lot.",
+    detail:
+      "The demo keeps selections on your device. It’s a research-only prototype with ordering closed, not a veterinary service.",
+    stack: ["Catalog design", "JavaScript", "Local storage"],
+  }),
+  demoProject("restaurant", {
+    type: "Ventures",
+    specialty: "Restaurant ordering",
+    blurb: "Griddlewild, a Tampa restaurant concept with a digital menu and pickup flow.",
+    question: "How quickly can a hungry visitor put together lunch?",
+    story:
+      "I built a menu that lets you go from a photo to a customized meal without losing your place. You can browse ingredients, adjust your selection and review the bag.",
+    detail:
+      "The prototype explores how local and airport pickup fit into the same ordering flow. No food orders are sent.",
+    stack: ["Interaction design", "JavaScript", "E-commerce"],
+  }),
 ];

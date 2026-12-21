@@ -600,6 +600,7 @@ export function Directory({
                 </button>
               </>
             )}
+            {panel === "labs" && <DemoList ids={["pawprint"]} {...stations} />}
             {(panel === "labs" || panel === "wiki") && (
               <>
                 {available && shop && room !== panel && (
@@ -745,6 +746,7 @@ export function Directory({
                   )}
                 </div>
                 {place.id === "community" && <DemoList ids={["warhol"]} {...stations} />}
+                {place.id === "school" && <DemoList ids={["anchorread"]} {...stations} />}
                 {place.id === "work" && (
                   <>
                     <RecruiterLinks />
@@ -756,7 +758,10 @@ export function Directory({
                     <button className="dispatch" onClick={() => select("collection")}>
                       Explore all projects <ChevronRight size={17} />
                     </button>
-                    <DemoList ids={["kraken", "restaurant", "prison"]} {...stations} />
+                    <DemoList
+                      ids={["kraken", "restaurant", "prison", "lockstep", "anchorread", "footwear"]}
+                      {...stations}
+                    />
                   </>
                 )}
                 {place.id === "ventures" && (
@@ -766,7 +771,10 @@ export function Directory({
                         Plan the festival shipment <ChevronRight />
                       </button>
                     )}
-                    <DemoList ids={["kraken", "restaurant"]} {...stations} />
+                    <DemoList
+                      ids={["kraken", "restaurant", "footwear", "pawprint"]}
+                      {...stations}
+                    />
                   </>
                 )}
                 {field}
@@ -776,6 +784,8 @@ export function Directory({
                     <DemoList
                       ids={[
                         "rush",
+                        "pocketkin",
+                        "lockstep",
                         "prison",
                         "stacker",
                         "buddy",

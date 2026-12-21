@@ -105,7 +105,7 @@ export function school(b: Builder) {
   runner(b, 0, 1, 3.4, 9.44, navy, brass);
   // Reading alcove and diploma gallery flank the blackboard.
   catalogue(b, -5.55, -5.28, walnut, 3);
-  plaque(b, "LIBRARY", -5.55, 3.73, -4.97, 2.94, 0.5, navy);
+  plaque(b, "ANCHORREAD", -5.55, 3.73, -4.97, 2.94, 0.5, navy);
   b.block(5.52, -5.25, 3.64, 0.78, 3.95);
   b.box(walnut, 5.52, 1.85, -5.3, 3.64, 3.57, 0.36);
   plaque(b, "CERTIFICATIONS", 5.52, 3.65, -5.04, 3.48, 0.52, navy);
