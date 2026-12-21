@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1280" viewBox="468 33 540 640" xml:space="preserve">
+  <rect x="468" y="33" width="540" height="640" fill="#fff2da"/>
+  <g transform="translate(500 40)" fill="#161411" font-family="Arial,sans-serif" font-size="22">
+    <rect x="1.5" y="1.5" width="473" height="462" fill="white" stroke="#161411" stroke-width="3"/>
+    <text x="12" y="55" textLength="452" lengthAdjust="spacingAndGlyphs" font-size="61" font-weight="bold" stroke="#161411" stroke-width="1.4">Nutrition Facts</text>
+    <text x="12" y="81" font-size="24">about 24 servings per container</text>
+    <g font-weight="bold">
+      <text x="12" y="106" font-size="24">Serving size</text>
+      <text x="464" y="106" font-size="24" text-anchor="end">1 tbsp (14g)</text>
+      <path d="M12 112H464V122H12ZM12 164H464V171H12ZM12 429H464V437H12Z"/>
+      <g font-size="41" stroke="#161411" stroke-width=".9">
+        <text x="12" y="159">Calories</text>
+        <text x="464" y="159" text-anchor="end">100</text>
+      </g>
+      <text x="464" y="189" font-size="19" text-anchor="end">% Daily Value</text>
+    </g>
+    <path d="M12 193H464M34 219H464M34 245H464M12 271H464M12 297H464M12 323H464M34 349H464M34 375H464M12 401H464" stroke="#161411" stroke-width="1.25"/>
+    <text x="12" y="214"><tspan font-weight="bold">Total Fat</tspan> 11g</text>
+    <text x="34" y="240">Saturated Fat 6g</text>
+    <text x="34" y="266"><tspan font-style="italic">Trans</tspan> Fat 0g</text>
+    <text x="12" y="292"><tspan font-weight="bold">Cholesterol</tspan> 30mg</text>
+    <text x="12" y="318"><tspan font-weight="bold">Sodium</tspan> 90mg</text>
+    <text x="12" y="344"><tspan font-weight="bold">Total Carbohydrate</tspan> 0g</text>
+    <text x="34" y="370">Dietary Fiber 0g</text>
+    <text x="56" y="396">Includes 0g Added Sugars</text>
+    <text x="12" y="422"><tspan font-weight="bold">Protein</tspan> 0g</text>
+    <g text-anchor="end" font-weight="bold">
+      <text x="464" y="214">14%</text>
+      <text x="464" y="240">30%</text>
+      <text x="464" y="292">10%</text>
+      <text x="464" y="318">4%</text>
+      <text x="464" y="344">0%</text>
+      <text x="464" y="370">0%</text>
+      <text x="464" y="396">0%</text>
+    </g>
+    <g font-size="19">
+      <text x="12" y="457">Vitamin D 0mcg 0%</text>
+      <text x="287" y="457" text-anchor="middle">Calcium 0mg 0%</text>
+      <text x="464" y="457" text-anchor="end">Iron 0%</text>
+    </g>
+  </g>
+  <g fill="#241a11" font-family="Arial,sans-serif" font-size="23">
+    <text x="500" y="538"><tspan font-weight="bold">Ingredients:</tspan> 100% grass-fed, grass-finished</text>
+    <text x="500" y="565">beef tallow, pasture-raised egg yolks, apple</text>
+    <text x="500" y="592">cider vinegar, fresh lemon juice, Dijon</text>
+    <text x="500" y="619">mustard, sea salt.</text>
+    <text x="500" y="654" font-weight="bold">Contains: Egg.</text>
+  </g>
+</svg>

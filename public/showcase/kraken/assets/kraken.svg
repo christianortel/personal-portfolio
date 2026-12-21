@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 94">
+<title>Kraken</title>
+<defs><g id="arm" fill="#fff">
+<path d="M39 40C18 46 30 7 10 13c8 1 9 8 8 16C16 49 29 54 42 47Z"/>
+<path d="M41 48C12 65 11 32 2 34c7 7 1 26 20 28 7 1 17-4 21-10Z"/>
+<path d="M41 52C37 67 13 57 13 77c4-13 25 0 34-20Z"/>
+<path d="M46 53C49 68 27 72 31 86c1-10 23-15 19-32Z"/>
+</g></defs>
+<use href="#arm"/><use href="#arm" transform="translate(104) scale(-1 1)"/>
+<path fill="#fff" fill-rule="evenodd" d="M52 2C43 7 31 15 32 27c0 5 5 11 4 17-1 8 9 9 12 17l4 14 4-14c3-8 13-9 12-17-1-6 4-12 4-17C73 15 61 7 52 2ZM39 38c6 1 11 4 11 9-7-1-10-4-11-9Zm26 0c-6 1-11 4-11 9 7-1 10-4 11-9Z"/>
+</svg>

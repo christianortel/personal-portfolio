@@ -1,0 +1,381 @@
+.relay {
+  --deep: #112d48;
+  --sun: #ffda46;
+  --floor: max(22px, env(safe-area-inset-bottom));
+  --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--deep);
+  background: #8cdafa;
+  font:
+    800 16px/1 "City DM",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.relay *,
+.relay *::before,
+.relay *::after {
+  box-sizing: border-box;
+}
+.relay canvas,
+.relay-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+.relay button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+.relay button:focus-visible {
+  outline: 4px solid #ff5730;
+  outline-offset: 4px;
+}
+.relay button:hover {
+  filter: brightness(1.08);
+}
+.relay button:active {
+  transform: translateY(3px);
+}
+.relay-top,
+.relay-controls {
+  position: absolute;
+  inset-inline: var(--gutter);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.relay-top {
+  top: max(18px, env(safe-area-inset-top));
+  z-index: 2;
+}
+.relay-tools,
+.relay-readout,
+.relay-readout span,
+.relay-distance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.relay-readout,
+.relay-distance {
+  border-radius: 22px;
+  background: #102b46ed;
+  box-shadow: 0 3px 0 #09294545;
+  padding: 0 16px;
+  height: 44px;
+  color: white;
+  gap: 16px;
+}
+.relay-readout strong {
+  font-size: 24px;
+  font-weight: 950;
+}
+.relay-readout svg,
+.relay-readout b {
+  color: var(--sun);
+}
+.relay-distance {
+  position: absolute;
+  top: max(70px, calc(env(safe-area-inset-top) + 52px));
+  left: var(--gutter);
+  height: 28px;
+  font-size: 14px;
+  padding: 0 12px;
+}
+.relay-tools button,
+.relay-controls button {
+  pointer-events: auto;
+  background: #fffcf2;
+  border-radius: 50%;
+  box-shadow:
+    0 3px 0 #14324ab3,
+    0 5px 16px #14324a33;
+  width: 44px;
+  height: 44px;
+}
+.relay-tools svg {
+  width: 21px;
+  height: 21px;
+}
+.relay-title {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  font:
+    1000 italic 76px/0.95 "City DM",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  margin: 0;
+  text-transform: uppercase;
+  color: #fffdf1;
+  transform: rotate(-5deg);
+  -webkit-text-stroke: 9px var(--deep);
+  paint-order: stroke fill;
+  text-shadow:
+    0 7px var(--deep),
+    0 10px #09888e;
+  pointer-events: none;
+}
+.relay-title em {
+  color: var(--sun);
+  font-style: inherit;
+}
+.relay button.relay-cta {
+  padding: 0 30px;
+  height: 56px;
+  font-size: 20px;
+  color: var(--deep);
+  font-weight: 950;
+  background: var(--sun);
+  border: 3px solid var(--deep);
+  border-radius: 30px;
+  box-shadow:
+    inset 0 3px #fff9a7,
+    0 4px var(--deep),
+    0 9px 18px #10263b42;
+}
+.relay-go {
+  position: absolute;
+  bottom: calc(var(--floor) + 12px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.relay-controls {
+  bottom: var(--floor);
+  gap: 12px;
+}
+.relay-controls button {
+  width: 74px;
+  height: 74px;
+  background: #112d48da;
+  color: white;
+  border: 2px solid #ffffffcb;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+}
+.relay-controls button:nth-child(3) {
+  margin-left: auto;
+  background: #056b76ed;
+}
+.relay-controls button:nth-child(4) {
+  background: #ffcd33;
+  color: var(--deep);
+}
+.relay-controls svg {
+  width: 32px;
+  height: 32px;
+}
+.relay-scrim {
+  display: grid;
+  place-items: center;
+  background: #102b465e;
+  padding: 14px;
+}
+.relay-panel {
+  border-radius: 8px;
+  padding: 28px 22px 14px;
+  text-align: center;
+  width: min(398px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  border: 3px solid var(--deep);
+  background: #fffcf2;
+  box-shadow:
+    0 6px var(--deep),
+    0 14px 32px #112d4840;
+}
+.relay-panel small {
+  font-size: 15px;
+  color: #08736c;
+  text-transform: uppercase;
+}
+.relay-panel h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 6px 0 18px;
+  font-weight: 1000;
+}
+.relay-results {
+  display: flex;
+  justify-content: space-evenly;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+.relay-results div {
+  font-size: 14px;
+  color: #455d74;
+}
+.relay-results strong {
+  display: block;
+  font-size: 21px;
+  color: var(--deep);
+  margin-bottom: 6px;
+}
+.relay-panel .relay-cta {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.relay button.relay-link {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  background: transparent;
+}
+@media (max-width: 760px), (max-height: 550px) {
+  .relay {
+    --gutter: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .relay-title {
+    font-size: 48px;
+    top: 13%;
+    -webkit-text-stroke-width: 6px;
+    text-shadow:
+      0 5px var(--deep),
+      0 7px #09888e;
+  }
+  .relay-controls {
+    gap: 8px;
+  }
+  .relay-controls button {
+    width: 60px;
+    height: 60px;
+  }
+  .relay-tools {
+    gap: 6px;
+  }
+  .relay-tools button {
+    width: 40px;
+    height: 40px;
+  }
+  .relay-readout {
+    height: 40px;
+    font-size: 14px;
+    gap: 9px;
+    padding: 0 11px;
+  }
+  .relay-readout span {
+    gap: 4px;
+  }
+  .relay-readout strong {
+    font-size: 19px;
+  }
+  .relay-distance {
+    top: max(65px, calc(env(safe-area-inset-top) + 47px));
+  }
+}
+@media (max-width: 540px) {
+  .relay-title {
+    font-size: 44px;
+    top: max(12%, calc(env(safe-area-inset-top) + 65px));
+  }
+  .relay-title em {
+    display: block;
+    font-size: 60px;
+  }
+  .relay-go + .relay-controls {
+    visibility: hidden;
+  }
+  .relay-go {
+    bottom: calc(var(--floor) + 12px);
+  }
+  .relay-readout:has(strong) {
+    height: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+    padding: 9px 14px;
+    border-radius: 8px;
+    gap: 5px 12px;
+  }
+  .relay-readout strong {
+    grid-column: 1/-1;
+    font-size: 22px;
+  }
+  .relay-distance {
+    top: max(89px, calc(env(safe-area-inset-top) + 71px));
+  }
+}
+@media (max-height: 500px) {
+  .relay {
+    --floor: max(10px, env(safe-area-inset-bottom));
+  }
+  .relay-top {
+    top: max(8px, env(safe-area-inset-top));
+  }
+  .relay-title {
+    font-size: 32px;
+    top: 7%;
+  }
+  .relay-title em {
+    display: inline;
+    font-size: inherit;
+  }
+  .relay button.relay-cta {
+    height: 44px;
+    font-size: 17px;
+    padding: 0 18px;
+  }
+  .relay-go {
+    bottom: var(--floor);
+  }
+  .relay-panel {
+    padding: 12px 14px 4px;
+  }
+  .relay-panel h2 {
+    font-size: 26px;
+    margin-bottom: 9px;
+  }
+  .relay-results {
+    margin-bottom: 10px;
+  }
+  .relay-controls button {
+    width: 52px;
+    height: 52px;
+  }
+  .relay-controls svg {
+    width: 26px;
+    height: 26px;
+  }
+  .relay-distance {
+    top: max(54px, calc(env(safe-area-inset-top) + 46px));
+  }
+}
+@media (max-width: 370px) {
+  .relay-controls button {
+    width: 54px;
+    height: 54px;
+  }
+  .relay-readout:has(strong) {
+    gap: 5px;
+    font-size: 12px;
+    padding: 8px;
+  }
+}

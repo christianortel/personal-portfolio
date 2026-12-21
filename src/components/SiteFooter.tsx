@@ -70,7 +70,7 @@ export function SiteFooter() {
   return (
     <footer>
       <div className="rail end-row">
-        <a href="/" aria-label="Christian Ortel home">
+        <a href="/portfolio" aria-label="Christian Ortel home">
           <Mark />
         </a>
         <span>© 2026 Christian Ortel</span>

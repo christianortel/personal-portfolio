@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FEATURED_PROJECTS } from "./featured";
 import { existsSync } from "node:fs";
-import { MORE_PROJECTS, PROFESSIONAL_CASES, REPO_CATEGORIES } from "./projects";
+import { PUBLIC_REPOS as MORE_PROJECTS, PROFESSIONAL_CASES, REPO_CATEGORIES } from "./projects";
 
 describe("PROFESSIONAL_CASES", () => {
   it("has complete case-study fields with stack tags", () => {

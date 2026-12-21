@@ -77,7 +77,7 @@ export function SiteNav({ page = "top" }: { page?: string }) {
       <div className="rail nav-wrap">
         <a
           className="brand"
-          href={page === "top" ? "#top" : "/"}
+          href={page === "top" ? "#top" : "/portfolio"}
           aria-label="Christian Ortel home"
           onClick={() => setOpen(false)}
         >
@@ -90,11 +90,14 @@ export function SiteNav({ page = "top" }: { page?: string }) {
               key={id}
               onClick={() => setOpen(false)}
               aria-current={active === id ? "location" : undefined}
-              href={(page === "top" ? "" : "/") + "#" + id}
+              href={(page === "top" ? "" : "/portfolio") + "#" + id}
             >
               {label}
             </a>
           ))}
+          <a href="/" className="city-link">
+            Ortel City
+          </a>
         </nav>
         <div className="header-actions">
           <button

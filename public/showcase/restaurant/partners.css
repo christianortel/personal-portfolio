@@ -1,0 +1,91 @@
+/* Partner pages share the storefront wordmark and typography. */
+.tradeNav [aria-current=page]{text-decoration:underline;text-underline-offset:7px}
+.tradeContact{min-height:44px;font-size:.94rem}
+.tradeHero{display:grid;grid-template-columns:1fr 1.1fr;min-height:clamp(480px,42vw,740px);background:#e5f1e7;position:relative}
+.tradeLead{padding:clamp(52px,5vw,104px) 4vw clamp(52px,5vw,104px) max(var(--pad),calc((100vw - 1880px)/2 + var(--pad)));align-self:center}
+.tradeHero img{min-width:0;width:100%;height:100%;object-position:center 62%;position:absolute;inset:0 0 0 auto;width:52.38%}
+#groups .tradeHero img{object-position:68% center}
+.tradeHero h1{font-size:clamp(3.6rem,5.44vw,6.65rem);line-height:1;outline:none;margin:24px 0}
+.tradeHero em{display:block}
+#groups .tradeHero h1{font-size:clamp(3.1rem,4.85vw,6rem)}
+.tradeLead>p,.splitCopy>div:first-child>p:not(.kicker),.econSection>p,.crosslink p,.targets .section>p{font-size:clamp(1.08rem,1.31vw,1.36rem);line-height:1.52;max-width:37em;letter-spacing:-.015em}
+.tradeButtons{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap;margin-top:32px}
+.tradeButtons .link{font-size:.96rem}
+.splitCopy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(55px,8.5vw,180px)}
+.splitCopy h2,.targets h2{margin:19px 0 26px}
+.splitCopy>div:first-child>p:not(.kicker){margin-bottom:24px}
+.tradeList{border-top:1px solid #bdcfc3}
+.tradeList>div{padding:24px 0;border-bottom:1px solid #bdcfc3}
+.tradeList h3{font:normal clamp(1.7rem,2.28vw,2.55rem)/1.22 var(--serif);letter-spacing:-.045em}
+.tradeList p{color:var(--muted);margin-top:7px;max-width:39em}
+.tradeList .link{display:inline-block;margin-top:10px}
+.tradeList p .link{display:inline;margin:0}
+.econSection{padding-bottom:clamp(60px,6vw,120px);scroll-margin-top:32px}
+.econSection>p{max-width:44em;margin:22px 0 36px}
+.crosslink,.targets{background:var(--ink);color:#fffdf8}
+.crosslink .frame{display:flex;align-items:center;justify-content:space-between;padding-block:50px;gap:22px}
+.crosslink .btn{color:var(--ink);background:#f8e5c9}
+.crosslink .btn:hover:not(:disabled){background:var(--paper)}
+.crosslink h2{font-size:clamp(2.2rem,3.2vw,3.8rem)}
+.crosslink p{margin-top:16px}
+.benchmarks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4vw;margin:38px 0;padding:34px 0;border-block:1px solid #ffffff40}
+.benchmarks strong{display:block;font:normal clamp(3rem,4.7vw,5.25rem)/1.2 var(--serif);letter-spacing:-.055em;color:#bcf1d6}
+.benchmarks p{margin-top:10px}
+.targets .section>p{font-size:1rem;max-width:61em;color:#d7efdf}
+.inquiry{background:#f7efe1}
+#discuss{background:#e5f1e7}
+.leadForm,.twoFields{display:grid;grid-template-columns:1fr;gap:14px}
+.leadForm{align-content:start;min-width:0}
+.leadForm .field{min-width:0;font-size:.94rem}
+.leadForm .field input,.leadForm .field textarea{background:var(--paper);border:1px solid #adc1b4;font:normal 1rem/1.5 Arial,sans-serif;color:var(--ink);width:100%;border-radius:11px}
+.leadForm .field textarea{padding:12px;resize:vertical}
+.leadForm input[type=checkbox]{flex:none}
+.leadForm .topping{font-size:.94rem}
+.leadForm>.btn{justify-self:start}
+.twoFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formStatus:empty{display:none}
+.formStatus{font-weight:600}
+.draftBox .tradeButtons{margin-top:16px}
+#printBrief{display:none}
+@media(max-width:1000px){
+ .tradeContact{margin-left:auto}
+ .tradeHero{grid-template-columns:1.1fr 1fr}
+ .tradeHero img{width:47.62%}
+ .tradeHero h1{font-size:5.85vw}
+ #groups .tradeHero h1{font-size:5.55vw}
+ .splitCopy{gap:5vw}
+ .twoFields{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .tradeHero,.splitCopy{display:flex;flex-direction:column}
+ .tradeHero img{width:100%;height:clamp(235px,65vw,385px);position:static}
+ .tradeLead{padding:36px var(--pad) 39px;width:100%}
+ .tradeHero h1,#groups .tradeHero h1{font-size:clamp(2.5rem,10.6vw,4.4rem);margin-block:18px}
+ .tradeHero em{display:inline}
+ .tradeHero p,.splitCopy>div:first-child>p:not(.kicker),.econSection>p,.crosslink p{font-size:1rem}
+ .tradeButtons{gap:14px 20px;margin-top:22px}
+ .tradeButtons .btn{padding-inline:21px;min-height:46px}
+ .tradeButtons .link{font-size:.915rem}
+ .splitCopy{gap:28px}
+ .tradeList>div{padding:20px 0}
+ .tradeList h3{font-size:1.62rem}
+ .tradeContact{padding:0 16px;font-size:.86rem;min-height:39px}
+ .crosslink .frame{flex-direction:column;align-items:start;padding-block:40px}
+ .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:22px 0;margin:24px 0}
+ .benchmarks p{font-size:.93rem}
+ .leadForm>.btn{justify-self:stretch}
+}
+@media(max-width:375px){
+ .bar:has(.tradeContact:not([hidden])) .brand{font-size:1.32rem;gap:4px}
+ .tradeContact{padding-inline:11px;font-size:.82rem}
+}
+@media print{
+ @page{margin:.6in;size:auto}
+ body:has(#printBrief) > :not(#business), #business:has(#printBrief)>:not(#printBrief){display:none!important}
+ #printBrief{display:block;background:white;font-size:11pt;line-height:1.42}
+ #printBrief .brand{font-size:21pt}
+ #printBrief h1{font-size:30pt;margin:20pt 0 8pt}
+ #printBrief h2{font-size:19pt;margin:14pt 0 7pt}
+ #printBrief p,#printBrief ul{margin:7pt 0}
+ #printBrief ul{padding-left:18pt}
+}

@@ -20,8 +20,8 @@ function ProjectsPage() {
       <SiteNav page="work" />
       <main id="main">
         <Work standalone />
-        <Repositories />
         <CaseStudies />
+        <Repositories />
         <Contact />
       </main>
       <SiteFooter />

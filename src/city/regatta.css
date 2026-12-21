@@ -1,0 +1,514 @@
+.regatta {
+  --ink: #102f4a;
+  --lemon: #ffda42;
+  --foam: #fffcf1;
+  --pad: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(18px, env(safe-area-inset-top));
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  z-index: 100;
+  overflow: hidden;
+  background: #80dff3;
+  color: var(--ink);
+  font:
+    850 16px/1 "City DM",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.regatta *,
+.regatta *::before,
+.regatta *::after {
+  box-sizing: border-box;
+}
+.regatta canvas,
+.reg-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.regatta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--foam);
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.1s,
+    filter 0.1s;
+}
+.regatta button:hover {
+  filter: brightness(1.08);
+}
+.regatta button:focus-visible {
+  outline: 4px solid #ff6031;
+  outline-offset: 3px;
+}
+.regatta button:active {
+  transform: translateY(3px);
+  filter: brightness(0.86);
+}
+.reg-top,
+.reg-controls {
+  position: absolute;
+  inset-inline: var(--pad);
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.reg-top {
+  top: var(--top);
+}
+.reg-tools,
+.reg-score,
+.reg-score span,
+.reg-guide span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reg-score,
+.reg-guide span,
+.reg-speed {
+  border-radius: 38px;
+  background: #0b2b46ed;
+  color: white;
+  box-shadow: 0 3px #12365442;
+}
+.reg-score {
+  height: 46px;
+  gap: 18px;
+  padding: 0 17px;
+}
+.reg-score strong {
+  font-size: 22px;
+  font-weight: 950;
+}
+.reg-score svg,
+.reg-guide svg {
+  color: var(--lemon);
+}
+.reg-tools button,
+.reg-controls button {
+  width: 46px;
+  height: 46px;
+  pointer-events: auto;
+  box-shadow:
+    0 3px var(--ink),
+    0 6px 13px #0c324f40;
+}
+.reg-tools svg {
+  width: 21px;
+  height: 21px;
+}
+.reg-title {
+  position: absolute;
+  top: max(10%, calc(var(--top) + 62px));
+  width: 100%;
+  text-align: center;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+.reg-title h1 {
+  margin: 0;
+  font:
+    italic 1000 80px/0.94 "City DM",
+    system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  color: var(--foam);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 7px var(--ink),
+    0 11px #008a85;
+}
+.reg-title em {
+  color: var(--lemon);
+}
+.reg-title span {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 19px;
+  font-size: 16px;
+  font-style: italic;
+  padding: 7px 25px;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--foam);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+.regatta button.reg-action {
+  height: 58px;
+  padding: 0 32px;
+  border-radius: 40px;
+  font-size: 21px;
+  font-weight: 1000;
+  background: var(--lemon);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 3px #fffaa5,
+    0 4px var(--ink),
+    0 10px 18px #10314a4a;
+}
+.reg-start {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--bottom) + 10px);
+  white-space: nowrap;
+}
+.reg-chart {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  left: var(--pad);
+  top: calc(var(--top) + 59px);
+  pointer-events: none;
+}
+.reg-guide {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: var(--top);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+.reg-guide span {
+  height: 46px;
+  padding: 0 16px 0 12px;
+  min-width: 105px;
+}
+.reg-guide strong {
+  color: var(--foam);
+  font:
+    italic 1000 26px/1 "City DM",
+    system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 3px var(--ink);
+  animation: reg-pop 0.17s ease-out;
+}
+@keyframes reg-pop {
+  from {
+    transform: scale(0.72);
+  }
+}
+.reg-controls {
+  bottom: var(--bottom);
+  gap: 12px;
+}
+.reg-controls button {
+  width: 76px;
+  height: 76px;
+  border: 2px solid #ffffffcf;
+  background: #112f4bda;
+  color: white;
+  -webkit-touch-callout: none;
+}
+.reg-controls svg {
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+.reg-controls button:nth-child(3) {
+  margin-left: auto;
+  background: #07717aed;
+}
+.reg-controls button:last-child {
+  color: var(--ink);
+  background: var(--lemon);
+}
+.reg-speed {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--bottom) + 8px);
+  padding: 8px 0 13px;
+  width: 122px;
+  text-align: center;
+  font-size: 14px;
+  pointer-events: none;
+}
+.reg-speed strong {
+  font-size: 26px;
+  font-weight: 1000;
+  font-style: italic;
+}
+.reg-speed i {
+  position: absolute;
+  inset: auto 19% 7px;
+  height: 4px;
+  background: #4ceac7;
+  border-radius: 4px;
+  transform-origin: left;
+}
+.reg-speed.boosted {
+  color: var(--lemon);
+}
+.reg-speed.boosted i {
+  background: currentColor;
+}
+.reg-scrim {
+  display: grid;
+  place-items: center;
+  padding: 12px var(--pad);
+  background: #072f4e69;
+}
+.reg-panel {
+  width: min(100%, 390px);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+  padding: 28px 18px 10px;
+  background: var(--foam);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow:
+    0 6px var(--ink),
+    0 18px 44px #082e495c;
+}
+.reg-panel > span {
+  font-size: 16px;
+  color: #04716a;
+  text-transform: uppercase;
+}
+.reg-panel h2 {
+  margin: 8px 0 19px;
+  font-size: 35px;
+  line-height: 1.1;
+  font-weight: 1000;
+}
+.reg-results {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  color: #486076;
+  font-size: 14px;
+  margin-bottom: 21px;
+}
+.reg-results strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.reg-panel .reg-action {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.regatta button.reg-link {
+  border-radius: 0;
+  padding: 0 12px;
+  font-size: 15px;
+  height: 44px;
+  background: transparent;
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .regatta {
+    --pad: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --top: max(12px, env(safe-area-inset-top));
+    --bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .reg-title h1 {
+    font-size: 54px;
+    -webkit-text-stroke-width: 7px;
+    text-shadow:
+      0 5px var(--ink),
+      0 8px #008a85;
+  }
+  .reg-chart {
+    height: 99px;
+    width: 99px;
+    top: calc(var(--top) + 50px);
+  }
+  .reg-tools,
+  .reg-controls {
+    gap: 7px;
+  }
+  .reg-tools button {
+    width: 41px;
+    height: 41px;
+  }
+  .reg-score,
+  .reg-guide span {
+    font-size: 14px;
+    height: 41px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .reg-score strong {
+    font-size: 18px;
+  }
+  .reg-guide span {
+    min-width: 88px;
+    gap: 5px;
+  }
+  .reg-controls button {
+    width: 61px;
+    height: 61px;
+  }
+  .reg-speed {
+    width: 98px;
+    font-size: 12px;
+    bottom: var(--bottom);
+  }
+  .reg-speed strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 610px) {
+  .reg-title h1 {
+    font-size: 43px;
+  }
+  .reg-title em {
+    display: block;
+    font-size: 60px;
+  }
+  .reg-title span {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+  .reg-guide {
+    top: calc(var(--top) + 54px);
+  }
+  .reg-guide strong {
+    font-size: 21px;
+  }
+  .reg-chart {
+    height: 86px;
+    width: 86px;
+  }
+  .reg-score:has(strong) {
+    display: grid;
+    gap: 5px;
+    height: auto;
+    padding: 8px 13px;
+    border-radius: 8px;
+  }
+  .reg-score:has(strong) span {
+    font-size: 13px;
+  }
+  .reg-chart {
+    top: calc(var(--top) + 65px);
+  }
+  .reg-controls button {
+    width: 56px;
+    height: 56px;
+  }
+  .reg-controls svg {
+    width: 28px;
+    height: 28px;
+  }
+  .reg-speed {
+    width: 78px;
+    font-size: 11px;
+  }
+  .reg-speed strong {
+    font-size: 18px;
+  }
+  .reg-results strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .reg-controls button {
+    width: 49px;
+    height: 49px;
+  }
+  .reg-controls {
+    gap: 4px;
+  }
+  .reg-title em {
+    font-size: 53px;
+  }
+  .reg-speed {
+    width: 70px;
+  }
+  .reg-score strong {
+    font-size: 16px;
+  }
+  .reg-chart {
+    width: 70px;
+    height: 70px;
+  }
+}
+@media (max-height: 500px) {
+  .regatta {
+    --top: max(8px, env(safe-area-inset-top));
+    --bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .reg-title {
+    top: calc(var(--top) + 51px);
+  }
+  .reg-title h1,
+  .reg-title em {
+    font-size: 34px;
+    display: inline;
+    -webkit-text-stroke-width: 5px;
+    text-shadow: 0 4px var(--ink);
+  }
+  .reg-title span {
+    display: none;
+  }
+  .reg-start {
+    bottom: var(--bottom);
+  }
+  .regatta button.reg-action {
+    height: 45px;
+    font-size: 17px;
+    padding: 0 22px;
+  }
+  .reg-panel {
+    padding: 14px 12px 4px;
+  }
+  .reg-panel h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .reg-results {
+    margin-bottom: 12px;
+  }
+  .reg-chart {
+    width: 70px;
+    height: 70px;
+  }
+  .reg-controls button {
+    width: 52px;
+    height: 52px;
+  }
+  .reg-guide strong {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .regatta button {
+    transition: none;
+  }
+  .reg-guide strong {
+    animation: none;
+  }
+}

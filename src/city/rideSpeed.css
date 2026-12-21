@@ -1,0 +1,36 @@
+.city .transport .ride-speed {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 146px;
+  max-width: 100%;
+  padding: 7px 4px;
+  border-radius: 8px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.ride-speed small {
+  font-size: 12px;
+  color: #a4eee0;
+}
+.ride-speed span {
+  font-size: 13px;
+}
+@media (min-width: 761px) and (max-width: 1100px) and (pointer: fine) {
+  .city .transport .ride-speed {
+    left: calc(100% + 17px);
+    right: auto;
+    bottom: 66px;
+  }
+}
+@media (min-width: 1101px) and (pointer: fine) {
+  .city .transport .ride-speed {
+    bottom: 0;
+  }
+}
+@media (max-height: 515px) and (max-width: 530px) {
+  .city .transport .ride-speed {
+    bottom: 118px;
+    right: 0;
+  }
+}

@@ -1,4 +1,6 @@
 # Logs
+output/
+.playwright-cli/
 logs
 *.log
 npm-debug.log*

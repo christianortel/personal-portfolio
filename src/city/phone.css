@@ -1,0 +1,278 @@
+.city .utilities button[aria-label="Harbor phone"] {
+  background: #ffcf49;
+  color: #19283b;
+}
+.directory.panel-phone:not(.handset) {
+  width: min(94%, 419px);
+}
+.panel-phone .pages {
+  padding: 14px 19px 21px;
+}
+.phone-status,
+.photo-controls,
+.contacts-list button,
+.phone-apps,
+.wardrobe,
+.pier-grid,
+.mixer label,
+.harbor-event,
+.insights {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.phone-status {
+  padding: 13px 14px;
+  color: #fff;
+  background: #12655f;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.phone-status b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.phone-status span {
+  margin-left: auto;
+  font-weight: 700;
+}
+.phone-apps,
+.wardrobe,
+.pier-grid,
+.insights,
+.contacts-list {
+  display: grid;
+}
+.phone-apps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 16px 0 9px;
+  gap: 10px 6px;
+}
+.phone-apps button,
+.wardrobe button {
+  font-size: 13px;
+  font-weight: 750;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border-radius: 8px;
+}
+.phone-apps button i,
+.contacts-list i,
+.photo-controls button {
+  display: grid;
+  place-items: center;
+  height: 47px;
+  width: 47px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 3px 0 #18304b20;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .phone-apps button i {
+    transition: transform 140ms ease;
+  }
+  .phone-apps button:hover i {
+    transform: translateY(-2px);
+  }
+}
+.phone-apps svg {
+  width: 23px;
+  height: 23px;
+}
+.contacts-list,
+.pier-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.contacts-list button,
+.pier-grid button {
+  min-height: 44px;
+  border-bottom: 1px solid #e2e0d6;
+  text-align: left;
+  font-weight: 750;
+  padding: 10px 3px;
+  font-size: 14px;
+}
+.contacts-list button svg {
+  margin-left: auto;
+}
+.contacts-list i {
+  height: 34px;
+  width: 34px;
+  flex: none;
+  font-size: 17px;
+  font-style: normal;
+  border-radius: 50%;
+}
+.contacts-list small,
+.panel-phone .station-row small {
+  margin: 0;
+  font-weight: 550;
+}
+.pier-grid {
+  margin: 10px 0;
+}
+.pier-grid button {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  background: #e5eee9;
+  border-radius: 7px;
+  color: #125656;
+  font-size: 13px;
+}
+.wardrobe {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 13px 0;
+}
+.wardrobe button {
+  padding: 10px 2px;
+  background: #eeeae0;
+  border: 2px solid transparent;
+}
+.wardrobe svg {
+  height: 32px;
+  width: 32px;
+}
+.wardrobe button[aria-pressed="true"] {
+  background: #e1f3e8;
+  border-color: #127965;
+}
+.wardrobe button:disabled {
+  opacity: 0.55;
+}
+.harbor-event {
+  background: #fffdf6;
+  padding: 8px 14px;
+  border-radius: 22px;
+  box-shadow: var(--shade);
+  position: absolute;
+  z-index: 3;
+  top: 141px;
+  left: 34px;
+  font-weight: 750;
+  font-size: 13px;
+}
+.harbor-event:before {
+  content: "";
+  background: #13a474;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.city.photographing .city-layer > :not(.stage),
+.city.photographing .city-pin {
+  display: none;
+}
+.photo-controls {
+  position: absolute;
+  z-index: 5;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px;
+}
+.photo-controls button {
+  box-shadow: none;
+  color: #142944;
+  border-radius: 50%;
+}
+.photo-controls button:hover {
+  background: #edece4;
+}
+.photo-controls button.shutter {
+  background: #ffc73f;
+}
+.street-map .next-gate {
+  position: absolute;
+  height: 14px;
+  width: 14px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ffcb24;
+  outline: 2px solid #654708;
+  z-index: 1;
+}
+.insights {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  border-top: 1px solid #d9d7cc;
+  padding-top: 18px;
+  margin-top: 24px;
+}
+.insights input[type="range"],
+.mixer input {
+  width: 100%;
+  accent-color: #137f74;
+}
+.insights .project-search {
+  margin: 12px 0;
+}
+.density {
+  display: grid;
+  background: #153947;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 8px;
+  gap: 2px;
+  border-radius: 8px;
+}
+.density i {
+  aspect-ratio: 1.14;
+  border-radius: 2px;
+}
+.mixer label {
+  padding-top: 10px;
+  font-weight: 750;
+}
+.mixer input {
+  max-width: 72%;
+  margin-left: auto;
+}
+.demo-art.aquarium {
+  background: #165499;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .insights {
+    grid-template-columns: 1fr;
+  }
+  .insights .switches {
+    flex-wrap: wrap;
+  }
+  .insights .switches button {
+    min-width: 60px;
+  }
+  .insights .density {
+    max-width: 285px;
+    margin: auto;
+  }
+  .contacts-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 515px) and (min-width: 761px) and (pointer: fine) {
+  .harbor-event {
+    display: none;
+  }
+}
+@media (max-width: 376px) {
+  .phone-apps button,
+  .wardrobe button,
+  .pier-grid button {
+    font-size: 11px;
+  }
+  .wardrobe {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .phone-status {
+    padding: 9px;
+  }
+  .phone-status span {
+    font-size: 11px;
+  }
+}
+.demo-load .surface {
+  color: #19283b;
+}

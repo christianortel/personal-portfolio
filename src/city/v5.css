@@ -1,0 +1,93 @@
+.city .tour-note {
+  position: absolute;
+  inset: auto auto calc(100% + 12px) 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 36px));
+  background: #122c3bf0;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.42;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  pointer-events: none;
+  text-wrap: pretty;
+}
+.city .cut-controls .stop-details {
+  height: auto;
+  min-height: 54px;
+}
+.city .photo-controls {
+  max-width: calc(100vw - 12px);
+  gap: 2px;
+}
+.city .photo-controls button {
+  width: 44px;
+  min-width: 40px;
+  height: 44px;
+}
+.city .composition {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      transparent 33.2%,
+      #fff7 33.2% 33.4%,
+      transparent 33.4% 66.5%,
+      #fff7 66.5% 66.7%,
+      transparent 66.7%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 33.2%,
+      #fff7 33.2% 33.4%,
+      transparent 33.4% 66.5%,
+      #fff7 66.5% 66.7%,
+      transparent 66.7%
+    );
+}
+.city .photo-controls [aria-pressed="true"] {
+  background: #d3eee7;
+}
+.panel-world .switches {
+  flex-wrap: wrap;
+}
+.directory .pages .station-row,
+.directory .pages .dispatch {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.directory .pages .resale {
+  min-height: 42px;
+}
+.directory .pages .switches {
+  flex-wrap: wrap;
+}
+.directory .pages .switches button {
+  min-height: 39px;
+}
+.city .photo-lens {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #122c3be6;
+  color: #fff;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+@media (max-height: 440px) {
+  .city .tour-note {
+    font-size: 13px;
+    line-height: 1.25;
+    padding: 7px 12px;
+  }
+  .city .cut-controls {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}

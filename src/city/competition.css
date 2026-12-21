@@ -1,0 +1,336 @@
+.meet-game {
+  --ink: #142e49;
+  --gold: #ffda3f;
+  --paper: #fffcf0;
+  --edge: max(17px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --roof: max(16px, env(safe-area-inset-top));
+  --floor: max(17px, env(safe-area-inset-bottom));
+  --console: 137px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    850 16px/1 "City DM",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+}
+.meet-game * {
+  box-sizing: border-box;
+}
+.meet-game canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - var(--console) - var(--floor));
+  outline: none;
+}
+.meet-top,
+.meet-info,
+.meet-actions,
+.meet-top div,
+.meet-time,
+.meet-game button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.meet-game button {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  min-width: 44px;
+  height: 44px;
+  box-shadow: 0 3px #081b32;
+  border-radius: 40px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.meet-game button:hover {
+  filter: brightness(1.07);
+}
+.meet-game button:active {
+  transform: translateY(3px);
+}
+.meet-game button:focus-visible {
+  outline: 3px solid #ff642e;
+  outline-offset: 4px;
+}
+.meet-game svg {
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.meet-top {
+  position: absolute;
+  top: var(--roof);
+  inset-inline: var(--edge);
+  justify-content: space-between;
+}
+.meet-score,
+.meet-time,
+.meet-discipline {
+  background: var(--ink);
+  border-radius: 29px;
+  padding: 0 15px;
+  height: 45px;
+  box-shadow: 0 3px #10234535;
+}
+.meet-score svg,
+.meet-score strong {
+  color: var(--gold);
+}
+.meet-score strong {
+  font-weight: 1000;
+  font-size: 21px;
+}
+.meet-time,
+.meet-discipline,
+.meet-base {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.meet-time {
+  font-size: 20px;
+  min-width: 72px;
+}
+.meet-discipline {
+  top: calc(var(--roof) + 53px);
+  height: auto;
+  padding: 8px 14px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.meet-game h1 {
+  position: absolute;
+  inset-inline: 0;
+  top: max(12%, calc(var(--roof) + 57px));
+  text-align: center;
+  font:
+    1000 italic 62px/1 "City DM",
+    system-ui,
+    sans-serif;
+  transform: rotate(-4deg);
+  margin: 0;
+  text-transform: uppercase;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 8px var(--ink);
+  text-shadow:
+    0 6px var(--ink),
+    0 9px #06857f;
+}
+.meet-base {
+  bottom: var(--floor);
+  width: min(440px, calc(100% - var(--edge) * 2));
+  height: var(--console);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+}
+.meet-info {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.meet-info strong {
+  color: var(--gold);
+  font-size: 21px;
+}
+.meet-track {
+  height: 12px;
+  position: relative;
+  background: #476380;
+  margin: 0 5px;
+  border-radius: 8px;
+}
+.meet-track i,
+.meet-track b {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #2addbd;
+  border-radius: 6px;
+}
+.meet-track b {
+  height: 22px;
+  width: 8px;
+  background: white;
+  translate: -50% -5px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.meet-game button.meet-primary {
+  border: 2px solid #091c31;
+  background: var(--gold);
+  box-shadow:
+    inset 0 3px #ffffff82,
+    0 4px #071929;
+  height: 60px;
+  min-width: 0;
+  max-width: 240px;
+  width: 100%;
+  font-size: 20px;
+  font-weight: 1000;
+  align-self: center;
+}
+.meet-game button[data-active="false"] {
+  background: var(--paper);
+}
+.meet-scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 12px var(--edge);
+  background: #142e4977;
+}
+.meet-results {
+  width: min(355px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  padding: 21px 19px 8px;
+  text-align: center;
+  box-shadow: 0 6px var(--ink);
+}
+.meet-results > span {
+  color: #04796a;
+  text-transform: uppercase;
+}
+.meet-results h2 {
+  font-size: 32px;
+  margin: 7px 0 15px;
+  line-height: 1;
+  font-weight: 1000;
+}
+.meet-results ol {
+  padding: 0;
+  margin: 0 0 15px;
+}
+.meet-results li {
+  display: flex;
+  padding: 10px 13px;
+  gap: 15px;
+  border-radius: 6px;
+}
+.meet-results li strong {
+  margin-left: auto;
+}
+.meet-results li[data-player="true"] {
+  background: #b1f0dc;
+}
+.meet-results button {
+  margin: 5px auto;
+}
+.meet-game button.meet-link {
+  box-shadow: none;
+  padding: 0 15px;
+}
+@media (max-width: 590px), (max-height: 560px) {
+  .meet-game {
+    --edge: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --roof: max(9px, env(safe-area-inset-top));
+    --floor: max(11px, env(safe-area-inset-bottom));
+  }
+  .meet-game h1 {
+    font-size: 29px;
+    -webkit-text-stroke-width: 5px;
+    text-shadow: 0 4px var(--ink);
+  }
+  .meet-top div {
+    gap: 5px;
+  }
+  .meet-top button {
+    min-width: 39px;
+    height: 39px;
+  }
+  .meet-score,
+  .meet-time {
+    font-size: 14px;
+    padding: 0 10px;
+    height: 39px;
+    min-width: 52px;
+  }
+  .meet-score strong {
+    font-size: 16px;
+  }
+  .meet-score svg {
+    width: 16px;
+  }
+  .meet-discipline {
+    font-size: 12px;
+    top: calc(var(--roof) + 46px);
+  }
+}
+@media (max-width: 410px) {
+  .meet-game h1 {
+    font-size: 25px;
+  }
+  .meet-info span {
+    font-size: 12px;
+  }
+  .meet-score svg {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .meet-game h1 {
+    font-size: 22px;
+  }
+}
+@media (max-height: 560px) {
+  .meet-game {
+    --console: 87px;
+  }
+  .meet-base {
+    gap: 7px;
+  }
+  .meet-info strong,
+  .meet-info span {
+    font-size: 15px;
+  }
+  .meet-track {
+    height: 8px;
+  }
+  .meet-track b {
+    height: 16px;
+    translate: -50% -4px;
+  }
+  .meet-game button.meet-primary {
+    height: 43px;
+    font-size: 16px;
+  }
+  .meet-results {
+    padding-top: 10px;
+  }
+  .meet-results h2,
+  .meet-results ol {
+    margin-bottom: 6px;
+  }
+  .meet-results li {
+    padding-block: 6px;
+  }
+  .meet-game h1 {
+    top: calc(var(--roof) + 44px);
+    font-size: 29px;
+  }
+}

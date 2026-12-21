@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, ArrowRight, ArrowLeft, X, Github, Search } from "lucide-react";
 import { FEATURED_PROJECTS, type Project } from "@/lib/featured";
-import { MORE_PROJECTS, REPO_CATEGORIES } from "@/lib/projects";
+import { PUBLIC_REPOS, REPO_CATEGORIES } from "@/lib/projects";
 import { GITHUB_URL } from "@/lib/site";
 
 import { tiltMove, tiltReset } from "@/lib/tilt";
@@ -227,7 +227,7 @@ export function Repositories() {
     setQuery(search.current?.value ?? "");
     setCat(category.current?.value ?? "");
   }, []);
-  const results = MORE_PROJECTS.filter(
+  const results = PUBLIC_REPOS.filter(
     (r) =>
       (!cat || cat === r.category) &&
       [r.name, r.blurb, r.lang, r.category]

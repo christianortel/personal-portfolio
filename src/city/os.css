@@ -1,0 +1,590 @@
+.city .quick-work {
+  height: 44px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.city .street-speech {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  max-width: min(190px, 42vw);
+  background: #fffdf2;
+  color: #142338;
+  box-shadow: 0 2px 7px #0002;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 750;
+  pointer-events: none;
+}
+.city-overlay.os-overlay {
+  background: #07132030;
+  backdrop-filter: none;
+}
+.directory.handset {
+  --os-edge: 16px;
+  --os-left: max(var(--os-edge), env(safe-area-inset-left));
+  --os-right: max(var(--os-edge), env(safe-area-inset-right));
+  --os-top: max(var(--os-edge), env(safe-area-inset-top));
+  --os-bottom: max(var(--os-edge), env(safe-area-inset-bottom));
+  --os-width: 392px;
+  inset: auto var(--os-right) var(--os-bottom) auto;
+  box-sizing: border-box;
+  transform: none;
+  animation: phone-rise 0.26s cubic-bezier(0.16, 0.9, 0.37, 1);
+  width: min(var(--os-width), 100% - var(--os-left) - var(--os-right));
+  height: min(752px, 100dvh - var(--os-top) - var(--os-bottom));
+  max-height: none;
+  border: 7px solid #151d28;
+  box-shadow:
+    0 0 0 2px #83919a,
+    0 25px 65px #0b192888;
+  border-radius: 38px;
+  background: #fffdf6;
+}
+@keyframes phone-rise {
+  from {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.os-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding: 9px 22px 0;
+  font-size: 12px;
+  font-weight: 850;
+  color: inherit;
+  line-height: 1;
+}
+.os-top span {
+  height: 20px;
+  width: 88px;
+  background: #11151a;
+  border-radius: 14px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.os-top svg:first-of-type {
+  margin-left: auto;
+}
+.directory.handset header {
+  padding: 5px 12px;
+  gap: 7px;
+  background: none;
+  flex: none;
+}
+.directory.handset header h2 {
+  font-size: 18px;
+  line-height: 1.15;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.directory header h2:focus {
+  outline: none;
+}
+.directory.handset header button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.directory.panel-phone header .os-settings {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 750;
+}
+.directory.handset .pages {
+  padding: 14px 16px 18px;
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 0;
+}
+.directory.handset .os-home {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  flex: none;
+  margin: 0 15px 3px;
+  border-radius: 24px;
+  background: none;
+}
+.directory.handset.panel-phone .os-home:after {
+  content: "";
+  height: 4px;
+  width: 90px;
+  border-radius: 6px;
+  background: currentColor;
+}
+.directory.handset.panel-phone .os-home svg {
+  display: none;
+}
+.directory.handset:not(.panel-phone) .os-home {
+  background: #ebece6;
+}
+.directory.handset:not(.panel-phone) .os-home:hover {
+  background: #d5eae3;
+}
+.directory.panel-talk .pages > .station-row {
+  padding-inline: 20px;
+}
+.directory.handset .station-row {
+  overflow-wrap: anywhere;
+}
+.directory.handset .station-row > span {
+  min-width: 0;
+}
+.directory.handset.panel-phone {
+  --os-tint: linear-gradient(160deg, #08334ebf, #0c526677 38%, #081d30e8 82%);
+  --os-accent: #ffda66;
+  --os-glass: #0b243bd9;
+  background:
+    var(--os-tint),
+    url("/city-brands/harbor-wallpaper.jpg") center/cover,
+    #16354c;
+  color: white;
+}
+.directory.handset.panel-phone:has(.os-launcher[data-theme="Sunset"]) {
+  --os-tint: linear-gradient(155deg, #5b1939e6, #c7492977 44%, #370f2ced 84%);
+  --os-accent: #ffc29c;
+  --os-glass: #401630e0;
+}
+.directory.handset.panel-phone:has(.os-launcher[data-theme="Midnight"]) {
+  --os-tint: linear-gradient(165deg, #09101bf7, #082022c9 48%, #060a0ffd);
+  --os-accent: #72f0c7;
+  --os-glass: #051013f2;
+}
+.directory.handset.panel-phone header {
+  border: 0;
+  padding: 2px 16px 0 21px;
+}
+.directory.handset.panel-phone header button {
+  background: var(--os-glass);
+}
+.directory.handset.panel-phone header button:hover,
+.directory.handset.panel-phone .os-home:hover {
+  background: #ffffff30;
+}
+.directory.handset.panel-phone .pages {
+  padding-block: 8px 0;
+}
+.os-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+}
+.os-launcher > * {
+  flex: none;
+  min-width: 0;
+}
+.os-launcher button {
+  min-height: 44px;
+  font-weight: 800;
+}
+.directory .os-launcher button:focus-visible {
+  outline: 3px solid #ffbc36;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px #19283b;
+}
+.os-tools,
+.os-search,
+.os-forecast,
+.os-festival,
+.os-tabs,
+.os-sheet h3,
+.os-sheet button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.os-tools > button,
+.os-search,
+.os-tabs,
+.os-dock {
+  background: var(--os-glass);
+  border: 1px solid #ffffff42;
+  border-radius: 24px;
+}
+.os-tools button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.os-tools b {
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  border: 2px solid #fff;
+  background: #b51b40;
+  border-radius: 50%;
+  width: 20px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.os-search {
+  padding-left: 14px;
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+}
+.os-search svg {
+  flex: none;
+}
+.os-search input {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  height: 44px;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+.os-search input::placeholder {
+  color: #ffffffe0;
+}
+.os-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.os-search:focus-within {
+  outline: 3px solid var(--os-accent);
+}
+.os-forecast {
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--os-glass);
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 750;
+  text-shadow: 0 1px 3px #000;
+}
+.os-forecast span {
+  flex: 1;
+  text-align: center;
+}
+.os-forecast b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.os-forecast svg {
+  color: var(--os-accent);
+  flex-shrink: 0;
+}
+.os-launcher .os-festival {
+  border-radius: 14px;
+  background: var(--os-accent);
+  color: #132337;
+  font-size: 17px;
+  padding: 0 14px;
+  gap: 12px;
+  min-height: 56px;
+  text-align: left;
+  line-height: 1.2;
+  box-shadow:
+    inset 0 -3px 0 #0001,
+    0 3px 10px #0002;
+}
+.os-festival small {
+  font-size: 12px;
+  margin: 2px 0 0;
+  color: #273749;
+}
+.os-festival::after {
+  content: "";
+  margin-left: auto;
+  height: 34px;
+  border-right: 2px dashed #14263760;
+}
+.os-festival svg:last-child {
+  order: 1;
+}
+.os-screens {
+  margin-block: auto;
+}
+.os-tabs {
+  padding: 2px;
+  gap: 2px;
+}
+.os-tabs button {
+  flex: 1;
+  font-size: 14px;
+  border-radius: 24px;
+}
+.directory .os-launcher :is(.os-tabs, .os-tools) button:hover,
+.directory .os-launcher button:is([aria-selected="true"], [aria-expanded="true"]) {
+  background: #fffdf6;
+  color: #152537;
+}
+.os-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.os-strip::-webkit-scrollbar {
+  display: none;
+}
+.os-strip .phone-apps {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding-block: 12px 2px;
+}
+.os-launcher .phone-apps {
+  margin: 0;
+  min-width: 0;
+  gap: 10px 2px;
+}
+.os-launcher .phone-apps button {
+  font-size: 13px;
+  line-height: 1.25;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
+  min-width: 0;
+  color: white;
+  padding: 6px 0;
+  gap: 6px;
+}
+.os-launcher .phone-apps button i {
+  box-shadow:
+    inset 0 1px 1px #ffffff85,
+    0 3px 5px #0c162944;
+  background-image: linear-gradient(155deg, #ffffff20, transparent 55%, #0002);
+}
+.directory .os-launcher .phone-apps button:hover {
+  background: #ffffff26;
+}
+.os-launcher .os-dock {
+  margin-top: auto;
+  padding: 5px;
+}
+.os-launcher .os-sheet {
+  background: #fffdf6;
+  color: #19283b;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.os-sheet h3 {
+  font-size: 16px;
+  margin: 0;
+  min-height: 44px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.os-sheet h3 button {
+  font-size: 13px;
+  padding: 0 5px;
+  color: #006558;
+  border-radius: 8px;
+}
+.os-sheet > button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 3px;
+  border-top: 1px solid #15253722;
+  font-size: 14px;
+}
+.os-sheet button > svg:last-child {
+  margin-left: auto;
+}
+.os-sheet small {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+.os-sheet button b {
+  color: #ab1339;
+  font-size: 12px;
+}
+.os-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffda66 40%, #116c86 40%, #08334e);
+}
+.os-swatch[data-theme="Sunset"] {
+  background: linear-gradient(145deg, #ffc29c 40%, #c74929 40%, #5b1939);
+}
+.os-swatch[data-theme="Midnight"] {
+  background: linear-gradient(145deg, #72f0c7 40%, #123431 40%, #09101b);
+}
+.handset .ops-layout {
+  display: block;
+}
+.handset .switches {
+  flex-wrap: wrap;
+}
+.handset .switches button {
+  min-width: min(82px, 100%);
+  min-height: 40px;
+  white-space: normal;
+}
+.handset .wardrobe {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.handset .contacts-list,
+.directory.handset .place-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.handset .paint {
+  flex-wrap: wrap;
+}
+.handset .ops-layout section {
+  max-width: 100%;
+  min-width: 0;
+}
+.handset .insights {
+  grid-template-columns: 1fr;
+}
+.os-line,
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px 0;
+  border-bottom: 1px solid #12304315;
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: 108px 1fr 28px;
+  text-transform: capitalize;
+}
+.skill-row progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #0b7b72;
+}
+.resale {
+  font-size: 13px;
+  font-weight: 700;
+  color: #165085;
+  padding: 10px 2px;
+}
+.directory button:disabled {
+  opacity: 0.56;
+}
+.club-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 80px;
+  gap: 4px;
+  margin: 12px 0;
+}
+.club-chart i {
+  flex: 1;
+  background: #117f78;
+  border-radius: 3px 3px 0 0;
+}
+@media (max-width: 660px) {
+  .directory.handset {
+    --os-edge: 8px;
+    left: var(--os-left);
+    margin-inline: auto;
+  }
+}
+@media (max-height: 720px), (max-width: 375px) {
+  .os-launcher {
+    gap: 7px;
+  }
+  .os-launcher .phone-apps {
+    gap: 3px 0;
+  }
+  .os-launcher .phone-apps button i {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+  .os-launcher .phone-apps button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .os-launcher .os-festival {
+    min-height: 46px;
+  }
+  .directory.handset .pages {
+    padding: 9px;
+  }
+  .os-forecast {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .directory.handset {
+    --os-width: 688px;
+    --os-edge: 8px;
+    left: var(--os-left);
+    margin-inline: auto;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+  .handset .os-top {
+    display: none;
+  }
+  .directory.handset header {
+    padding: 2px 12px;
+  }
+  .directory.handset .pages {
+    padding: 8px 16px 12px;
+  }
+  .directory.handset .place-list,
+  .handset .contacts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .os-launcher {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto 1fr auto;
+    gap: 5px 14px;
+    align-items: center;
+  }
+  .os-tools,
+  .os-forecast,
+  .os-festival,
+  .os-launcher .os-dock {
+    grid-column: 1;
+  }
+  .os-launcher .os-dock {
+    grid-row: 4;
+  }
+  .os-screens,
+  .os-sheet {
+    grid-column: 2;
+    grid-row: 1 / 5;
+  }
+  .os-sheet {
+    align-self: start;
+    max-height: max(200px, 100dvh - var(--os-top) - var(--os-bottom) - 116px);
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .directory.handset {
+    animation: none;
+  }
+}

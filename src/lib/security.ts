@@ -29,7 +29,7 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   "x-robots-tag": "index, follow, noai, noimageai",
 };
 
-export function contentSecurityPolicy(nonce?: string) {
+export function contentSecurityPolicy(nonce?: string, localPreview = false) {
   return [
     "default-src 'self'",
     "base-uri 'self'",
@@ -43,8 +43,8 @@ export function contentSecurityPolicy(nonce?: string) {
     "connect-src 'self'",
     "frame-src 'self'",
     "manifest-src 'self'",
-    "media-src 'none'",
+    "media-src 'self'",
     "worker-src 'self' blob:",
-    "upgrade-insecure-requests",
+    ...(localPreview ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }

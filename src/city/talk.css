@@ -1,0 +1,314 @@
+.directory .pages:has(> .city-talk) {
+  padding: 0;
+  min-height: 0;
+}
+
+.city-talk {
+  --talk-green: #116657;
+  --talk-rule: #d6ded7;
+  --talk-pad: 20px;
+  display: grid;
+  grid-template-rows: auto minmax(76px, 1fr) auto auto auto;
+  height: min(460px, calc(88dvh - 74px));
+  min-height: min-content;
+  color: var(--navy);
+  padding: 0 var(--talk-pad);
+}
+
+.city-talk .talk-now,
+.city-talk .talk-foot,
+.city-talk button,
+.talk-compose,
+.talk-links {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.city-talk .talk-now,
+.city-talk .talk-foot {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #536371;
+  font-weight: 650;
+}
+
+.city-talk .talk-now {
+  padding: 5px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--talk-rule);
+}
+.city-talk .talk-now button {
+  background: transparent;
+  min-height: 40px;
+  min-width: 0;
+  text-align: left;
+  font-size: 12px;
+  color: inherit;
+}
+.city-talk .talk-now button:hover {
+  color: var(--talk-green);
+  background: #e6f1ed;
+}
+.city-talk .talk-now button:last-child {
+  max-width: 34%;
+  flex-shrink: 0;
+  color: var(--talk-green);
+  gap: 4px;
+}
+.talk-now small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.talk-now svg {
+  flex-shrink: 0;
+  color: var(--talk-green);
+}
+.talk-now time {
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  white-space: nowrap;
+}
+.talk-now span {
+  overflow-wrap: anywhere;
+  border-left: 1px solid #bdc7bc;
+  margin-left: 3px;
+  padding-left: 10px;
+}
+
+.talk-log {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scroll-padding: 8px;
+  margin: 0 calc(-1 * var(--talk-pad));
+  padding: 16px var(--talk-pad);
+  scrollbar-width: thin;
+  scrollbar-color: #9eb8b2 transparent;
+}
+.talk-log:focus-visible {
+  outline: 2px solid #cc7121;
+  outline-offset: -3px;
+}
+.talk-in {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding-right: 8%;
+}
+.talk-seal {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  color: #683d18;
+  background: #ffda84;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px #b6762340;
+}
+.talk-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 7px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: #526273;
+}
+.talk-by b {
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--navy);
+}
+.talk-question,
+.talk-answer {
+  white-space: pre-line;
+  width: fit-content;
+  padding: 10px 14px;
+  line-height: 1.45;
+}
+.talk-question {
+  max-width: 84%;
+  margin: 15px 0 15px auto;
+  border-radius: 16px 16px 3px 16px;
+  background: #25528b;
+  color: white;
+}
+.talk-answer {
+  border-radius: 3px 16px 16px;
+  background: #e6f1ed;
+}
+.talk-links {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.city-talk button {
+  justify-content: center;
+  line-height: 1.25;
+  font-weight: 750;
+  border: none;
+  font-size: 13px;
+  padding: 0;
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+.city-talk .talk-links button {
+  padding: 7px 12px;
+  min-height: 44px;
+  max-width: 100%;
+  color: white;
+  background: var(--talk-green);
+}
+.city-talk .talk-reward {
+  display: block;
+  margin-top: 8px;
+  color: var(--talk-green);
+  font-size: 13px;
+  font-weight: 750;
+}
+.city-talk .talk-reward button {
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #ffda84;
+  color: #52320f;
+}
+.city-talk .talk-reward button:hover {
+  background: #f6c353;
+}
+.city-talk button:focus-visible {
+  outline: 2px solid #25528b;
+  outline-offset: 2px;
+}
+.city-talk .talk-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  border-top: 1px solid var(--talk-rule);
+  padding: 11px 0 10px;
+}
+.city-talk .talk-options button {
+  background: #fff;
+  color: #214a61;
+  border: 1px solid #bacacb;
+  min-height: 44px;
+  padding: 4px 6px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.city-talk .talk-options button:hover,
+.city-talk .talk-foot button:hover {
+  border-color: #edbd65;
+  background: #ffe39a;
+  color: var(--navy);
+}
+.talk-compose {
+  padding: 4px 4px 4px 13px;
+  background: white;
+  border: 1px solid #a2b5bb;
+  border-radius: 12px;
+}
+.talk-compose:focus-within {
+  border-color: var(--talk-green);
+  box-shadow: 0 0 0 2px #11665733;
+}
+.talk-compose input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  font: inherit;
+  font-size: 16px;
+  border: none;
+  padding: 0;
+  color: var(--navy);
+}
+.talk-compose input::placeholder {
+  color: #667585;
+}
+.city-talk .talk-compose button {
+  width: 40px;
+  height: 40px;
+  background: var(--talk-green);
+  color: white;
+}
+.city-talk .talk-links button:hover,
+.city-talk .talk-compose button:enabled:hover {
+  background: #084b43;
+}
+.city-talk .talk-compose button:disabled {
+  background: #e5ecea;
+  color: #5f7470;
+  cursor: default;
+}
+.city-talk .talk-foot {
+  min-height: 42px;
+  padding: 2px 0 4px;
+}
+.talk-foot span {
+  margin-right: auto;
+}
+.city-talk .talk-foot button {
+  flex-shrink: 0;
+  background: transparent;
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #47596b;
+}
+
+@media (max-width: 480px) {
+  .city-talk {
+    --talk-pad: 14px;
+  }
+  .talk-in {
+    padding-right: 0;
+    gap: 7px;
+  }
+  .city-talk .talk-options button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .city-talk .talk-now button:first-child {
+    gap: 4px;
+  }
+  .talk-now span {
+    padding-left: 6px;
+  }
+  .city-talk .talk-now button:last-child {
+    max-width: 30%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 520px) {
+  .city-talk {
+    grid-template-rows: minmax(76px, 1fr) auto auto auto;
+  }
+  .city-talk .talk-now {
+    display: none;
+  }
+  .city-talk .talk-options {
+    padding: 5px 0;
+  }
+  .city-talk .talk-options button {
+    min-height: 36px;
+  }
+  .city-talk .talk-foot {
+    min-height: 32px;
+    padding: 0;
+  }
+  .city-talk .talk-foot button {
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talk-pair:last-child .talk-in {
+    animation: talk-arrive 160ms ease-out;
+  }
+  @keyframes talk-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

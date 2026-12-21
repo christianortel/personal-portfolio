@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -350 700 700" width="700" height="700">
+  <defs>
+    <path id="heart" d="M0 134C-41 96-165 14-165-66C-165-151-64-180 0-111C64-180 165-151 165-66C165 14 41 96 0 134Z"/>
+    <path id="shine" d="M0-30Q3-4 22 0Q3 4 0 30Q-3 4-22 0Q-3-4 0-30Z"/>
+    <g id="stars">
+      <use href="#shine" transform="translate(-208 8)"/>
+      <use href="#shine" transform="translate(-180 88) scale(.46)"/>
+      <use href="#shine" transform="translate(-97 154) scale(.62)"/>
+      <use href="#shine" transform="translate(-32 -203) scale(.42)"/>
+      <use href="#shine" transform="translate(-179 -139) scale(.46)"/>
+    </g>
+    <linearGradient id="carnation" x2="0" y2="1">
+      <stop stop-color="#ff91a2"/>
+      <stop offset="1" stop-color="#f44661"/>
+    </linearGradient>
+  </defs>
+  <circle r="294" fill="none" stroke="#fff2c0" stroke-width="7"/>
+  <circle r="275" fill="none" stroke="#fff2c0" stroke-width="3" stroke-dasharray="14 9"/>
+  <use href="#stars" fill="#fff8e2"/>
+  <use href="#stars" fill="#fff8e2" transform="scale(-1 1)"/>
+  <use href="#heart" stroke="#fff5cf" stroke-width="12" fill="url(#carnation)"/>
+  <use href="#heart" stroke="#fff6e1" stroke-width="4" fill="none" transform="scale(.88)" stroke-dasharray="14 9"/>
+  <use href="#heart" fill="#ffe8df" transform="scale(.66)"/>
+  <use href="#shine" fill="#fffbe7" transform="translate(0 205) scale(.7)"/>
+</svg>

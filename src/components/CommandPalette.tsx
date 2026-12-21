@@ -26,7 +26,8 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, RESUME_FILENAME } from "@/
 export const OPEN_CMDK_EVENT = "open-cmdk";
 
 const ROUTES = [
-  { to: "/", label: "Home", icon: Home },
+  { to: "/portfolio", label: "Portfolio home", icon: Home },
+  { to: "/", label: "Ortel City", icon: Home },
   { to: "/projects", label: "Work / Projects", icon: FolderGit2 },
   { to: "/about", label: "About", icon: User },
   { to: "/resume", label: "Resume", icon: FileText },

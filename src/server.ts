@@ -23,7 +23,10 @@ async function withSecurityHeaders(response: Response, request: Request): Promis
 
   const isHtml = headers.get("content-type")?.includes("text/html") ?? false;
   const nonce = isHtml ? createNonce() : undefined;
-  headers.set("content-security-policy", contentSecurityPolicy(nonce));
+  const url = new URL(request.url);
+  const localPreview =
+    url.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+  headers.set("content-security-policy", contentSecurityPolicy(nonce, localPreview));
 
   // HSTS is meaningful only on HTTPS and avoids surprising local development hosts.
   if (new URL(request.url).protocol === "https") {

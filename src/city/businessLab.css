@@ -1,0 +1,211 @@
+.pages details.business-lab {
+  --biz-ink: #08645d;
+  --biz-tint: #dff6ee;
+  container-type: inline-size;
+  padding: 0;
+  margin: 0 0 14px;
+  border: 1px solid #d2dcdf;
+  border-radius: 8px;
+  background: white;
+  color: #19283b;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.business-lab[data-brand="ventures"] {
+  --biz-ink: #96341d;
+  --biz-tint: #ffeadd;
+}
+.business-lab[data-brand="projects"] {
+  --biz-ink: #135577;
+  --biz-tint: #def2fc;
+}
+.pages .business-lab summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--biz-ink);
+  background: var(--biz-tint);
+  list-style: none;
+  font-size: 15px;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.pages .business-lab[open] summary {
+  border-radius: 7px 7px 0 0;
+}
+.pages .business-lab summary::after,
+.business-lab summary::-webkit-details-marker {
+  display: none;
+}
+.business-lab summary svg {
+  flex: none;
+}
+.business-lab summary svg:last-child {
+  margin-left: auto;
+}
+.business-lab[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.biz-meta {
+  display: block;
+  color: #465c70;
+  font-size: 12px;
+  font-weight: 650;
+}
+.biz-body,
+.biz-kit,
+.biz-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.biz-body {
+  gap: 10px;
+  padding: 12px;
+}
+.biz-line,
+.biz-cite {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.biz-line {
+  justify-content: space-between;
+}
+.biz-cite {
+  font-weight: 800;
+}
+.biz-result {
+  padding: 10px;
+  font-size: 13px;
+  border-inline-start: 3px solid var(--biz-ink);
+  background: var(--biz-tint);
+}
+.biz-result b {
+  font-size: 14px;
+  color: var(--biz-ink);
+}
+.directory .business-lab button {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 5px;
+  border: 1px solid #d6dfe3;
+  background: #f4f7f8;
+  touch-action: manipulation;
+}
+.directory .business-lab button[data-linked="true"],
+.directory .business-lab .biz-kit button[aria-pressed="true"] {
+  border-color: var(--biz-ink);
+  background: var(--biz-tint);
+  color: var(--biz-ink);
+}
+.directory .business-lab button[aria-pressed="true"],
+.directory .business-lab .biz-launch {
+  color: white;
+  background: var(--biz-ink);
+  border-color: var(--biz-ink);
+}
+.directory .business-lab :is(summary, button):focus-visible {
+  outline: 3px solid #b64008;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.biz-options {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 5px;
+}
+.biz-graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24% minmax(0, 1.15fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+.directory .biz-graph button {
+  margin-block: 3px;
+}
+.biz-edges {
+  grid-area: 1 / 2 / -1 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: var(--biz-ink);
+}
+.biz-tickets {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: right;
+}
+.biz-tickets :is(td, th) {
+  padding: 6px 3px;
+  text-align: inherit;
+  border-bottom: 1px solid #dde4e7;
+}
+.biz-tickets th:first-child {
+  text-align: left;
+}
+.biz-tickets td:first-of-type {
+  width: 38%;
+}
+.biz-tickets [data-backlog="true"] {
+  color: var(--biz-ink);
+  background: var(--biz-tint);
+  font-weight: 800;
+}
+.biz-bar {
+  float: left;
+  height: 8px;
+  width: calc(100% - 23px);
+  margin-top: 5px;
+  background: #e9eaea;
+  border-radius: 2px;
+}
+.biz-bar span {
+  display: block;
+  height: 100%;
+  background: var(--biz-ink);
+  border-radius: inherit;
+}
+.directory .biz-kit button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  padding-right: 10px;
+}
+.biz-kit img {
+  width: 60px;
+  height: 46px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.biz-kit svg {
+  margin-left: auto;
+}
+@container (max-width: 330px) {
+  .biz-body {
+    padding: 9px;
+  }
+  .biz-graph {
+    grid-template-columns: minmax(0, 1fr) 19% minmax(0, 1.15fr);
+  }
+  .directory .biz-graph button {
+    font-size: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+}
+@media (hover: hover) {
+  .directory .business-lab :is(button, summary):hover {
+    box-shadow: inset 0 0 0 2px #e58a26;
+  }
+}

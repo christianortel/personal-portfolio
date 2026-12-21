@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2952" height="1416" viewBox="0 0 1476 708" xml:space="preserve">
+  <defs>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop stop-color="#ff98a5"/>
+      <stop offset="1" stop-color="#ff425f"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2=".3">
+      <stop stop-color="#72800e"/>
+      <stop offset=".55" stop-color="#bdc835"/>
+      <stop offset="1" stop-color="#829318"/>
+    </linearGradient>
+    <radialGradient id="pollen" cx=".4" cy=".32" r=".7">
+      <stop stop-color="#ffe275"/>
+      <stop offset=".6" stop-color="#ffbd17"/>
+      <stop offset="1" stop-color="#f0870a"/>
+    </radialGradient>
+    <path id="spark" d="M0-22Q2-2 14 0Q2 2 0 22Q-2 2-14 0Q-2-2 0-22Z"/>
+    <g id="star">
+      <use href="#spark"/>
+      <use href="#spark" fill="#fffaf1" transform="scale(.47)"/>
+    </g>
+    <path id="heart" d="M0 19C-3 13-28 0-19-14Q-10-24 0-12Q10-24 19-14C28 0 3 13 0 19Z"/>
+    <g id="corner">
+      <circle r="38" fill="#fff2da"/>
+      <circle r="32" fill="none" stroke="#ffaf0f" stroke-width="2.6" stroke-dasharray="7 5"/>
+      <use href="#heart" fill="url(#rose)" stroke="#fff" stroke-width="2"/>
+      <path d="M-16-6q1-8 6-7" fill="none" stroke="#fff6d9" stroke-linecap="round" stroke-width="2"/>
+    </g>
+    <g id="trim">
+      <path fill="#ff8d9c" d="M0 0H738V13H522C472 13 455 38 411 38S349 12 294 12 215 41 171 41 119 23 85 23Q30 23 30 81V354H0Z"/>
+      <path fill="none" stroke="#ffc512" stroke-width="4" d="M45 354V83Q45 38 85 38C119 38 130 56 171 56S240 27 294 27 366 53 411 53 478 26 522 26H738"/>
+      <g fill="#fff9ed">
+        <use href="#spark" transform="translate(172 20) scale(.48)"/>
+        <use href="#spark" transform="translate(410 18) scale(.48)"/>
+        <use href="#spark" transform="translate(14 188) scale(.47)"/>
+      </g>
+    </g>
+
+    <!-- Daisies and pink wildflowers from the pasture motif. -->
+    <g id="sprig">
+      <path d="M0 0C-32-41-28-80-68-105M-20-39Q-43-59-70-60" stroke="#788116" stroke-width="3" fill="none"/>
+      <path d="M-9-16Q-69-25-69-45Q-35-47-9-16ZM-22-44Q-37-83-10-103Q-1-70-22-44ZM-33-68Q-81-80-86-96Q-48-100-33-68ZM-42-81Q-64-112-45-126Q-30-100-42-81Z" fill="url(#leaf)" stroke="#8a8a16" stroke-width="1.3"/>
+      <path d="M-10-16Q-41-35-60-40M-22-44L-13-91M-35-70L-73-90M-42-82L-45-115" fill="none" stroke="#ffeb77" stroke-width="1.8"/>
+    </g>
+    <g id="petals" stroke-width="1.5">
+      <ellipse rx="7" ry="14" cy="-17"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(45)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(90)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(135)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(180)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(225)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(270)"/>
+      <ellipse rx="7" ry="14" cy="-17" transform="rotate(315)"/>
+      <circle r="11" fill="url(#pollen)" stroke="#e58815"/>
+    </g>
+    <g id="flowers">
+      <use href="#sprig"/>
+      <use href="#sprig" transform="translate(-5 -7) scale(-.87 1.27)"/>
+      <use href="#sprig" transform="translate(-9 -2) rotate(-35) scale(.8)"/>
+      <use href="#sprig" transform="translate(0 6) scale(-1 1) rotate(-37) scale(1.12)"/>
+      <g stroke="#f6ba4f" fill="#fffef6">
+        <use href="#petals" transform="translate(-68 -105) scale(.79)"/>
+        <use href="#petals" transform="translate(83 -43) rotate(-10) scale(.67)"/>
+        <use href="#petals" transform="translate(-8 -56) rotate(17) scale(1.06)"/>
+        <use href="#petals" transform="translate(-101 -22) scale(.38)"/>
+        <use href="#petals" transform="translate(124 -44) scale(.45)"/>
+        <use href="#petals" transform="translate(51 -140) scale(.5)"/>
+      </g>
+      <g stroke="#ec6c51" fill="url(#rose)">
+        <use href="#petals" transform="translate(-70 -56) rotate(14) scale(.56)"/>
+        <use href="#petals" transform="translate(55 -91) scale(.8)"/>
+        <use href="#petals" transform="translate(25 -25) rotate(9) scale(.56)"/>
+        <use href="#petals" transform="translate(-33 -14) scale(.36)"/>
+        <use href="#petals" transform="translate(-82 -29) scale(.4)"/>
+      </g>
+    </g>
+    <!-- Font Awesome Free 6.7.2 by @fontawesome, CC BY 4.0, © 2024 Fonticons, Inc.
+         Brand marks from /social, scaled and recolored. See /social/ATTRIBUTION.txt
+         and https://fontawesome.com/license/free -->
+    <path id="instagram" transform="translate(-14.78 -16.9) scale(.066)" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+    <path id="tiktok" transform="translate(-14.78 -16.9) scale(.066)" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+    <path id="x" transform="translate(-16.90 -16.9) scale(.066)" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/>
+    <path id="facebook" transform="translate(-10.56 -16.9) scale(.066)" d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/>
+    <path id="linkedin" transform="translate(-14.78 -16.9) scale(.066)" d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+    <g id="wing">
+      <use href="#trim"/>
+      <use href="#trim" transform="translate(0 708) scale(1 -1)"/>
+      <use href="#corner" transform="translate(74 56)"/>
+      <use href="#corner" transform="translate(74 652)"/>
+      <g fill="#ffba0a">
+        <use href="#star" transform="translate(108 135) scale(.75)"/>
+        <use href="#star" transform="translate(416 92) scale(.72)"/>
+        <use href="#star" transform="translate(85 345) scale(.52)"/>
+        <use href="#spark" transform="translate(447 476) scale(.45)"/>
+        <use href="#star" transform="translate(128 585) scale(.53)"/>
+      </g>
+      <g fill="#ff90a2">
+        <use href="#star" transform="translate(440 147) scale(.55)"/>
+        <use href="#star" transform="translate(390 576) scale(.7)"/>
+        <use href="#spark" transform="translate(129 437) scale(.67)"/>
+        <use href="#star" transform="translate(76 489) scale(.52)"/>
+        <use href="#heart" transform="translate(260 164) scale(.65)"/>
+        <path id="swash" d="M247 165C200 166 157 198 151 169C153 202 199 174 247 165Z"/>
+        <use href="#swash" transform="translate(520) scale(-1 1)"/>
+      </g>
+      <use href="#flowers" transform="translate(260 640) scale(.52)"/>
+    </g>
+  </defs>
+
+  <path fill="#fff2da" d="M0 0H1476V708H0Z"/>
+  <use href="#trim"/>
+  <use href="#trim" transform="translate(0 708) scale(1 -1)"/>
+  <use href="#corner" transform="translate(74 56)"/>
+  <use href="#corner" transform="translate(74 652)"/>
+  <use href="#wing" transform="translate(1476) scale(-1 1)"/>
+  <!-- The product photograph is composited above the ingredient list. -->
+  <g fill="#ffb200">
+    <use href="#star" transform="translate(115 202) scale(.57)"/>
+    <use href="#star" transform="translate(220 94) scale(.65)"/>
+    <use href="#star" transform="translate(398 132) scale(.77)"/>
+    <use href="#spark" transform="translate(425 249) scale(.49)"/>
+    <use href="#spark" transform="translate(102 516) scale(.46)"/>
+    <use href="#spark" transform="translate(420 577) scale(.52)"/>
+  </g>
+  <g fill="#ff90a2">
+    <use href="#star" transform="translate(149 113) scale(.86)"/>
+    <use href="#star" transform="translate(414 197) scale(.57)"/>
+    <use href="#star" transform="translate(87 434) scale(.56)"/>
+    <use href="#star" transform="translate(370 616) scale(.48)"/>
+    <use href="#heart" transform="translate(260 355) scale(.57)"/>
+    <path d="M106 350Q160 338 242 355Q165 348 106 350M414 350Q360 338 278 355Q355 348 414 350"/>
+  </g>
+  <g text-anchor="middle" fill="#482209">
+    <text x="260" y="323" font-family="Georgia,serif" font-size="54" font-weight="bold" font-style="italic">Ingredients</text>
+    <g font-family="Arial,sans-serif" font-size="31" font-weight="bold">
+      <text x="260" y="407">Grass-fed beef tallow</text>
+      <text x="260" y="450">Pasture-raised yolks</text>
+      <text x="260" y="493">Apple cider vinegar</text>
+      <text x="260" y="536">Fresh lemon juice</text>
+      <text x="260" y="579">Dijon mustard</text>
+      <text x="260" y="622">Sea salt</text>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Georgia,serif" font-weight="bold" fill="#482209">
+    <text x="1216" y="133" font-size="57" font-style="italic">Follow us</text>
+    <text x="1216" y="508" font-size="38">tallownaise.com</text>
+    <text x="1216" y="552" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">KEEP REFRIGERATED</text>
+  </g>
+  <g fill="#572e10" transform="translate(1064 217)">
+    <use href="#instagram"/>
+    <use href="#tiktok" y="53"/>
+    <use href="#x" y="106"/>
+    <use href="#facebook" y="159"/>
+    <use href="#linkedin" y="212"/>
+    <g font-family="Arial,sans-serif" font-weight="bold" font-size="33">
+      <text x="40" y="11">@eattallownaise</text>
+      <text x="40" y="64">@tallownaise</text>
+      <text x="40" y="117">@tallownaise</text>
+      <text x="40" y="170">@tallownaise</text>
+      <text x="40" y="223">Tallownaise</text>
+    </g>
+  </g>
+
+</svg>

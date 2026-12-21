@@ -20,7 +20,7 @@ export const FEATURED_PROJECTS: Project[] = [
     title: "Motionless Labs",
     type: "Ventures",
     specialty: "Founder · E-commerce",
-    image: "/work/motionless.webp",
+    image: "/work/motionless-2026.jpg",
     blurb: "A research-use-only catalog with lab reports linked to individual lots.",
     question: "How can a researcher check a specific batch?",
     story:
@@ -35,7 +35,7 @@ export const FEATURED_PROJECTS: Project[] = [
     title: "Tallownaise",
     type: "Ventures",
     specialty: "Founder · Food",
-    image: "/work/tallownaise.webp",
+    image: "/work/tallownaise-2026.jpg",
     blurb: "A beef tallow mayonnaise I took from recipe experiments to online preorders.",
     question: "Could I make the mayo I wanted to buy?",
     story:
@@ -66,7 +66,7 @@ export const FEATURED_PROJECTS: Project[] = [
     title: "Peptipedia",
     type: "Software",
     specialty: "AI & research",
-    image: "/work/peptipedia.webp",
+    image: "/work/peptipedia-2026.jpg",
     blurb: "A searchable peptide reference with an AI assistant and a 3D molecular viewer.",
     question: "How do you trace an answer back to the research?",
     story:

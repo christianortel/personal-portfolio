@@ -9,7 +9,7 @@ const cardLabels = {
 };
 
 export function metadata(page: keyof typeof cardLabels, title: string, description: string) {
-  const url = SITE_URL + "/" + (page === "home" ? "" : page);
+  const url = SITE_URL + "/" + (page === "home" ? "portfolio" : page);
   const image = ogImage(page);
   const alt = `${cardLabels[page]}. A blue lanyard holds Christian’s photo badge against gold and blue waves.`;
   return {
@@ -27,6 +27,29 @@ export function metadata(page: keyof typeof cardLabels, title: string, descripti
       { name: "twitter:image", content: image },
       { name: "twitter:image:alt", content: alt },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/newsreader-latin-wght-normal.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/newsreader-latin-wght-italic.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/geist-latin.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      },
+    ],
   };
 }

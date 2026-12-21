@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-portable="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Griddlewild — Burgers & bowls for pickup</title>
+<meta name="description" content="Explore Griddlewild’s Tampa test menu. Browse smashburgers and bowls, choose your toppings and try ordering ahead for pickup.">
+<meta name="theme-color" content="#fffdf8">
+<meta property="og:title" content="Griddlewild · Real food. Wild flavor.">
+<meta property="og:description" content="A Florida pickup concept built around whole ingredients and recipes without added seed oils.">
+<meta property="og:image" content="images/hero.webp">
+<link rel="icon" type="image/svg+xml" href="sun.svg">
+<link rel="preload" href="images/hero.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="partners.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<header id="header">
+ <div class="frame bar">
+  <button class="mobileMenu iconBtn" data-action="nav" aria-label="Open navigation" data-icon="Menu"></button>
+  <a class="brand" href="#home" aria-label="Griddlewild home"><img src="sun.svg" width="44" height="44" alt="">Griddlewild</a>
+  <nav aria-label="Main navigation">
+   <a href="#menu">Menu</a><a href="#standards">Our ingredients</a><a href="#airport">Airport pickup</a><a href="#partners">Partners</a>
+  </nav>
+  <nav class="tradeNav" aria-label="Partnerships" hidden>
+   <a href="#partners">For kitchens</a><a href="#groups">Restaurant groups</a><a href="#menu">View menu</a>
+  </nav>
+  <a class="btn tradeContact" href="#inquire" hidden>Get in touch</a>
+  <div class="barEnd">
+   <button class="location" data-action="location"><i data-icon="MapPin"></i><span class="locName">Westshore, Tampa</span><i data-icon="ChevronDown"></i></button>
+   <button class="btn bag" data-action="bag"><i data-icon="ShoppingBag"></i><span>Bag</span><span class="bagCount">0</span></button>
+  </div>
+ </div>
+</header>
+<main id="home">
+ <section class="hero" aria-labelledby="heroTitle">
+  <img src="images/hero.webp" class="heroPhoto" fetchpriority="high" alt="The Double with cheddar, griddled onions and pickles on a sunny poolside table">
+  <div class="frame intro">
+   <div class="heroCopy">
+    <div class="kicker"><i data-icon="Leaf"></i>No added seed oils</div>
+    <h1 id="heroTitle">Real food.<br><em>Wild flavor.</em></h1>
+    <p>Smashburgers and bowls made with whole ingredients. Pick up on your schedule.</p>
+    <div class="actions"><a class="btn primary" href="#menu">Explore menu</a><button class="textBtn" data-action="demo"><i data-icon="CirclePlay"></i>How pickup works</button></div>
+   </div>
+   <button class="heroDish" data-action="item" data-id="double"><span>The Double</span><span>Customize</span><i data-icon="ChevronRight"></i></button>
+  </div>
+ </section>
+ <section class="frame section menuSection" id="menu" aria-labelledby="menuTitle">
+  <button data-action="plan" id="planSummary" class="row" hidden></button>
+  <div class="sectionHead">
+   <h2 id="menuTitle">The menu</h2>
+   <div class="seg" role="group" aria-label="Menu filters">
+    <button data-action="filter" data-id="all" aria-pressed="true">All</button>
+    <button data-action="filter" data-id="mains" aria-pressed="false">Mains</button>
+    <button data-action="filter" data-id="sides" aria-pressed="false">Sides</button>
+   </div>
+  </div>
+  <div id="dishes" class="dishGrid"></div>
+  <div class="menuNote"><i data-icon="Info"></i><span>Preview menu with proposed prices. Try checkout without payment or a real pickup.</span><button data-action="allergy" class="link">Allergen guide</button></div>
+ </section>
+ <section id="standards" aria-labelledby="standardTitle">
+  <div class="storyPhoto"><img src="images/story.webp" loading="lazy" alt="Potatoes, fresh herbs, limes, garlic, red onion and olive oil"></div>
+  <div class="storyCopy">
+   <div class="kicker">Our ingredients</div>
+   <h2 id="standardTitle">Even the oil <br><em>has a story.</em></h2>
+   <p>A crisp potato needs very little. Start with fresh yellow potatoes, roast them in beef tallow, then finish with sea salt and parsley.</p>
+   <p>Our test recipes leave out added seed oils. Here’s what goes into the rest of the menu.</p>
+   <div class="folds">
+    <details><summary>The griddle &amp; the bun</summary><p>We smash two portions of beef on a hot griddle, brown the onions in tallow and toast a plain butter bun. Our bakery check includes the oil used on the pans.</p></details>
+    <details><summary>The citrus marinade</summary><p>Fresh lime juice, garlic, sea salt and extra virgin olive oil season the chicken. Cool cucumber and vinegar-pickled onions finish the bowl.</p></details>
+    <details><summary>Inside the house sauce</summary><p>Avocado oil mayonnaise, ketchup, yellow mustard and chopped dill pickles. The recipe uses ground mustard. The no-added-seed-oil standard applies to extracted oils.</p></details>
+    <details><summary>How we’ll check the labels</summary><p>Before serving, we’ll check supplier labels, sprays and cooking surfaces with the host kitchen. Any ingredient change calls for a new review. Our recipes are still in testing and shared-kitchen cross-contact is possible.</p></details>
+   </div>
+  </div>
+ </section>
+ <section class="frame section pickupInfo" id="pickup" aria-labelledby="pickupTitle">
+  <div class="pickupCopy">
+   <div class="kicker">How it works</div><h2 id="pickupTitle">Lunch on <em>your time.</em></h2>
+   <div class="step"><i data-icon="Salad"></i><div><h3>Make it yours</h3><p>Check the ingredients and leave off any optional toppings.</p></div></div>
+   <div class="step"><i data-icon="Clock3"></i><div><h3>Choose a 15-minute window</h3><p>Plan a Westshore lunch or try the airport preview. Enter your boarding time to narrow the choices.</p></div></div>
+   <div class="step"><i data-icon="ShoppingBag"></i><div><h3>Match the bag to your ticket</h3><p>Follow your demo order from the griddle to the counter. At pickup, you’d show your order number.</p></div></div>
+   <button data-action="location" class="btn primary">Explore pickup options</button>
+  </div>
+  <div class="pickupPhoto"><img src="images/pickup.webp" loading="lazy" alt="A Griddlewild paper bag at the pickup window"></div>
+ </section>
+ <section id="airport" aria-labelledby="airportTitle">
+  <img src="images/airport.webp" alt="Citrus chicken in a takeaway bowl beside a carry-on in a sunlit airport lounge" loading="lazy">
+  <div class="frame flight"><div class="boardingCard">
+   <div class="kicker"><i data-icon="Plane"></i>Airport preview</div>
+   <h2 id="airportTitle">Before <em>you board.</em></h2>
+   <p>Choose a boarding time to see which pickup windows fit your flight. Try it with a sample airport counter.</p>
+   <button class="btn" data-action="plan">Plan airport pickup</button>
+   <p class="help">A future concept. No airport location is open.</p>
+  </div></div>
+ </section>
+ <section class="faq" id="questions" aria-labelledby="faqTitle"><div class="frame section">
+  <h2 id="faqTitle">Good to know</h2>
+  <div class="folds">
+   <details><summary>Where can I pick up?</summary><p>We’re planning our first lunch service with a restaurant in Tampa’s Westshore district. A kitchen and opening date haven’t been confirmed. Every order here is a rehearsal.</p></details>
+   <details><summary>Can I order at the airport?</summary><p>Airport pickup is a future concept. Try a sample concourse and see how your boarding time affects pickup windows. No airport counter is open or affiliated with this preview.</p><button class="link" data-action="plan">Try airport pickup</button></details>
+   <details><summary>What if I have a food allergy?</summary><p>The ingredient lists reflect our test recipes. Suppliers and shared equipment still need review. Removing a topping can’t guarantee an allergen-free meal.</p><button data-action="allergy" class="link">View expected allergens</button></details>
+   <details><summary>Can I change or cancel an order?</summary><p>You can edit your bag before checkout. If the kitchen hasn’t started a demo ticket yet, open your orders to cancel it. You can also reorder a previous bag.</p><button class="link" data-action="history">My orders</button></details>
+   <details><summary>How does a restaurant become a partner?</summary><p>We’re exploring a 90-day pilot with one licensed Tampa kitchen. The host would prepare orders and manage pickup. Griddlewild would provide recipes, ingredient standards and the ordering experience.</p><button class="link" data-action="partners">See the pilot plan</button></details>
+  </div>
+ </div></section>
+</main>
+<main id="business" hidden></main>
+<footer>
+ <div class="frame">
+  <div class="footGrid">
+   <div><a class="brand" href="#home"><img src="sun.svg" width="44" height="44" alt="">Griddlewild</a><p>Real food. Wild flavor.</p></div>
+   <div><h3>Explore</h3><a href="#menu">Menu</a><a href="#standards">Our ingredients</a><a href="#pickup">How it works</a><a href="#airport">Airport pickup</a></div>
+   <div><h3>Pickup</h3><button data-action="location">Locations</button><button data-action="history">My orders</button><a href="#questions">FAQs</a></div>
+   <div><h3>Company</h3><a href="#partners">Kitchen partners</a><a href="#groups">Restaurant groups</a><button data-action="kitchen">Kitchen demo</button><button data-action="privacy">Privacy</button></div>
+  </div>
+  <div class="fine"><span>© 2026 Griddlewild</span><span>Prelaunch preview · Illustrative images · No live orders</span></div>
+ </div>
+</footer>
+<button id="activeTicket" class="btn" data-action="history" hidden></button>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<div role="status" id="toast" aria-live="polite"></div>
+<noscript>Enable JavaScript to explore the interactive menu and pickup demo.</noscript>
+<script src="icons.js"></script><script src="menu.js"></script><script src="pickup.js"></script><script src="economics.js"></script><script src="app.js"></script><script src="partners.js"></script>
+</body>
+</html>
