@@ -1,8 +1,27 @@
-# Christian Ortel | Portfolio
+# Ortel City
 
-Personal portfolio for [christianortel.com](https://christianortel.com), built with React 19, TanStack Start, TypeScript, Vite, Tailwind and Three.js. The production target is a Cloudflare Worker via Nitro.
+Explore Christian Ortel’s portfolio as a 3D city. Walk into the bank for data analysis, try a project at Code Studio, or head to the arcade for a game.
+
+**[Enter Ortel City](https://christianortel.com/)** · [Classic portfolio](https://christianortel.com/portfolio) · [Project gallery](https://christianortel.com/projects) · [Résumé](https://christianortel.com/resume)
+
+[![Ortel City with a playable character facing City Hall, a bicycle and a line of coins on the street](public/og/city-v3.jpg)](https://christianortel.com/)
+
+## Take a lap
+
+Choose **Guided tour** for a camera ride through the city. To pick your own route, choose **Explore the city** and open the map. Visit Code Studio, open a project, then return to the street and find the arcade.
+
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Move | WASD or arrow keys | Tap the street or use the joystick |
+| Look around | Drag | Drag |
+| Enter a building | Click its pin or press E at the door | Tap its pin |
+| Map, missions and résumé | Press P | Tap the phone |
+
+Prefer to go straight to the work? The [collection reader](https://christianortel.com/?view=portfolio&section=collection) skips the 3D scene. In the [classic portfolio](https://christianortel.com/portfolio), scroll to flip the ID badge and open the featured projects.
 
 ## Running locally
+
+The site uses React 19, TanStack Start, TypeScript, Vite, Tailwind and Three.js. Nitro builds the production Cloudflare Worker.
 
 Use Node 22.20 or a compatible newer release.
 
@@ -17,9 +36,9 @@ npm run build
 
 The development server defaults to port 8080. The build writes the Worker and public assets under `.output`.
 
-## Interaction
+## More ways to explore
 
-Ortel City is the homepage at `/`. Use the welcome screen or the Portfolio link to go directly to the classic website at `/portfolio`. The in-game reader at `/?view=portfolio&section=collection` also skips the city renderer. Project filters, rooms and demos have shareable URLs. Progress is local to the browser. Back up the passport before moving between devices.
+The homepage serves the city at `/` and the classic site lives at `/portfolio`. Project filters, rooms and demos have shareable URLs. Progress stays in the browser. Export your passport before switching devices.
 
 The classic portfolio shows Christian’s photo badge immediately. Scroll to flip the Three.js lanyard over and reveal a QR code for his HOO.be profile. The badge also responds to horizontal drags. The Flip badge and Show photo controls work with a keyboard, when motion is paused and without WebGL 2. Select the reverse to open the profile. The site respects reduced motion.
 
