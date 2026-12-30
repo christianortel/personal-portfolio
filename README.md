@@ -48,6 +48,16 @@ The other classic routes are `/projects`, `/resume`, `/about` and `/contact`. Th
 
 The featured strip opens the classic project viewer. Choose a category to limit the viewer to matching projects. The previous and next buttons and left and right arrow keys cycle through that selection.
 
+## Check the project gallery
+
+Run `node scripts/check-gallery.mjs` before sharing the [gallery](https://christianortel.com/projects#repositories). The command compares the links in [PUBLIC_REPOS](src/lib/projects.ts) with [GitHub’s public repository list](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user). It runs on demand with Node 22.20 or later. It does not use a token, edit the gallery or make requests from a visitor’s browser.
+
+- **No public match** means the URL needs review. Check for a rename, transfer or visibility change before updating it.
+- **Archived** links and active projects **outside the gallery** are informational. The gallery is curated.
+- Exit codes are `0` when every link matches, `1` for unmatched links and `2` if the check could not finish.
+
+Run the offline tests with `node --test scripts/test-gallery.mjs`.
+
 ## City release checks
 
 - Start at `/?perf=1`, enter the city, then open Scene settings to export a local JSON report. No measurements are uploaded. The report covers up to 900 active sample windows. Render times are CPU submission timings from engine start or first input, not display latency. JS heap usage is null where the browser does not expose it. Compare like scenes, settings and orientations.
